@@ -1,0 +1,214 @@
+<div class="page-wrapper container-fluid py-4">
+  <div class="mb-4 d-flex justify-content-between align-items-start flex-wrap gap-2">
+    <div>
+      <h1 class="h3 fw-bold text-primary mb-1">Eventos</h1>
+    </div>
+    <button class="btn btn-primary d-inline-flex align-items-center gap-2" (click)="openModal()">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+      </svg>
+      Nuevo evento
+    </button>
+  </div>
+
+  @if (mensajeError()) {
+    <div class="alert alert-danger">{{ mensajeError() }}</div>
+  }
+
+  <div class="row g-3">
+    <!-- Calendario -->
+    <div class="col-lg-6">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body">
+          <h3 class="h6 fw-bold text-primary text-capitalize mb-3">{{ mesActual() }}</h3>
+          <div class="d-grid gap-1 text-center" style="grid-template-columns: repeat(7, 1fr);">
+            @for (d of semana; track d) {
+              <div class="small fw-bold text-muted">{{ d }}</div>
+            }
+            @for (dia of diasCalendario(); track $index) {
+              @if (dia === null) {
+                <div></div>
+              } @else {
+                <div class="py-2 rounded small position-relative" [class]="claseCeldaDia(dia)" [class.fw-bold]="diasConEvento(dia)">
+                  {{ dia }}
+                  @if (categoriasDelDia(dia).length > 1) {
+                    <span class="d-flex gap-1 justify-content-center position-absolute" style="bottom:2px;left:50%;transform:translateX(-50%);">
+                      @for (cat of categoriasDelDia(dia); track cat) {
+                        <span class="rounded-circle d-inline-block" [class]="claseDotCategoria(cat)" style="width:6px;height:6px;"></span>
+                      }
+                    </span>
+                  }
+                </div>
+              }
+            }
+          </div>
+          <div class="d-flex flex-wrap gap-2 mt-3">
+            @for (cat of categoriasLeyenda; track cat) {
+              <span class="d-inline-flex align-items-center gap-1 small text-muted">
+                <span class="rounded-circle d-inline-block" [class]="claseDotCategoria(cat)" style="width:6px;height:6px;"></span>
+                {{ cat }}
+              </span>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Próximos eventos -->
+    <div class="col-lg-6">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body">
+          <h3 class="h6 fw-bold text-primary mb-3">Próximos eventos</h3>
+          <ul class="list-unstyled mb-0">
+            @for (e of proximosEventos; track e.id_evento) {
+              <li class="d-flex gap-3 align-items-center pb-3 mb-3 border-bottom">
+                <div class="rounded-3 d-flex flex-column align-items-center justify-content-center flex-shrink-0" [class]="claseBadgeCategoria(e.categoria)" style="width:48px;height:48px;">
+                  <span class="fw-bold lh-1">{{ e.fecha.slice(8,10) }}</span>
+                  <span class="small text-uppercase">{{ e.fecha.slice(5,7) }}</span>
+                </div>
+                <div class="flex-grow-1">
+                  <p class="fw-semibold mb-0">{{ e.nombre }}</p>
+                  <p class="text-muted small mb-0">{{ e.hora_inicio?.slice(0,5) }} · {{ capillaNombre(e) }}</p>
+                </div>
+                <span class="badge rounded-pill" [class]="claseBadgeCategoria(e.categoria)">{{ e.categoria }}</span>
+              </li>
+            }
+            @if (proximosEventos.length === 0) {
+              <p class="text-muted text-center py-4 mb-0">No hay próximos eventos</p>
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Todos los eventos -->
+  <div class="card shadow-sm border-0 mt-3">
+    <div class="card-body">
+      <h3 class="h6 fw-bold text-primary mb-3">Todos los eventos</h3>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead>
+            <tr>
+              <th>Título</th>
+              <th>Fecha</th>
+              <th>Hora</th>
+              <th>Capilla</th>
+              <th>Categoría</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (e of eventos(); track e.id_evento) {
+              <tr>
+                <td>{{ e.nombre }}</td>
+                <td>{{ formatearFecha(e.fecha) }}</td>
+                <td>{{ e.hora_inicio?.slice(0,5) }}</td>
+                <td>{{ capillaNombre(e) }}</td>
+                <td><span class="badge rounded-pill" [class]="claseBadgeCategoria(e.categoria)">{{ e.categoria }}</span></td>
+                <td>{{ e.estado }}</td>
+                <td>
+                  <button type="button" class="btn btn-sm btn-outline-primary" (click)="editar(e)">Editar</button>
+                  <button type="button" class="btn btn-sm btn-outline-danger" (click)="eliminar(e)">Eliminar</button>
+                </td>
+              </tr>
+            }
+            @if (eventos().length === 0) {
+              <tr><td colspan="7" class="text-muted text-center py-4">No hay eventos registrados</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Nuevo/editar evento -->
+@if (showModal) {
+  <div class="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-dark bg-opacity-50 p-3" style="z-index:1055;">
+    <div class="card shadow-lg border-0" style="width:100%; max-width:560px; max-height:90vh; overflow-y:auto;" (click)="$event.stopPropagation()">
+      <div class="card-body p-4">
+        <h2 class="h5 fw-bold text-primary mb-3">{{ editando ? 'Editar evento' : 'Nuevo evento' }}</h2>
+
+        @if (mensajeError()) {
+          <div class="alert alert-danger">{{ mensajeError() }}</div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label">Título del evento</label>
+          <input type="text" class="form-control" [(ngModel)]="nuevo.nombre" name="nombre" placeholder="Ingrese el título" />
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">Fecha</label>
+            <input type="date" class="form-control" [(ngModel)]="nuevo.fecha" name="fecha" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Hora inicio</label>
+            <select class="form-select" [(ngModel)]="nuevo.hora_inicio" name="hora_inicio">
+              <option [ngValue]="undefined">Seleccionar</option>
+              @for (h of opcionesHora; track h) { <option [value]="h">{{ h }}</option> }
+            </select>
+          </div>
+        </div>
+
+        <div class="row g-3 mt-1">
+          <div class="col-md-6">
+            <label class="form-label">Hora fin</label>
+            <select class="form-select" [(ngModel)]="nuevo.hora_fin" name="hora_fin">
+              <option [ngValue]="undefined">Seleccionar</option>
+              @for (h of opcionesHora; track h) { <option [value]="h">{{ h }}</option> }
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Lugar</label>
+            <input type="text" class="form-control" [(ngModel)]="nuevo.lugar" name="lugar" placeholder="Lugar del evento" />
+          </div>
+        </div>
+
+        <div class="mb-3 mt-3">
+          <label class="form-label">Ámbito</label>
+          <select class="form-select" [(ngModel)]="nuevo.tipo_ambito" name="tipo_ambito">
+            @for (t of tiposAmbito; track t) { <option [value]="t">{{ t }}</option> }
+          </select>
+        </div>
+
+        @if (nuevo.tipo_ambito === 'Capilla') {
+          <div class="mb-3">
+            <label class="form-label">Capilla</label>
+            <select class="form-select" [(ngModel)]="nuevo.id_capilla" name="id_capilla">
+              <option [ngValue]="undefined">Seleccionar capilla</option>
+              @for (c of capillas(); track c.id_capilla) { <option [ngValue]="c.id_capilla">{{ c.nombre }}</option> }
+            </select>
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label">Categoría</label>
+          <select class="form-select" [(ngModel)]="nuevo.categoria" name="categoria">
+            @for (c of categorias; track c) { <option [value]="c">{{ c }}</option> }
+          </select>
+        </div>
+
+        <div class="mb-3 mt-3">
+          <label class="form-label">Estado</label>
+          <select class="form-select" [(ngModel)]="nuevo.estado" name="estado">
+            @for (e of estados; track e) { <option [value]="e">{{ e }}</option> }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Descripción</label>
+          <input type="text" class="form-control" [(ngModel)]="nuevo.descripcion" name="descripcion" placeholder="Descripción breve" />
+        </div>
+
+        <div class="d-flex justify-content-end gap-2 mt-4">
+          <button type="button" class="btn btn-outline-secondary" (click)="showModal = false">Cancelar</button>
+          <button type="button" class="btn btn-primary" [disabled]="guardando()" (click)="guardar()">{{ guardando() ? 'Guardando...' : 'Guardar' }}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+}

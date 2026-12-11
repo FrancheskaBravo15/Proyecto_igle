@@ -1,0 +1,14 @@
+<app-navbar />
+<div class="app-row">
+  @if (isSacerdote()) {
+    <app-sacerdote-sidebar />
+  }
+  <div class="app-shell">
+    <router-outlet />
+  </div>
+</div>
+<app-footer />
+<app-login-modal />
+<app-register-modal />
+<app-forgot-password-modal />
+<app-reset-password-modal />

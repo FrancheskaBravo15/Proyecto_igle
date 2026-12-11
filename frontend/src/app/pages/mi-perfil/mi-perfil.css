@@ -1,0 +1,16 @@
+﻿/* Ancho de la tarjeta del perfil: usa el ancho de formulario ya establecido
+   (form-card: 720px) más un borde visible, coherente con las tarjetas del
+   resto de la app (p. ej. Home). */
+.profile-card {
+  max-width: 760px;
+  border-radius: 0.75rem;
+}
+
+/* Protección contra zoom-out: el wrapper nunca se estrecha por debajo de este
+   mínimo efectivo; si la ventana es más angosta, el .app-shell genera scroll
+   horizontal en lugar de dejar el formulario/avatar/acciones apretados o
+   desalineados. El umbral se fijó en 760px = ancho máximo de la tarjeta, de
+   modo que la tarjeta nunca se comprime por debajo de su tamaño de diseño. */
+.profile-page {
+  min-width: 760px;
+}

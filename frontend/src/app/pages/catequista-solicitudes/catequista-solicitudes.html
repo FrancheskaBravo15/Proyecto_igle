@@ -1,0 +1,158 @@
+<div class="page-wrapper container-fluid py-4">
+  <div class="mb-4 d-flex justify-content-between align-items-start flex-wrap gap-2">
+    <div>
+      <h1 class="h3 fw-bold text-primary mb-1">Solicitudes</h1>
+      <p class="text-muted mb-0">Catequista: {{ catequista }} · {{ capilla }}</p>
+    </div>
+  </div>
+
+  <app-form-alert tipo="error" [mensaje]="mensajeError()" />
+  <app-form-alert tipo="exito" [mensaje]="mensajeExito()" />
+
+  <!-- Navegación por pestañas -->
+  <ul class="nav nav-pills gap-1 mb-4 flex-wrap">
+    <li class="nav-item">
+      <button type="button" class="nav-link d-inline-flex align-items-center gap-2" [class.active]="seccionActiva() === 'propias'" (click)="seccionActiva.set('propias')">
+        Propias
+        <span class="badge rounded-pill text-bg-secondary">{{ solicitudes().length }}</span>
+      </button>
+    </li>
+    <li class="nav-item">
+      <button type="button" class="nav-link d-inline-flex align-items-center gap-2" [class.active]="seccionActiva() === 'terceros'" (click)="seccionActiva.set('terceros')">
+        Terceros
+        <span class="badge rounded-pill text-bg-secondary">{{ solicitudesTerceros().length }}</span>
+      </button>
+    </li>
+  </ul>
+
+  @if (seccionActiva() === 'propias') {
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        @if (solicitudes().length === 0) {
+          <p class="text-muted text-center py-4 mb-0">No hay solicitudes registradas.</p>
+        } @else {
+          <div class="table-responsive">
+            <table class="table table-hover align-middle">
+              <thead>
+                <tr>
+                  <th>ID LAICO</th>
+                  <th>NIVEL SOLICITADO</th>
+                  <th>COMPROBANTE</th>
+                  <th>MONTO ($$)</th>
+                  <th>PAGO</th>
+                  <th>FECHA</th>
+                  <th>ESTADO</th>
+                  <th>ACCIONES</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (s of solicitudes(); track s.id_inscripcion) {
+                  <tr>
+                    <td>#{{ s.id_laico }}</td>
+                    <td>{{ s.nivel }}</td>
+                    <td>
+                      @if (s.id_documento) {
+                        <button type="button" class="btn btn-sm btn-outline-secondary" (click)="verComprobante(s)">Ver comprobante</button>
+                      } @else {
+                        <span class="text-muted">—</span>
+                      }
+                    </td>
+                    <td>{{ s.monto ? ('$' + s.monto) : '—' }}</td>
+                    <td>
+                      <span [class]="'badge rounded-pill ' + (s.pago_confirmado ? 'bg-success-subtle text-success' : 'bg-warning-subtle text-warning-emphasis')">{{ s.pago_confirmado ? 'Confirmado' : 'Sin confirmar' }}</span>
+                    </td>
+                    <td>{{ s.fecha_solicitud | slice:0:10 }}</td>
+                    <td>
+                      <span [class]="'badge rounded-pill ' + (s.estado.toLowerCase() === 'aprobado' ? 'bg-success-subtle text-success' : s.estado.toLowerCase() === 'pendiente' ? 'bg-warning-subtle text-warning-emphasis' : 'bg-danger-subtle text-danger')">{{ s.estado }}</span>
+                    </td>
+                    <td>
+                      @if (s.estado === 'Pendiente') {
+                        <div class="d-flex gap-2">
+                          <button class="btn btn-sm btn-primary" [disabled]="procesando() === s.id_inscripcion" (click)="aprobar(s)">Aprobar</button>
+                          <button class="btn btn-sm btn-outline-danger" [disabled]="procesando() === s.id_inscripcion" (click)="rechazar(s)">Rechazar</button>
+                        </div>
+                      } @else {
+                        <span class="text-muted">—</span>
+                      }
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  @if (seccionActiva() === 'terceros') {
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <p class="text-muted small mb-3">Primera Comunión/Confirmación registradas por un Laico a nombre de otra persona.</p>
+
+        @if (solicitudesTerceros().length === 0) {
+          <p class="text-muted text-center py-4 mb-0">No hay solicitudes de terceros registradas.</p>
+        } @else {
+          <div class="table-responsive">
+            <table class="table table-hover align-middle">
+              <thead>
+                <tr>
+                  <th>BENEFICIARIO</th>
+                  <th>CÉDULA</th>
+                  <th>SACRAMENTO</th>
+                  <th>COMPROBANTE</th>
+                  <th>CERTIFICADO</th>
+                  <th>FECHA</th>
+                  <th>ESTADO</th>
+                  <th>ACCIONES</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (s of solicitudesTerceros(); track s.id_solicitud) {
+                  <tr>
+                    <td>{{ beneficiarioNombre(s) }}</td>
+                    <td>{{ s.beneficiario_cedula ?? '—' }}</td>
+                    <td>{{ s.sacramento }}</td>
+                    <td>
+                      @if (s.id_documento) {
+                        <button type="button" class="btn btn-sm btn-outline-secondary" (click)="verComprobanteTercero(s)">Ver comprobante</button>
+                      } @else {
+                        <span class="text-muted">—</span>
+                      }
+                    </td>
+                    <td>
+                      <span
+                        class="badge rounded-pill"
+                        [class]="s.certificadoEstado === 'Emitido' ? 'bg-success-subtle text-success' : s.certificadoEstado === 'Pendiente' ? 'bg-warning-subtle text-warning-emphasis' : s.certificadoEstado === 'Rechazado' ? 'bg-danger-subtle text-danger' : 'bg-secondary-subtle text-secondary'"
+                        [title]="s.certificadoEstado === 'Emitido' ? 'Validado por el Sacerdote' : 'Validado por el Sacerdote en el módulo de Catequesis'"
+                      >{{ s.certificadoEstado === 'Emitido' ? 'Validado' : s.certificadoEstado === 'Pendiente' ? 'Por validar' : s.certificadoEstado === 'Rechazado' ? 'Rechazado' : 'No subido' }}</span>
+                    </td>
+                    <td>{{ s.fecha_solicitud | slice:0:10 }}</td>
+                    <td>
+                      <span [class]="'badge rounded-pill ' + (s.estado === 'Atendida' ? 'bg-success-subtle text-success' : s.estado === 'Pendiente' ? 'bg-warning-subtle text-warning-emphasis' : 'bg-danger-subtle text-danger')">{{ s.estado }}</span>
+                    </td>
+                    <td>
+                      @if (s.estado === 'Pendiente') {
+                        <div class="d-flex gap-2">
+                          <button
+                            class="btn btn-sm btn-primary"
+                            [disabled]="procesandoTercero() === s.id_solicitud || !puedeAprobarTercero(s)"
+                            [title]="puedeAprobarTercero(s) ? '' : 'Falta que el Sacerdote valide el certificado prerrequisito'"
+                            (click)="aprobarTercero(s)"
+                          >Aprobar</button>
+                          <button class="btn btn-sm btn-outline-danger" [disabled]="procesandoTercero() === s.id_solicitud" (click)="rechazarTercero(s)">Rechazar</button>
+                        </div>
+                      } @else {
+                        <span class="text-muted">—</span>
+                      }
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>

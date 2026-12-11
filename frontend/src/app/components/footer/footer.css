@@ -1,0 +1,10 @@
+/* Estático en la parte inferior de la pantalla siempre: el panel de
+   contenido (.app-shell) es el que hace scroll internamente, no la página
+   completa, así que el footer nunca se desplaza fuera de vista. */
+:host {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+}

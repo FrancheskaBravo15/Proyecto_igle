@@ -1,0 +1,78 @@
+<div class="page-wrapper container-fluid py-4">
+  <div class="mb-4 d-flex justify-content-between align-items-start flex-wrap gap-2">
+    <div>
+      <h1 class="h3 fw-bold text-primary mb-1">Comunicados</h1>
+      <p class="text-muted mb-0">Capilla {{ capilla }}</p>
+    </div>
+    <button class="btn btn-primary" (click)="openModal()">+ Nuevo comunicado</button>
+  </div>
+
+  @if (mensajeError() && !showModal) {
+    <div class="alert alert-danger">{{ mensajeError() }}</div>
+  }
+  @if (mensajeExito()) {
+    <div class="alert alert-success">{{ mensajeExito() }}</div>
+  }
+
+  <div class="row g-3">
+    @for (c of comunicados(); track c.id_comunicado) {
+      <div class="col-12">
+        <div class="card shadow-sm border-0">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+              <div>
+                <h3 class="h6 fw-bold text-primary mb-1">{{ c.titulo }}</h3>
+                <p class="text-muted small mb-0">{{ (c.fecha_publicacion || c.fecha_creacion) | slice:0:10 }}</p>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <span class="badge rounded-pill"
+                  [class.bg-success-subtle]="c.estado.toLowerCase() === 'enviado'" [class.text-success]="c.estado.toLowerCase() === 'enviado'"
+                  [class.bg-warning-subtle]="c.estado.toLowerCase() !== 'enviado'" [class.text-warning-emphasis]="c.estado.toLowerCase() !== 'enviado'">{{ c.estado }}</span>
+                <button class="btn btn-sm btn-outline-primary" (click)="editar(c)">Editar</button>
+              </div>
+            </div>
+            <p class="mb-0 mt-3">{{ c.mensaje }}</p>
+          </div>
+        </div>
+      </div>
+    } @empty {
+      <div class="col-12">
+        <p class="text-muted text-center py-4 mb-0">No hay comunicados registrados.</p>
+      </div>
+    }
+  </div>
+</div>
+
+@if (showModal) {
+  <div class="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-dark bg-opacity-50 p-3" style="z-index:1055;">
+    <div class="card shadow-lg border-0" style="width:100%; max-width:560px; max-height:90vh; overflow-y:auto;" (click)="$event.stopPropagation()">
+      <div class="card-body p-4">
+        <h2 class="h4 fw-bold text-primary mb-3">{{ editando ? 'Editar comunicado' : 'Nuevo comunicado' }}</h2>
+
+        @if (mensajeError()) {
+          <div class="alert alert-danger">{{ mensajeError() }}</div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label">Título</label>
+          <input type="text" class="form-control" [(ngModel)]="nuevo.titulo" name="titulo" placeholder="Título del comunicado" />
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Mensaje</label>
+          <textarea class="form-control" [(ngModel)]="nuevo.mensaje" name="mensaje" rows="4" placeholder="Contenido del comunicado..."></textarea>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Estado</label>
+          <select class="form-select" [(ngModel)]="nuevo.estado" name="estado">
+            <option value="Enviado">Enviado</option>
+            <option value="Borrador">Borrador</option>
+          </select>
+        </div>
+        <div class="d-flex justify-content-end gap-2">
+          <button type="button" class="btn btn-outline-secondary" (click)="showModal = false">Cancelar</button>
+          <button type="button" class="btn btn-primary" [disabled]="guardando()" (click)="guardar()">{{ guardando() ? 'Guardando...' : 'Guardar' }}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+}

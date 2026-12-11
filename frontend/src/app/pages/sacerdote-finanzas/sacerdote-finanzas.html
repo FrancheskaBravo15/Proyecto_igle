@@ -1,0 +1,180 @@
+<div class="page-wrapper container-fluid py-4">
+  <div class="mb-4 d-flex justify-content-between align-items-start flex-wrap gap-2">
+    <div>
+      <h1 class="h3 fw-bold text-primary mb-1">Finanzas</h1>
+    </div>
+    <button class="btn btn-primary d-inline-flex align-items-center gap-2" (click)="openModal()">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+      </svg>
+      Registrar movimiento
+    </button>
+  </div>
+
+  @if (mensajeError()) {
+    <div class="alert alert-danger">{{ mensajeError() }}</div>
+  }
+  @if (mensajeExito()) {
+    <div class="alert alert-success">{{ mensajeExito() }}</div>
+  }
+
+  <!-- Balance total -->
+  <div class="card shadow-sm border-0 mb-4 bg-primary text-white">
+    <div class="card-body d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <span class="text-uppercase small fw-bold">Balance total</span>
+      <span class="h3 fw-bold mb-0">{{ formatMonto(totalBalance) }}</span>
+    </div>
+  </div>
+
+  <!-- Fondos -->
+  <div class="row g-3 mb-4">
+    @for (f of fondos(); track f.id_fondo; let i = $index) {
+      <div class="col-6 col-md-3">
+        <div
+          class="card shadow-sm border-0 border-top border-4 h-100"
+          [class]="colorFondo(i) === 'blue' ? 'border-primary' : colorFondo(i) === 'green' ? 'border-success' : colorFondo(i) === 'purple' ? 'border-secondary' : colorFondo(i) === 'orange' ? 'border-warning' : colorFondo(i) === 'red' ? 'border-danger' : 'border-info'"
+        >
+          <div class="card-body">
+            <div class="text-uppercase text-muted small fw-bold">{{ f.nombre }}</div>
+            <div class="h5 fw-bold text-primary mb-0">{{ formatMonto(f.saldo_actual) }}</div>
+          </div>
+        </div>
+      </div>
+    }
+    @if (fondos().length === 0) {
+      <p class="text-muted text-center py-4 mb-0">No hay fondos registrados</p>
+    }
+  </div>
+
+  <!-- Movimientos -->
+  <div class="card shadow-sm border-0">
+    <div class="card-body">
+      <h3 class="h6 fw-bold text-primary mb-3">Movimientos</h3>
+      <!-- Filtros -->
+      <div class="row g-2 mb-3">
+        <div class="col-md-5">
+          <div class="input-group">
+            <span class="input-group-text">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+            </span>
+            <input type="text" class="form-control" [(ngModel)]="busquedaMov" placeholder="Buscar por descripción..." />
+          </div>
+        </div>
+        <div class="col-md-3">
+          <select [(ngModel)]="filtroTipo" class="form-select">
+            <option value="">Todos los tipos</option>
+            @for (t of tiposMov; track t) { <option [value]="t">{{ t }}</option> }
+          </select>
+        </div>
+        <div class="col-md-4">
+          <select [(ngModel)]="filtroFondo" class="form-select">
+            <option [ngValue]="''">Todos los fondos</option>
+            @for (f of fondos(); track f.id_fondo) { <option [ngValue]="f.id_fondo">{{ f.nombre }}</option> }
+          </select>
+        </div>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Descripción</th>
+              <th>Fondo</th>
+              <th>Tipo</th>
+              <th>Monto</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (m of movimientosFiltrados; track m.id_movimiento) {
+              <tr>
+                <td>{{ formatearFecha(m.fecha) }}</td>
+                <td>{{ m.descripcion }}</td>
+                <td>{{ fondoNombre(m) }}</td>
+                <td>
+                  <span [class]="m.tipo === 'Ingreso' ? 'badge rounded-pill bg-success-subtle text-success' : 'badge rounded-pill bg-danger-subtle text-danger'">{{ m.tipo }}</span>
+                </td>
+                <td [class]="m.tipo === 'Ingreso' ? 'text-success fw-semibold' : 'text-danger fw-semibold'">{{ m.tipo === 'Ingreso' ? '+' : '-' }}{{ formatMonto(m.monto) }}</td>
+                <td>
+                  <button type="button" class="btn btn-sm btn-outline-primary" (click)="editar(m)">Editar</button>
+                </td>
+              </tr>
+            }
+            @if (movimientosFiltrados.length === 0) {
+              <tr><td colspan="6" class="text-muted text-center py-4">{{ movimientos().length === 0 ? 'Sin movimientos registrados' : 'No se encontraron movimientos con esos filtros' }}</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Registrar movimiento -->
+@if (showModal) {
+  <div class="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-dark bg-opacity-50 p-3" style="z-index:1055;">
+    <div class="card shadow-lg border-0" style="width:100%; max-width:520px; max-height:90vh; overflow-y:auto;" (click)="$event.stopPropagation()">
+      <div class="card-body p-4">
+        <h2 class="h5 fw-bold text-primary mb-3">{{ editando ? 'Editar movimiento' : 'Registrar movimiento' }}</h2>
+
+        @if (mensajeError()) {
+          <div class="alert alert-danger">{{ mensajeError() }}</div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label">Tipo de movimiento</label>
+          <select class="form-select" [(ngModel)]="nuevo.tipo" name="tipo" (ngModelChange)="onTipoChange()">
+            @for (t of tiposMov; track t) { <option [value]="t">{{ t }}</option> }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Fondo</label>
+          <select class="form-select" [(ngModel)]="nuevo.id_fondo" name="fondo">
+            <option [ngValue]="''">Seleccionar fondo</option>
+            @for (f of fondos(); track f.id_fondo) { <option [ngValue]="f.id_fondo">{{ f.nombre }}</option> }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Categoría</label>
+          <select class="form-select" [(ngModel)]="nuevo.categoria" name="categoria">
+            <option value="">Sin categoría</option>
+            @for (c of categorias; track c) { <option [value]="c">{{ c }}</option> }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Descripción</label>
+          <input type="text" class="form-control" [(ngModel)]="nuevo.descripcion" name="descripcion" placeholder="Concepto del movimiento" />
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">Monto ($)</label>
+            <input type="number" class="form-control" [(ngModel)]="nuevo.monto" name="monto" placeholder="0.00" min="0" step="0.01" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Fecha</label>
+            <input type="date" class="form-control" [(ngModel)]="nuevo.fecha" name="fechaStr" />
+          </div>
+        </div>
+
+        <div class="mb-3 mt-3">
+          <label class="form-label">Justificación</label>
+          <select class="form-select" [(ngModel)]="nuevo.justificacion" name="justificacion">
+            <option value="">Sin justificación</option>
+            @for (j of justificaciones; track j) { <option [value]="j">{{ j }}</option> }
+          </select>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2 mt-4">
+          <button type="button" class="btn btn-outline-secondary" (click)="showModal = false; editando = null">Cancelar</button>
+          <button type="button" class="btn btn-primary" [disabled]="guardando()" (click)="guardar()">{{ guardando() ? 'Guardando...' : (editando ? 'Guardar cambios' : 'Registrar') }}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+}

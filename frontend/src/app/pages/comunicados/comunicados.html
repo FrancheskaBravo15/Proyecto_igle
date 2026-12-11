@@ -1,0 +1,30 @@
+<div class="container py-4">
+  <div class="mb-4">
+    <h1 class="h3 fw-bold text-primary mb-1">Comunicados</h1>
+    <p class="text-muted mb-0">Avisos del Sacerdote y del Coordinador de tu capilla</p>
+  </div>
+
+  @if (mensajeError()) {
+    <div class="alert alert-danger">{{ mensajeError() }}</div>
+  }
+
+  @if (comunicados().length === 0) {
+    <p class="text-muted text-center py-4 mb-0">No hay comunicados publicados por el momento.</p>
+  } @else {
+    <div class="row g-3">
+      @for (c of comunicados(); track c.id_comunicado) {
+        <div class="col-md-6">
+          <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                <h3 class="h6 fw-bold text-primary mb-0">{{ c.titulo }}</h3>
+                <span class="text-muted small text-nowrap">{{ c.fecha_publicacion | date:'dd/MM/yyyy' }}</span>
+              </div>
+              <p class="mb-0">{{ c.mensaje }}</p>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

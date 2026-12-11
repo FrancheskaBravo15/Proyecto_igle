@@ -1,0 +1,31 @@
+<div class="container py-5">
+    <div class="mb-4">
+        <h1 class="page-hero-title fw-bold text-primary">Nuestra parroquia</h1>
+        <p class="text-muted mb-0">Más de 40 años acompañando a nuestra comunidad</p>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-4 p-lg-5">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-8">
+                    <h2 class="h4 fw-bold text-primary mb-3">Una comunidad de fé y servicio</h2>
+                    <p class="text-muted" style="line-height: 1.7;">
+                        La Parroquia Nuestra Señora de Guadalupe es una comunidad comprometida con el acompañamiento espiritual de sus feligreses. Desde hace más de 40 años servimos con amor, fe y esperanza, ofreciendo los sacramentos y servicios pastorales a toda persona que
+                        nos necesite.
+                    </p>
+                    <div class="d-flex gap-5 flex-wrap mt-4">
+                        @for (stat of stats(); track stat.label) {
+                        <div>
+                            <div class="h3 fw-bold text-warning-emphasis mb-0">{{ stat.value }}</div>
+                            <div class="text-muted small">{{ stat.label }}</div>
+                        </div>
+                        }
+                    </div>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <img src="/imagen-tarjeta.png" alt="Capilla de la parroquia" class="rounded-4 mx-auto" style="width: 180px; height: 200px; object-fit: cover;" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

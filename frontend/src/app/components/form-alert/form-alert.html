@@ -1,0 +1,5 @@
+@if (mensaje) {
+  <div class="alert py-2" [class.alert-danger]="tipo === 'error'" [class.alert-success]="tipo === 'exito'" role="alert">
+    {{ mensaje }}
+  </div>
+}

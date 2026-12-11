@@ -1,0 +1,131 @@
+<div class="page-wrapper container-fluid py-4">
+  <div class="mb-4 d-flex justify-content-between align-items-start flex-wrap gap-2">
+    <div>
+      <h1 class="h3 fw-bold text-primary mb-1">Eucaristías</h1>
+    </div>
+    <div class="d-flex gap-2 flex-wrap">
+      <button class="btn btn-outline-primary d-inline-flex align-items-center gap-2" [disabled]="marcandoRealizadas()" (click)="marcarRealizadas()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        {{ marcandoRealizadas() ? 'Actualizando...' : 'Marcar pasadas como realizadas' }}
+      </button>
+      <button class="btn btn-primary d-inline-flex align-items-center gap-2" (click)="openModal()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        Nueva misa
+      </button>
+    </div>
+  </div>
+
+  @if (mensajeError()) {
+    <div class="alert alert-danger">{{ mensajeError() }}</div>
+  }
+  @if (mensajeExito()) {
+    <div class="alert alert-success">{{ mensajeExito() }}</div>
+  }
+
+  <div class="card shadow-sm border-0">
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead>
+            <tr>
+              <th>Capilla</th>
+              <th>Día</th>
+              <th>Fecha</th>
+              <th>H. Inicio</th>
+              <th>H. Fin</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (m of misas(); track m.id_eucaristia) {
+              <tr>
+                <td>{{ capillaNombre(m) }}</td>
+                <td>{{ diaLabel(m.dia_semana) }}</td>
+                <td>{{ formatearFecha(m.fecha) }}</td>
+                <td>{{ m.hora_inicio.slice(0,5) }}</td>
+                <td>{{ m.hora_fin?.slice(0,5) }}</td>
+                <td>
+                  <span
+                    class="badge rounded-pill"
+                    [class]="m.estado === 'Activa' ? 'bg-success-subtle text-success' : m.estado === 'Programada' ? 'bg-warning-subtle text-warning-emphasis' : m.estado === 'Realizada' ? 'bg-secondary-subtle text-secondary-emphasis' : 'bg-danger-subtle text-danger'"
+                  >
+                    {{ m.estado }}
+                  </span>
+                </td>
+                <td>
+                  <button type="button" class="btn btn-sm btn-outline-primary" (click)="editar(m)">Editar</button>
+                  <button type="button" class="btn btn-sm btn-outline-danger" (click)="eliminar(m)">Eliminar</button>
+                </td>
+              </tr>
+            }
+            @if (misas().length === 0) {
+              <tr><td colspan="7" class="text-muted text-center py-4">No hay horarios de eucaristía registrados</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Nueva/editar misa -->
+@if (showModal) {
+  <div class="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-dark bg-opacity-50 p-3" style="z-index:1055;">
+    <div class="card shadow-lg border-0" style="width:100%; max-width:480px; max-height:90vh; overflow-y:auto;" (click)="$event.stopPropagation()">
+      <div class="card-body p-4">
+        <h2 class="h5 fw-bold text-primary mb-3">{{ editando ? 'Editar misa' : 'Nueva misa' }}</h2>
+
+        @if (mensajeError()) {
+          <div class="alert alert-danger">{{ mensajeError() }}</div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label">Capilla</label>
+          <select class="form-select" [(ngModel)]="nueva.id_capilla" name="capilla">
+            <option [ngValue]="undefined">Seleccionar capilla</option>
+            @for (c of capillas(); track c.id_capilla) { <option [ngValue]="c.id_capilla">{{ c.nombre }}</option> }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Fecha</label>
+          <input type="date" class="form-control" [ngModel]="nueva.fecha" (ngModelChange)="onFechaChange($event)" name="fecha" />
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">H. Inicio</label>
+            <select class="form-select" [ngModel]="nueva.hora_inicio" (ngModelChange)="onHoraInicioChange($event)" name="hInicio">
+              <option [ngValue]="undefined">Seleccionar</option>
+              @for (h of opcionesHora; track h) { <option [value]="h">{{ h }}</option> }
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">H. Fin</label>
+            <select class="form-select" [(ngModel)]="nueva.hora_fin" name="hFin">
+              <option [ngValue]="undefined">Seleccionar</option>
+              @for (h of opcionesHora; track h) { <option [value]="h">{{ h }}</option> }
+            </select>
+          </div>
+        </div>
+
+        <div class="mb-3 mt-3">
+          <label class="form-label">Estado</label>
+          <select class="form-select" [(ngModel)]="nueva.estado" name="estado">
+            @for (e of estadosEdicion; track e) { <option [value]="e">{{ e }}</option> }
+          </select>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2 mt-4">
+          <button type="button" class="btn btn-outline-secondary" (click)="showModal = false">Cancelar</button>
+          <button type="button" class="btn btn-primary" [disabled]="guardando()" (click)="guardar()">{{ guardando() ? 'Guardando...' : 'Guardar' }}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+}

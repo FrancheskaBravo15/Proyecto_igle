@@ -1,0 +1,416 @@
+<div class="page-wrapper container-fluid py-4">
+  <div class="mb-4 d-flex justify-content-between align-items-start flex-wrap gap-2">
+    <div>
+      <h1 class="h3 fw-bold text-primary mb-1">Catequesis</h1>
+    </div>
+    <button class="btn btn-primary d-inline-flex align-items-center gap-2" (click)="openModal()">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+      </svg>
+      Nueva inscripción
+    </button>
+  </div>
+
+  @if (mensajeError()) {
+    <div class="alert alert-danger">{{ mensajeError() }}</div>
+  }
+  @if (mensajeExito()) {
+    <div class="alert alert-success">{{ mensajeExito() }}</div>
+  }
+
+  <!-- Navegación por pestañas -->
+  <ul class="nav nav-pills gap-1 mb-4 flex-wrap">
+    <li class="nav-item">
+      <button type="button" class="nav-link d-inline-flex align-items-center gap-2" [class.active]="seccionActiva() === 'inscripciones'" (click)="seccionActiva.set('inscripciones')">
+        Inscripciones
+        <span class="badge rounded-pill text-bg-secondary">{{ inscripciones().length }}</span>
+      </button>
+    </li>
+    <li class="nav-item">
+      <button type="button" class="nav-link d-inline-flex align-items-center gap-2" [class.active]="seccionActiva() === 'sinCertificado'" (click)="seccionActiva.set('sinCertificado')">
+        Sin certificado
+        <span class="badge rounded-pill text-bg-secondary">{{ finalizadosSinCertificado().length }}</span>
+      </button>
+    </li>
+    <li class="nav-item">
+      <button type="button" class="nav-link d-inline-flex align-items-center gap-2" [class.active]="seccionActiva() === 'porValidar'" (click)="seccionActiva.set('porValidar')">
+        Por validar
+        <span class="badge rounded-pill text-bg-secondary">{{ certificadosPendientes().length }}</span>
+      </button>
+    </li>
+    <li class="nav-item">
+      <button type="button" class="nav-link d-inline-flex align-items-center gap-2" [class.active]="seccionActiva() === 'emitidos'" (click)="seccionActiva.set('emitidos')">
+        Emitidos
+        <span class="badge rounded-pill text-bg-secondary">{{ finalizadosConCertificado().length }}</span>
+      </button>
+    </li>
+  </ul>
+
+  @if (seccionActiva() === 'inscripciones') {
+    <!-- Filtros -->
+    <div class="row g-2 mb-3">
+      <div class="col-md-8">
+        <div class="input-group">
+          <span class="input-group-text">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </span>
+          <input type="text" class="form-control" [(ngModel)]="busqueda" placeholder="Buscar por nombre o cédula..." />
+        </div>
+      </div>
+      <div class="col-md-4">
+        <select [(ngModel)]="filtroCapilla" class="form-select">
+          <option [ngValue]="''">Todas las capillas</option>
+          @for (c of capillas(); track c.id_capilla) { <option [ngValue]="c.id_capilla">{{ c.nombre }}</option> }
+        </select>
+      </div>
+    </div>
+
+    <!-- Tabla inscripciones -->
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Cédula</th>
+                <th>Nivel</th>
+                <th>Capilla</th>
+                <th>Catequista</th>
+                <th>Fecha inscripción</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (i of inscripcionesFiltradas; track i.id_inscrito) {
+                <tr>
+                  <td>{{ i.nombres }}</td>
+                  <td>{{ i.cedula }}</td>
+                  <td>{{ i.nivel }}</td>
+                  <td>{{ capillaNombre(i) }}</td>
+                  <td>{{ catequistaNombre(i) }}</td>
+                  <td>{{ i.fecha_inscripcion.slice(0,10) }}</td>
+                  <td>
+                    <span
+                      class="badge rounded-pill"
+                      [class]="i.estado === 'Activo' ? 'bg-success-subtle text-success' : i.estado === 'Pendiente' ? 'bg-warning-subtle text-warning-emphasis' : 'bg-primary-subtle text-primary'"
+                    >
+                      {{ i.estado }}
+                    </span>
+                  </td>
+                  <td>
+                    @if (estaBloqueadoPorCertificado(i)) {
+                      <span class="text-muted small" title="Finalizado con certificado emitido: registro cerrado">Cerrado</span>
+                    } @else {
+                      <button type="button" class="btn btn-sm btn-outline-primary" (click)="editar(i)">Editar</button>
+                      <button type="button" class="btn btn-sm btn-outline-danger" (click)="eliminar(i)">Eliminar</button>
+                    }
+                  </td>
+                </tr>
+              }
+              @if (inscripcionesFiltradas.length === 0) {
+                <tr><td colspan="8" class="text-muted text-center py-4">No se encontraron inscripciones</td></tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (seccionActiva() === 'sinCertificado') {
+    <!-- Sin certificado -->
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
+          <div>
+            <h3 class="h6 fw-bold text-primary mb-1">Sin certificado</h3>
+            <p class="text-muted mb-0">Inscritos con estado <strong>Finalizado</strong> que todavía no tienen su certificado de catequesis emitido.</p>
+          </div>
+          <button class="btn btn-primary" [disabled]="generandoCertificados() || clasificandoCertificados() || finalizadosSinCertificado().length === 0" (click)="generarCertificados()">
+            {{ generandoCertificados() ? 'Generando...' : 'Generar certificado' }}
+          </button>
+        </div>
+
+        @if (clasificandoCertificados()) {
+          <p class="text-muted text-center py-3 mb-0">Verificando certificados...</p>
+        } @else if (finalizadosSinCertificado().length === 0) {
+          <p class="text-muted text-center py-3 mb-0">No hay inscritos finalizados pendientes de certificado.</p>
+        } @else {
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead>
+                <tr>
+                  <th>Nombre</th>
+                  <th>Cédula</th>
+                  <th>Nivel</th>
+                  <th>Capilla</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (i of finalizadosSinCertificado(); track i.id_inscrito) {
+                  <tr>
+                    <td>{{ i.nombres }}</td>
+                    <td>{{ i.cedula }}</td>
+                    <td>{{ i.nivel }}</td>
+                    <td>{{ capillaNombre(i) }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  @if (seccionActiva() === 'porValidar') {
+    <!-- Certificados por validar (autosubidos por el Laico) -->
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <h3 class="h6 fw-bold text-primary mb-1">Certificados por validar</h3>
+        <p class="text-muted mb-3">Certificados que un Laico subió como respaldo (de otra parroquia u ocasión anterior). Revisa el archivo antes de aprobar: solo así habilita la inscripción al siguiente nivel de catequesis.</p>
+
+        @if (certificadosPendientes().length === 0) {
+          <p class="text-muted text-center py-3 mb-0">No hay certificados pendientes de validación.</p>
+        } @else {
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead>
+                <tr>
+                  <th>Solicitante</th>
+                  <th>Tipo</th>
+                  <th>Fecha de solicitud</th>
+                  <th>Archivo</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (c of certificadosPendientes(); track c.id_certificado) {
+                  <tr>
+                    <td>{{ solicitanteNombre(c) }}</td>
+                    <td>{{ c.tipo }}</td>
+                    <td>{{ c.fecha_solicitud?.slice(0,10) }}</td>
+                    <td>
+                      <button type="button" class="btn btn-sm btn-outline-secondary" (click)="verArchivoCertificado(c)">Ver archivo</button>
+                    </td>
+                    <td>
+                      <button type="button" class="btn btn-sm btn-success" [disabled]="procesandoCertificado() === c.id_certificado" (click)="aprobarCertificadoPendiente(c)">Aprobar</button>
+                      <button type="button" class="btn btn-sm btn-outline-danger" [disabled]="procesandoCertificado() === c.id_certificado" (click)="rechazarCertificadoPendiente(c)">Rechazar</button>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  @if (seccionActiva() === 'emitidos') {
+    <!-- Certificados emitidos -->
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <h3 class="h6 fw-bold text-primary mb-3">Certificados emitidos</h3>
+
+        <!-- Filtros -->
+        <div class="row g-2 mb-3">
+          <div class="col-md-8">
+            <div class="input-group">
+              <span class="input-group-text">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+              </span>
+              <input type="text" class="form-control" [(ngModel)]="busquedaEmitidos" placeholder="Buscar por nombre o cédula..." />
+            </div>
+          </div>
+          <div class="col-md-4">
+            <select [(ngModel)]="filtroCapillaEmitidos" class="form-select">
+              <option [ngValue]="''">Todas las capillas</option>
+              @for (c of capillas(); track c.id_capilla) { <option [ngValue]="c.id_capilla">{{ c.nombre }}</option> }
+            </select>
+          </div>
+        </div>
+
+        @if (emitidosFiltrados.length === 0) {
+          <p class="text-muted text-center py-3 mb-0">{{ finalizadosConCertificado().length === 0 ? 'Aún no se ha emitido ningún certificado.' : 'No se encontraron certificados con esos filtros.' }}</p>
+        } @else {
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead>
+                <tr>
+                  <th>Nombre</th>
+                  <th>Cédula</th>
+                  <th>Nivel</th>
+                  <th>Capilla</th>
+                  <th>Fecha de emisión</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (f of emitidosFiltrados; track f.inscrito.id_inscrito) {
+                  <tr>
+                    <td>{{ f.inscrito.nombres }}</td>
+                    <td>{{ f.inscrito.cedula }}</td>
+                    <td>{{ f.inscrito.nivel }}</td>
+                    <td>{{ capillaNombre(f.inscrito) }}</td>
+                    <td>{{ f.certificado.fecha_emision?.slice(0,10) }}</td>
+                    <td>
+                      <button type="button" class="btn btn-sm btn-outline-primary" (click)="verCertificado(f.certificado)">Ver</button>
+                      <button type="button" class="btn btn-sm btn-outline-secondary" (click)="descargarCertificado(f.certificado, f.inscrito.nombres)">Descargar</button>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>
+
+<!-- Modal Nueva inscripción -->
+@if (showModal && !editando) {
+  <div class="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-dark bg-opacity-50 p-3" style="z-index:1055;">
+    <div class="card shadow-lg border-0" style="width:100%; max-width:520px; max-height:90vh; overflow-y:auto;" (click)="$event.stopPropagation()">
+      <div class="card-body p-4">
+        <h2 class="h5 fw-bold text-primary mb-3">Nueva inscripción</h2>
+
+        @if (mensajeError()) {
+          <div class="alert alert-danger">{{ mensajeError() }}</div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label">Nivel</label>
+          <select class="form-select" [ngModel]="nueva.nivel" (ngModelChange)="onNivelChange($event)" name="nivel">
+            @for (n of niveles; track n) { <option [value]="n">{{ n }}</option> }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Cédula</label>
+          <div class="input-group">
+            <input type="text" class="form-control" [ngModel]="nueva.cedula" (ngModelChange)="onCedulaChange($event)" name="cedula" placeholder="0000000000" maxlength="10" inputmode="numeric" />
+            <button type="button" class="btn btn-outline-secondary" [disabled]="buscandoCedula()" (click)="buscarPorCedula()" title="Buscar por cédula">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </button>
+          </div>
+          @if (busquedaCedulaMsg()) {
+            <div class="text-muted small mt-1">{{ busquedaCedulaMsg() }}</div>
+          }
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">Nombres</label>
+            <input type="text" class="form-control" [(ngModel)]="nueva.nombres" [attr.readonly]="personaEnSistema() ? '' : null" name="nombres" placeholder="Nombres de la persona a inscribir" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Apellidos</label>
+            <input type="text" class="form-control" [(ngModel)]="nuevaApellidos" [attr.readonly]="personaEnSistema() ? '' : null" name="apellidos" placeholder="Apellidos de la persona a inscribir" />
+          </div>
+        </div>
+
+        <div class="mb-3 mt-3">
+          <label class="form-label">Capilla</label>
+          <select class="form-select" [(ngModel)]="nueva.id_capilla" name="capilla">
+            <option [ngValue]="undefined">Seleccionar capilla</option>
+            @for (c of capillas(); track c.id_capilla) { <option [ngValue]="c.id_capilla">{{ c.nombre }}</option> }
+          </select>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">Fecha de inscripción</label>
+            <input type="date" class="form-control" [(ngModel)]="nueva.fecha_inscripcion" name="fecha_inscripcion" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Monto</label>
+            <input type="number" class="form-control" [(ngModel)]="nueva.monto" name="monto" min="0" step="0.01" />
+          </div>
+        </div>
+
+        @if (!certificadoValidado()) {
+          <div class="mb-3 mt-3">
+            <label class="form-label">Certificado prerrequisito (foto o PDF)</label>
+            <div>
+              <label class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 mb-1">
+                <input type="file" hidden accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelect($event, 'certificadoNuevoArchivo')" />
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                {{ certificadoNuevoArchivo.nombre() || 'Subir certificado' }}
+              </label>
+            </div>
+            @if (certificadoNuevoArchivo.error()) {
+              <div class="text-danger small mt-1">{{ certificadoNuevoArchivo.error() }}</div>
+            }
+          </div>
+        }
+
+        <div class="mb-3 mt-3">
+          <label class="form-label">Comprobante de pago (foto o PDF)</label>
+          <div>
+            <label class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 mb-1">
+              <input type="file" hidden accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelect($event, 'comprobanteArchivo')" />
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              {{ comprobanteArchivo.nombre() || 'Subir comprobante' }}
+            </label>
+          </div>
+          @if (comprobanteArchivo.error()) {
+            <div class="text-danger small mt-1">{{ comprobanteArchivo.error() }}</div>
+          }
+        </div>
+
+        <div class="d-flex justify-content-end gap-2 mt-4">
+          <button type="button" class="btn btn-outline-secondary" [disabled]="guardando()" (click)="showModal = false">Cancelar</button>
+          <button type="button" class="btn btn-primary" [disabled]="guardando()" (click)="guardar()">{{ guardando() ? 'Guardando...' : 'Guardar' }}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- Modal Editar inscripción -->
+@if (showModal && editando) {
+  <div class="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-dark bg-opacity-50 p-3" style="z-index:1055;">
+    <div class="card shadow-lg border-0" style="width:100%; max-width:480px; max-height:90vh; overflow-y:auto;" (click)="$event.stopPropagation()">
+      <div class="card-body p-4">
+        <h2 class="h5 fw-bold text-primary mb-3">Editar inscripción — {{ editando.nombres }}</h2>
+
+        @if (mensajeError()) {
+          <div class="alert alert-danger">{{ mensajeError() }}</div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label">Catequista asignado</label>
+          <select class="form-select" [(ngModel)]="edicion.id_catequista" name="id_catequista">
+            <option [ngValue]="''">Sin asignar</option>
+            @for (c of catequistas(); track c.id_usuario) { <option [ngValue]="c.id_usuario">{{ c.nombres }} {{ c.apellidos }}</option> }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Estado</label>
+          <select class="form-select" [(ngModel)]="edicion.estado" name="estado">
+            @for (e of estados; track e) { <option [value]="e">{{ e }}</option> }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Nota</label>
+          <input type="text" class="form-control" [(ngModel)]="edicion.nota" name="nota" placeholder="Nota opcional" />
+        </div>
+
+        <div class="d-flex justify-content-end gap-2 mt-4">
+          <button type="button" class="btn btn-outline-secondary" [disabled]="guardando()" (click)="showModal = false">Cancelar</button>
+          <button type="button" class="btn btn-primary" [disabled]="guardando()" (click)="guardar()">{{ guardando() ? 'Guardando...' : 'Guardar' }}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+}

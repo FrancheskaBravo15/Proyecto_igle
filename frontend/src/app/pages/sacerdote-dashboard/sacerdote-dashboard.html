@@ -1,0 +1,156 @@
+<div class="page-wrapper container-fluid py-4">
+    <div class="mb-4 d-flex justify-content-between align-items-start flex-wrap gap-2">
+        <div>
+            <h1 class="h3 fw-bold text-primary mb-1">Dashboard</h1>
+        </div>
+    </div>
+
+    @if (mensajeError()) {
+    <div class="alert alert-danger">{{ mensajeError() }}</div>
+    }
+
+    <!-- Stat cards -->
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <div class="bg-primary-subtle text-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-2" style="width:44px;height:44px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+              <line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/>
+            </svg>
+                    </div>
+                    <div class="h4 fw-bold text-primary mb-0">{{ totalInscritos() }}</div>
+                    <div class="text-uppercase text-muted small fw-bold">Inscritos</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <div class="bg-warning-subtle text-warning-emphasis rounded-circle d-inline-flex align-items-center justify-content-center mb-2" style="width:44px;height:44px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="4" width="18" height="18" rx="2"/>
+              <line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+                    </div>
+                    <div class="h4 fw-bold text-primary mb-0">{{ totalEventos() }}</div>
+                    <div class="text-uppercase text-muted small fw-bold">Eventos</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <div class="bg-success-subtle text-success rounded-circle d-inline-flex align-items-center justify-content-center mb-2" style="width:44px;height:44px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="8" x2="12" y2="16"/>
+              <path d="M9.5 10a2.5 2.5 0 0 1 5 0c0 2-5 3-5 4a2.5 2.5 0 0 0 5 0"/>
+            </svg>
+                    </div>
+                    <div class="h4 fw-bold text-primary mb-0">{{ formatMonto(balanceTotal()) }}</div>
+                    <div class="text-uppercase text-muted small fw-bold">Balance</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <div class="bg-danger-subtle text-danger rounded-circle d-inline-flex align-items-center justify-content-center mb-2" style="width:44px;height:44px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+                    </div>
+                    <div class="h4 fw-bold text-primary mb-0">{{ totalEucaristias() }}</div>
+                    <div class="text-uppercase text-muted small fw-bold">Eucaristías</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <!-- Solicitudes recientes -->
+        <div class="col-lg-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h2 class="h6 fw-bold text-primary mb-0">Solicitudes recientes</h2>
+                        <a routerLink="/sacerdote/solicitud" class="link-primary small">Ver todas</a>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Nombres</th>
+                                    <th>Sacramento</th>
+                                    <th>Capilla</th>
+                                    <th>Estado</th>
+                                    <th>Acción</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (s of solicitudes(); track s.id_solicitud) {
+                                <tr>
+                                    <td>{{ s.solicitante_nombres }} {{ s.solicitante_apellidos }}</td>
+                                    <td>{{ s.sacramento }}</td>
+                                    <td>{{ s.capilla_nombre ?? '—' }}</td>
+                                    <td><span class="badge rounded-pill bg-warning-subtle text-warning-emphasis">{{ s.estado }}</span></td>
+                                    <td>
+                                        <a routerLink="/sacerdote/solicitud" class="btn btn-sm btn-outline-primary">Asignar fecha</a>
+                                    </td>
+                                </tr>
+                                } @if (solicitudes().length === 0) {
+                                <tr>
+                                    <td colspan="5" class="text-muted text-center py-4">No hay solicitudes pendientes</td>
+                                </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Últimos movimientos -->
+        <div class="col-lg-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h2 class="h6 fw-bold text-primary mb-0">Últimos movimientos</h2>
+                        <a routerLink="/sacerdote/finanzas" class="link-primary small">Ver todos</a>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th>Descripción</th>
+                                    <th>Tipo</th>
+                                    <th>Monto</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (m of movimientos(); track m.id_movimiento) {
+                                <tr>
+                                    <td>{{ formatFecha(m.fecha) }}</td>
+                                    <td>{{ m.descripcion }}</td>
+                                    <td>
+                                        <span [class]="m.tipo === 'Ingreso' ? 'badge rounded-pill bg-success-subtle text-success' : 'badge rounded-pill bg-danger-subtle text-danger'">{{ m.tipo }}</span>
+                                    </td>
+                                    <td [class]="m.tipo === 'Ingreso' ? 'text-success fw-semibold' : 'text-danger fw-semibold'">{{ m.tipo === 'Ingreso' ? '+' : '-' }}{{ formatMonto(m.monto) }}</td>
+                                </tr>
+                                } @if (movimientos().length === 0) {
+                                <tr>
+                                    <td colspan="4" class="text-muted text-center py-4">Sin movimientos registrados</td>
+                                </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

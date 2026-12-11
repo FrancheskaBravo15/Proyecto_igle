@@ -1,0 +1,103 @@
+<div class="page-wrapper container-fluid py-4">
+  <div class="mb-4 d-flex justify-content-between align-items-start flex-wrap gap-2">
+    <div>
+      <h1 class="h3 fw-bold text-primary mb-1">Reportes</h1>
+      <p class="text-muted mb-0">{{ capilla }}</p>
+    </div>
+    <button class="btn btn-primary no-print" (click)="exportarPDF()">Exportar</button>
+  </div>
+
+  @if (mensajeError()) {
+    <div class="alert alert-danger">{{ mensajeError() }}</div>
+  }
+
+  <div class="row g-3 mb-4">
+    @for (s of stats(); track s.label) {
+      <div class="col-6 col-md-3">
+        <div class="card shadow-sm border-0 h-100">
+          <div class="card-body">
+            <div class="text-uppercase text-muted small fw-bold">{{ s.label }}</div>
+            <div class="h4 fw-bold text-primary mb-0">{{ s.valor }}</div>
+            <div class="text-muted small">{{ s.sub }}</div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="row g-3">
+    <!-- Catequesis -->
+    <div class="col-lg-6">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body">
+          <h3 class="h6 fw-bold text-primary mb-3">Progreso catequesis</h3>
+          @for (c of catequesis(); track c.nivel) {
+            <div class="mb-3">
+              <div class="d-flex justify-content-between mb-1">
+                <span class="fw-semibold">{{ c.nivel }}</span>
+                <span class="text-muted small">{{ c.finalizados }} finalizados · {{ c.activos }} activos de {{ c.inscritos }}</span>
+              </div>
+              <div class="progress" style="height:8px;">
+                <div class="progress-bar" [style.width.%]="pct(c.finalizados, c.inscritos)"></div>
+              </div>
+            </div>
+          } @empty {
+            <p class="text-muted text-center py-4 mb-0">No hay inscritos en catequesis todavía.</p>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Eventos -->
+    <div class="col-lg-6">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body">
+          <h3 class="h6 fw-bold text-primary mb-3">Eventos realizados</h3>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle">
+              <thead>
+                <tr><th>Evento</th><th>Fecha</th></tr>
+              </thead>
+              <tbody>
+                @for (e of eventosRealizados(); track e.id_evento) {
+                  <tr>
+                    <td>{{ e.nombre }}</td>
+                    <td>{{ e.fecha | slice:0:10 }}</td>
+                  </tr>
+                } @empty {
+                  <tr><td colspan="2"><p class="text-muted text-center py-4 mb-0">No hay eventos realizados todavía.</p></td></tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Solicitudes por mes -->
+  <div class="card shadow-sm border-0 mt-3">
+    <div class="card-body">
+      <h3 class="h6 fw-bold text-primary mb-3">Solicitudes por mes</h3>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead>
+            <tr><th>Mes</th><th>Pendientes</th><th>Atendidas</th><th>Total</th></tr>
+          </thead>
+          <tbody>
+            @for (s of solicitudesPorMes(); track s.mes) {
+              <tr>
+                <td>{{ s.mes }}</td>
+                <td><span class="badge rounded-pill bg-warning-subtle text-warning-emphasis">{{ s.pendientes }}</span></td>
+                <td><span class="badge rounded-pill bg-success-subtle text-success">{{ s.atendidas }}</span></td>
+                <td>{{ s.pendientes + s.atendidas }}</td>
+              </tr>
+            } @empty {
+              <tr><td colspan="4"><p class="text-muted text-center py-4 mb-0">No hay solicitudes registradas.</p></td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

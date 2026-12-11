@@ -1,0 +1,49 @@
+<div class="container py-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+    <div>
+      <h1 class="h3 fw-bold text-primary mb-1">Eventos y Noticias</h1>
+      <p class="text-muted mb-0">Parroquia Nuestra Señora de Guadalupe</p>
+    </div>
+    <div class="btn-group" role="group">
+      <button type="button" [class]="'btn btn-outline-primary' + (filtro() === '' ? ' active' : '')" (click)="filtro.set('')">Todos</button>
+      <button type="button" [class]="'btn btn-outline-primary' + (filtro() === 'Parroquial' ? ' active' : '')" (click)="filtro.set('Parroquial')">Parroquiales</button>
+      <button type="button" [class]="'btn btn-outline-primary' + (filtro() === 'Capilla' ? ' active' : '')" (click)="filtro.set('Capilla')">Capilla</button>
+    </div>
+  </div>
+
+  @if (mensajeError()) {
+    <div class="alert alert-danger">{{ mensajeError() }}</div>
+  }
+
+  @if (eventos().length === 0) {
+    <p class="text-muted text-center py-4 mb-0">No hay eventos registrados.</p>
+  } @else {
+    <div class="row g-3">
+      @for (e of eventos(); track e.id_evento) {
+        <div class="col-md-6 col-lg-4">
+          <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span [class]="'badge rounded-pill ' + (e.tipo_ambito === 'Parroquial' ? 'bg-primary-subtle text-primary' : 'bg-secondary-subtle text-secondary-emphasis')">{{ e.tipo_ambito }}</span>
+                <span class="text-muted small">{{ e.hora_inicio }}</span>
+              </div>
+              <h3 class="h6 fw-bold text-primary mb-2">{{ e.nombre }}</h3>
+              <div class="d-flex align-items-center gap-1 text-muted small mb-1">
+                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+                {{ e.fecha | date:'dd/MM/yyyy' }}
+              </div>
+              <div class="d-flex align-items-center gap-1 text-muted small mb-0">
+                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                </svg>
+                {{ e.lugar || capillaNombre(e) }}
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

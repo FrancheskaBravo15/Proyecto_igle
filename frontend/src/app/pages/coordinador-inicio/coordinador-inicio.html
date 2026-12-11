@@ -1,0 +1,93 @@
+<div class="page-wrapper container-fluid py-4">
+  @if (mensajeError()) {
+    <div class="alert alert-danger">{{ mensajeError() }}</div>
+  }
+
+  <!-- Stats -->
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-md-4">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body">
+          <div class="text-uppercase text-muted small fw-bold">Inscritos capilla</div>
+          <div class="h4 fw-bold text-primary mb-0">{{ totalInscritos() }}</div>
+          <div class="text-muted small">{{ capilla }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-4">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body">
+          <div class="text-uppercase text-muted small fw-bold">Eventos este mes</div>
+          <div class="h4 fw-bold text-primary mb-0">{{ totalEventosMes() }}</div>
+          <div class="text-muted small">Capilla y parroquiales</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-4">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body">
+          <div class="text-uppercase text-muted small fw-bold">Solicitudes pendientes</div>
+          <div class="h4 fw-bold text-primary mb-0">{{ totalPendientes() }}</div>
+          <div class="text-muted small">por validar</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <!-- Eventos de mi capilla -->
+    <div class="col-lg-6">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body">
+          <h3 class="h6 fw-bold text-primary mb-3">Eventos de mi capilla</h3>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle">
+              <thead>
+                <tr>
+                  <th>Evento</th>
+                  <th>Tipo</th>
+                  <th>Fecha</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (e of eventos(); track e.id_evento) {
+                  <tr>
+                    <td>{{ e.nombre }}</td>
+                    <td>
+                      <span class="badge rounded-pill" [class.bg-primary-subtle]="e.tipo_ambito === 'Capilla'" [class.text-primary]="e.tipo_ambito === 'Capilla'" [class.bg-warning-subtle]="e.tipo_ambito !== 'Capilla'" [class.text-warning-emphasis]="e.tipo_ambito !== 'Capilla'">{{ e.tipo_ambito }}</span>
+                    </td>
+                    <td>{{ e.fecha | slice:0:10 }}</td>
+                  </tr>
+                } @empty {
+                  <tr><td colspan="3"><p class="text-muted text-center py-4 mb-0">No hay eventos registrados.</p></td></tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Catequesis por nivel -->
+    <div class="col-lg-6">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body">
+          <h3 class="h6 fw-bold text-primary mb-3">Catequesis por nivel</h3>
+          @for (c of catequesis(); track c.nivel) {
+            <div class="mb-3">
+              <div class="d-flex justify-content-between mb-1">
+                <span class="fw-semibold">{{ c.nivel }}</span>
+                <span class="text-muted small">{{ c.inscritos }}</span>
+              </div>
+              <div class="progress" style="height:8px;">
+                <div class="progress-bar" [style.width.%]="pct(c)"></div>
+              </div>
+            </div>
+          } @empty {
+            <p class="text-muted text-center py-4 mb-0">No hay inscritos en catequesis todavía.</p>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

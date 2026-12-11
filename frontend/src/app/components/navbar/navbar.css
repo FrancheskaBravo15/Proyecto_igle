@@ -1,0 +1,15 @@
+.notification-dropdown {
+  width: 380px !important;
+  max-width: min(380px, 92vw) !important;
+  max-height: 400px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  right: 40px !important;
+  left: auto !important;
+}
+
+.notification-dropdown .dropdown-item {
+  white-space: normal;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}

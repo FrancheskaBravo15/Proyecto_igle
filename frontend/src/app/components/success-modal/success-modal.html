@@ -1,0 +1,15 @@
+@if (visible) {
+  <div class="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-dark bg-opacity-50 p-3" style="z-index:1055;" (click)="closed.emit()">
+    <div class="card shadow-lg border-0 text-center" style="width:100%; max-width:380px;" (click)="$event.stopPropagation()">
+      <div class="card-body p-4 position-relative">
+        <button type="button" class="btn-close position-absolute top-0 end-0 m-3" (click)="closed.emit()"></button>
+        <div class="bg-success rounded-circle d-inline-flex align-items-center justify-content-center mx-auto mb-3" style="width:72px;height:72px;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </div>
+        <p class="mb-0">{{ message }}</p>
+      </div>
+    </div>
+  </div>
+}

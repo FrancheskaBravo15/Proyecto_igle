@@ -1,0 +1,56 @@
+/* La app ocupa exactamente un viewport y no se desplaza como documento:
+   navbar, sidebar y footer quedan estáticos en pantalla, y es .app-shell
+   quien scrollea internamente cuando el contenido de una página es largo. */
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* padding-bottom reserva el alto real del footer (fixed, fuera del flujo)
+   dentro de esta fila, para que tanto el sidebar como .app-shell midan
+   exactamente el espacio visible entre el navbar y el footer — ambos se
+   estiran igual (align-items:stretch) sin cálculos de píxeles propios. */
+.app-row {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: stretch;
+  min-height: 0;
+  padding-bottom: var(--footer-height, 80px);
+  box-sizing: border-box;
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  background-color: var(--white);
+}
+
+/* Al imprimir (p. ej. "Exportar PDF" en Reportes), este shell de un viewport
+   fijo debe dejar de recortar: sin esto, solo se imprime lo que cabía en la
+   pantalla, no el documento completo. navbar/sidebar/footer ya se ocultan
+   aparte (ver styles.css), así que aquí basta con volver todo a flujo normal. */
+@media print {
+  :host {
+    display: block;
+    height: auto;
+    overflow: visible;
+  }
+
+  .app-row {
+    display: block;
+    height: auto;
+    padding-bottom: 0;
+  }
+
+  .app-shell {
+    display: block;
+    height: auto;
+    overflow: visible;
+  }
+}

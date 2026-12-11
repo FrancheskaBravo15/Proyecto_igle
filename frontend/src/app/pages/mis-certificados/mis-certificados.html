@@ -1,0 +1,55 @@
+<div class="container py-4">
+  <div class="mb-4">
+    <h1 class="h3 fw-bold text-primary mb-1">Mis Certificados</h1>
+    <p class="text-muted mb-0">Documentos de catequesis emitidos</p>
+  </div>
+
+  @if (mensajeError()) {
+    <div class="alert alert-danger">{{ mensajeError() }}</div>
+  }
+
+  @if (certificados().length === 0) {
+    <p class="text-muted text-center py-4 mb-0">No tienes certificados registrados.</p>
+  } @else {
+    <div class="row g-3">
+      @for (c of certificados(); track c.id_certificado) {
+        <div class="col-md-6 col-lg-4">
+          <div class="card shadow-sm border-0 h-100" [class.border-warning]="c.estado === 'Pendiente'">
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex align-items-start gap-3 mb-2">
+                <div class="bg-primary-subtle text-primary rounded-circle d-inline-flex align-items-center justify-content-center flex-shrink-0" style="width:44px;height:44px;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+                    <polyline points="10 9 9 9 8 9"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="fw-bold text-primary">{{ c.tipo }}</div>
+                  @if (c.archivo_nombre) {
+                    <div class="text-muted small d-flex align-items-center gap-1">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                      {{ c.archivo_nombre }}
+                    </div>
+                  }
+                  <div class="text-muted small">{{ capillaNombre(c.id_capilla) }}</div>
+                  <div class="text-muted small">
+                    @if (c.estado === 'Emitido') { Emitido el {{ c.fecha_emision | slice:0:10 }} }
+                    @else { Pendiente de emisión }
+                  </div>
+                </div>
+              </div>
+              <div class="d-flex align-items-center justify-content-between mt-auto pt-2 border-top">
+                <span [class]="'badge rounded-pill ' + (c.estado === 'Emitido' ? 'bg-success-subtle text-success' : 'bg-warning-subtle text-warning-emphasis')">{{ c.estado }}</span>
+                @if (c.estado === 'Emitido' && c.archivo_url) {
+                  <button type="button" class="btn btn-sm btn-outline-primary" (click)="descargar(c)">Descargar</button>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,171 @@
+<div class="page-wrapper container-fluid py-4">
+  @if (mensajeError()) {
+    <div class="alert alert-danger">{{ mensajeError() }}</div>
+  }
+  @if (mensajeExito()) {
+    <div class="alert alert-success">{{ mensajeExito() }}</div>
+  }
+
+  <div class="row g-3 mb-4">
+    @for (f of fondos(); track f.id_fondo) {
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="card shadow-sm border-0 h-100">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start">
+              <div class="text-uppercase text-muted small fw-bold">{{ f.nombre.toUpperCase() }}</div>
+              @if (puedeEditarFondo(f)) {
+                <button type="button" class="btn btn-sm btn-link p-0 text-decoration-none" (click)="editar(f)">Editar</button>
+              }
+            </div>
+            <div class="h4 fw-bold text-primary mb-1">${{ Number(f.saldo_actual).toLocaleString() }}</div>
+            <div class="text-muted small mb-2">{{ descripcion(f) }}</div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+      <h3 class="h6 fw-bold text-primary mb-3">Movimientos financieros</h3>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead>
+            <tr>
+              <th>DESCRIPCIÓN</th>
+              <th>FONDO</th>
+              <th>FECHA</th>
+              <th>TIPO</th>
+              <th>MONTO</th>
+              <th>ACCIONES</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (m of movimientos(); track m.id_movimiento) {
+              <tr>
+                <td>{{ m.descripcion || m.categoria || '—' }}</td>
+                <td>{{ m.fondo_nombre }}</td>
+                <td>{{ formatFecha(m.fecha) }}</td>
+                <td>
+                  <span [class]="'badge rounded-pill ' + (m.tipo.toLowerCase() === 'ingreso' ? 'bg-success-subtle text-success' : 'bg-danger-subtle text-danger')">{{ m.tipo }}</span>
+                </td>
+                <td [class]="montoSigno(m) > 0 ? 'text-success fw-semibold' : 'text-danger fw-semibold'">
+                  {{ montoSigno(m) > 0 ? '+' : '-' }}${{ Math.abs(montoSigno(m)).toFixed(2) }}
+                </td>
+                <td>
+                  @if (puedeEditarMovimiento(m)) {
+                    <button type="button" class="btn btn-sm btn-outline-primary" (click)="editarMovimiento(m)">Editar</button>
+                  }
+                </td>
+              </tr>
+            }
+            @if (!movimientos().length) {
+              <tr><td colspan="6" class="text-muted text-center py-4">No hay movimientos registrados.</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Editar fondo -->
+@if (showModal && editando) {
+  <div class="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-dark bg-opacity-50 p-3" style="z-index:1055;" (click)="closeOnOverlay($event)">
+    <div class="card shadow-lg border-0" style="width:100%; max-width:480px;" (click)="$event.stopPropagation()">
+      <div class="card-body p-4">
+        <h2 class="h5 fw-bold text-primary mb-3">Editar fondo</h2>
+
+        @if (mensajeError()) {
+          <div class="alert alert-danger">{{ mensajeError() }}</div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label">Nombre</label>
+          <input type="text" class="form-control" [(ngModel)]="nombreEditado" name="nombre" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Descripción</label>
+          <input type="text" class="form-control" [(ngModel)]="descripcionEditada" name="descripcion" placeholder="Descripción (opcional)" />
+        </div>
+
+        <div class="d-flex justify-content-end gap-2 mt-4">
+          <button type="button" class="btn btn-outline-secondary" (click)="cerrarModal()">Cancelar</button>
+          <button type="button" class="btn btn-primary" [disabled]="guardando()" (click)="guardar()">{{ guardando() ? 'Guardando...' : 'Guardar cambios' }}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- Modal Editar movimiento -->
+@if (showMovModal && editandoMov) {
+  <div class="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-dark bg-opacity-50 p-3" style="z-index:1056;" (click)="closeMovOnOverlay($event)">
+    <div class="card shadow-lg border-0" style="width:100%; max-width:560px;" (click)="$event.stopPropagation()">
+      <div class="card-body p-4">
+        <h2 class="h5 fw-bold text-primary mb-3">Editar movimiento</h2>
+
+        @if (mensajeError()) {
+          <div class="alert alert-danger">{{ mensajeError() }}</div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label">Tipo</label>
+          <select class="form-select" [(ngModel)]="nuevoMov.tipo" name="movTipo" (ngModelChange)="onTipoMovChange()">
+            @for (t of tiposMov; track t) { <option [value]="t">{{ t }}</option> }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Fondo destino</label>
+          <select class="form-select" [(ngModel)]="nuevoMov.id_fondo" name="movFondo">
+            @for (f of fondosEditables; track f.id_fondo) { <option [ngValue]="f.id_fondo">{{ f.nombre }}</option> }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Categoría</label>
+          <select class="form-select" [(ngModel)]="nuevoMov.categoria" name="movCategoria">
+            <option value="">Sin categoría</option>
+            @for (c of categoriasMov; track c) { <option [value]="c">{{ c }}</option> }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Descripción</label>
+          <input type="text" class="form-control" [(ngModel)]="nuevoMov.descripcion" name="movDescripcion" />
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label class="form-label">Monto</label>
+              <input type="number" min="0.01" step="0.01" class="form-control" [(ngModel)]="nuevoMov.monto" name="movMonto" />
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label class="form-label">Fecha</label>
+              <input type="date" class="form-control" [(ngModel)]="nuevoMov.fecha" name="movFecha" />
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Justificación</label>
+          <select class="form-select" [(ngModel)]="nuevoMov.justificacion" name="movJustificacion">
+            <option value="">Sin justificación</option>
+            @for (j of justificacionesMov; track j) { <option [value]="j">{{ j }}</option> }
+          </select>
+          <div class="form-text">Se filtra según el tipo (Ingreso/Egreso) elegido arriba.</div>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2 mt-4">
+          <button type="button" class="btn btn-outline-secondary" (click)="cerrarMovModal()">Cancelar</button>
+          <button type="button" class="btn btn-primary" [disabled]="guardandoMov()" (click)="guardarMov()">{{ guardandoMov() ? 'Guardando...' : 'Guardar cambios' }}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+}

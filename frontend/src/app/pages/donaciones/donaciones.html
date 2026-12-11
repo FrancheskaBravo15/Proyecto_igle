@@ -1,0 +1,124 @@
+<div class="container py-4">
+  <div class="mb-4">
+    <h1 class="h3 fw-bold text-primary mb-1">Apoya a la parroquia</h1>
+    <p class="text-muted mb-0">Tu donación ayuda a mantener nuestra comunidad y sus obras</p>
+  </div>
+
+  @if (!activeModal) {
+    <app-form-alert tipo="error" [mensaje]="mensajeError()" />
+  }
+
+  <div class="row g-4">
+    @for (tipo of tipos; track tipo.id) {
+      <div class="col-12 col-sm-6 col-md-4">
+        <div class="card shadow-sm border-0 h-100" style="cursor:pointer;" (click)="openModal(tipo)">
+          <div class="card-body text-center p-4">
+            <div class="mb-3">
+              @if (tipo.id === 'salud') {
+                <svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 64 64" fill="none">
+                  <circle cx="24" cy="32" r="18" fill="#E8E8E8" stroke="#E8A850" stroke-width="2"/>
+                  <path d="M16 32h16M24 24v16" stroke="#E8A850" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M38 44 Q50 38 52 28 Q52 18 44 16" stroke="#C58A15" stroke-width="2" fill="none"/>
+                  <path d="M44 12 L44 20 L48 16Z" fill="#C58A15"/>
+                  <ellipse cx="44" cy="50" rx="8" ry="6" fill="#E8A850" opacity="0.5"/>
+                </svg>
+              }
+              @if (tipo.id === 'general') {
+                <svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 64 64" fill="none">
+                  <rect x="10" y="32" width="44" height="24" rx="3" fill="#D4B896"/>
+                  <rect x="14" y="36" width="36" height="16" rx="2" fill="#C8A870"/>
+                  <circle cx="24" cy="44" r="6" fill="#C58A15"/>
+                  <path d="M21 44 h6 M24 41 v6" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+                  <path d="M36 40 h8 M36 44 h8 M36 48 h8" stroke="#8B6B4E" stroke-width="1.5" stroke-linecap="round"/>
+                  <path d="M20 32 Q32 20 44 32" stroke="#C58A15" stroke-width="2" fill="none"/>
+                </svg>
+              }
+              @if (tipo.id === 'capilla') {
+                <svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 64 64" fill="none">
+                  <path d="M12 36 L32 16 L52 36 L52 60 L12 60Z" fill="#D4B896"/>
+                  <path d="M24 60 L24 44 L40 44 L40 60Z" fill="#8B6B4E"/>
+                  <path d="M28 20 L32 8 L36 20" stroke="#C58A15" stroke-width="2" fill="none"/>
+                  <line x1="32" y1="4" x2="32" y2="10" stroke="#C58A15" stroke-width="2"/>
+                  <line x1="29" y1="7" x2="35" y2="7" stroke="#C58A15" stroke-width="2"/>
+                  <rect x="20" y="40" width="10" height="12" rx="1" fill="#C8A880"/>
+                  <rect x="34" y="40" width="10" height="12" rx="1" fill="#C8A880"/>
+                  <circle cx="28" cy="34" r="4" fill="#E8D5B0"/>
+                  <circle cx="36" cy="34" r="4" fill="#E8D5B0"/>
+                </svg>
+              }
+            </div>
+            <h3 class="h5 fw-bold text-primary mb-2">{{ tipo.titulo }}</h3>
+            <p class="text-muted mb-0">{{ tipo.descripcion }}</p>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="text-center mt-4">
+    <p class="text-muted mb-0">Transferir a · Banco Pichincha</p>
+    <p class="fw-semibold text-dark fs-5 mb-0">Cta. Ahorros N.° 2209876543</p>
+    <p class="text-muted mb-0">A nombre de: Parroquia Nuestra Señora de Guadalupe</p>
+    <p class="text-muted mb-0">C.I: 0750031098</p>
+  </div>
+</div>
+
+<!-- Donación Modal -->
+@if (activeModal) {
+  <div class="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-dark bg-opacity-50 p-3" style="z-index:1055;">
+    <div class="card shadow-lg border-0" style="width:100%; max-width:480px; max-height:90vh; overflow-y:auto;" (click)="$event.stopPropagation()">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <h2 class="h5 fw-bold text-primary mb-0">Donación</h2>
+          <button type="button" class="btn-close" (click)="closeModal()"></button>
+        </div>
+
+        <app-form-alert tipo="error" [mensaje]="mensajeError()" />
+
+        <form [formGroup]="form" (ngSubmit)="submit()">
+          @if (activeModal.conCapilla) {
+            <div class="mb-3 mt-3">
+              <label class="form-label">TIPO DE CAPILLA</label>
+              <select class="form-select" formControlName="idCapilla">
+                @for (c of capillas(); track c.id_capilla) {
+                  <option [ngValue]="c.id_capilla">{{ c.nombre }}</option>
+                }
+              </select>
+            </div>
+          }
+
+          <div class="mb-3 mt-3">
+            <label class="form-label">MONTO</label>
+            <input type="text" class="form-control" formControlName="monto" placeholder="Ej. 0.00" />
+            @if (form.controls.monto.invalid && form.controls.monto.touched) {
+              <div class="text-danger small mt-1">{{ mensajeDeError(form.controls.monto.errors) }}</div>
+            }
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">FOTO DEL COMPROBANTE</label>
+            <label class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 mb-1">
+              <input type="file" hidden accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelect($event)" />
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              {{ comprobanteArchivo.nombre() || 'Seleccionar archivo' }}
+            </label>
+            <div class="form-text">Solo la visualiza el Tesorero y el Sacerdote para validar el pago.</div>
+            @if (comprobanteArchivo.error()) {
+              <div class="text-danger small mt-1">{{ comprobanteArchivo.error() }}</div>
+            }
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100" [disabled]="guardando()">
+            {{ guardando() ? 'ENVIANDO...' : 'ENVIAR DONACIÓN' }}
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+}
+
+<app-success-modal
+  [visible]="showSuccess"
+  message="DONACIÓN&#10;ENVIADA"
+  (closed)="showSuccess = false"
+/>

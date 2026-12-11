@@ -1,0 +1,142 @@
+<div class="page-wrapper container-fluid py-4">
+  <div class="mb-4 d-flex justify-content-between align-items-start flex-wrap gap-2">
+    <div>
+      <h1 class="h3 fw-bold text-primary mb-1">Actas de la capilla</h1>
+      <p class="text-muted mb-0">{{ capilla }}</p>
+    </div>
+    <button class="btn btn-primary" (click)="openModal()">Nueva acta</button>
+  </div>
+
+  @if (mensajeError() && !showModal) {
+    <div class="alert alert-danger">{{ mensajeError() }}</div>
+  }
+  @if (mensajeExito()) {
+    <div class="alert alert-success">{{ mensajeExito() }}</div>
+  }
+
+  <div class="row g-3">
+    @for (a of actas(); track a.id_acta) {
+      <div class="col-12">
+        <div class="card shadow-sm border-0">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+              <div>
+                <h3 class="h6 fw-bold text-primary mb-1">{{ a.numero ? a.numero + ' — ' : '' }}{{ a.titulo }}</h3>
+                <div class="d-flex align-items-center gap-2 flex-wrap small text-muted">
+                  <span>{{ a.fecha | slice:0:10 }}</span>
+                  <span class="badge rounded-pill" [class]="a.tipo === 'Parroquial' ? 'bg-secondary-subtle text-secondary-emphasis' : 'bg-primary-subtle text-primary'">{{ capillaNombre(a) }}</span>
+                  @if (a.lugar) {
+                    <span>· {{ a.lugar }}</span>
+                  }
+                </div>
+              </div>
+              <div class="d-flex gap-2 flex-shrink-0">
+                <button class="btn btn-sm btn-outline-primary" (click)="verActa(a)">Ver acta</button>
+                @if (puedeEditar(a)) {
+                  <button class="btn btn-sm btn-outline-primary" (click)="editarActa(a)">Editar</button>
+                }
+              </div>
+            </div>
+            <p class="mb-2 mt-3">{{ a.descripcion }}</p>
+            <div class="text-muted small border-top pt-2">
+              {{ a.asistentes ?? 0 }} asistentes
+              @if (a.proxima_reunion) {
+                · Próxima reunión: {{ a.proxima_reunion | slice:0:10 }}
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    } @empty {
+      <div class="col-12">
+        <p class="text-muted text-center py-4 mb-0">No hay actas registradas para tu capilla.</p>
+      </div>
+    }
+  </div>
+</div>
+
+<!-- Modal Ver acta -->
+@if (actaSeleccionada) {
+  <div class="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-dark bg-opacity-50 p-3" style="z-index:1055;" (click)="closeVerOnOverlay($event)">
+    <div class="card shadow-lg border-0" style="width:100%; max-width:560px; max-height:90vh; overflow-y:auto;" (click)="$event.stopPropagation()">
+      <div class="card-body p-4">
+        <div class="mb-3">
+          <div class="text-uppercase text-muted small fw-bold">{{ actaSeleccionada.numero }}</div>
+          <h2 class="h5 fw-bold text-primary mb-0">{{ actaSeleccionada.titulo }}</h2>
+        </div>
+
+        <div class="d-flex align-items-center gap-2 text-muted small mb-3">
+          {{ actaSeleccionada.fecha | slice:0:10 }} · {{ capillaNombre(actaSeleccionada) }}
+          @if (actaSeleccionada.lugar) { · {{ actaSeleccionada.lugar }} }
+        </div>
+
+        <div class="mb-3">
+          <div class="text-uppercase text-muted small fw-bold mb-1">Contenido del acta</div>
+          <p class="mb-0">{{ actaSeleccionada.descripcion }}</p>
+        </div>
+
+        <div class="mb-3">
+          <div class="text-uppercase text-muted small fw-bold mb-1">Asistentes</div>
+          <p class="mb-0">{{ actaSeleccionada.asistentes ?? 0 }}</p>
+        </div>
+
+        @if (actaSeleccionada.proxima_reunion) {
+          <div class="mb-3">
+            <div class="text-uppercase text-muted small fw-bold mb-1">Próxima reunión</div>
+            <p class="mb-0">{{ actaSeleccionada.proxima_reunion | slice:0:10 }}</p>
+          </div>
+        }
+
+        <div class="d-flex justify-content-end gap-2 mt-4">
+          <button type="button" class="btn btn-outline-secondary" (click)="actaSeleccionada = null">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- Modal Nueva acta -->
+@if (showModal) {
+  <div class="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-dark bg-opacity-50 p-3" style="z-index:1055;">
+    <div class="card shadow-lg border-0" style="width:100%; max-width:560px; max-height:90vh; overflow-y:auto;" (click)="$event.stopPropagation()">
+      <div class="card-body p-4">
+        <h2 class="h4 fw-bold text-primary mb-3">{{ editando ? 'Editar acta' : 'Nueva acta' }}</h2>
+
+        @if (mensajeError()) {
+          <div class="alert alert-danger">{{ mensajeError() }}</div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label">Título</label>
+          <input type="text" class="form-control" [(ngModel)]="nueva.titulo" name="titulo" placeholder="Ej. Reunión de capilla — Julio 2025" />
+        </div>
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label class="form-label">Fecha</label>
+            <input type="date" class="form-control" [(ngModel)]="nueva.fecha" name="fecha" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">N° asistentes</label>
+            <input type="number" class="form-control" [(ngModel)]="nueva.asistentes" name="asistentes" min="0" />
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Lugar</label>
+          <input type="text" class="form-control" [(ngModel)]="nueva.lugar" name="lugar" />
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Próxima reunión</label>
+          <input type="date" class="form-control" [(ngModel)]="nueva.proxima_reunion" name="proximaReunion" />
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Descripción / Resumen</label>
+          <textarea class="form-control" [(ngModel)]="nueva.descripcion" name="descripcion" rows="3" placeholder="Resumen de los temas tratados..."></textarea>
+        </div>
+        <div class="d-flex justify-content-end gap-2">
+          <button type="button" class="btn btn-outline-secondary" (click)="showModal = false">Cancelar</button>
+          <button type="button" class="btn btn-primary" [disabled]="guardando()" (click)="guardar()">{{ guardando() ? 'Guardando...' : 'Guardar' }}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+}

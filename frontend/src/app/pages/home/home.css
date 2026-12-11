@@ -1,0 +1,119 @@
+/* Registra el wrapper hero+schedule como contenedor nombrado para poder
+   consultar su ANCHO RENDERIZADO real (no el del viewport). Esto responde
+   de forma fiable tanto al redimensionar la ventana como al hacer zoom del
+   navegador (Ctrl/Cmd + '+'): el zoom reduce el ancho efectivo dentro del
+   contenedor aunque el viewport reporte los mismos píxeles CSS. */
+.home-layout {
+  container: home-layout / inline-size;
+  margin: auto;
+}
+
+/* El host ocupa al menos todo el alto del shell (que ya mide exactamente el
+   espacio entre navbar y footer: app-row reserva el alto del footer con
+   padding-bottom: var(--footer-height)). min-height:100% llena el alto visible
+   para poder centrar, pero como flex-basis es auto y NO hay min-height:0, el
+   host crece junto a su contenido si este es más alto, de modo que .app-shell
+   scrollea normalmente sin recortar los encabezados. */
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.home-section {
+  display: flex;
+  flex: 1 1 auto;
+}
+
+.home-hero-title {
+  font-size: var(--fs-hero);
+}
+
+/* Columna de misa: la columna se estira a la misma altura que el calendario
+   (el row usa align-items:stretch por defecto), alineando el borde inferior.
+   Las filas de tarjetas se distribuyen de forma acotada (align-content:center
+   + gap fijo): NO estiran más allá de la altura natural del contenido, así que
+   la columna nunca crece por encima de lo necesario. */
+.home-misa {
+  display: flex;
+  flex-direction: column;
+}
+
+.home-misa .row {
+  flex: 1 1 auto;
+  align-content: center;
+  gap: 1.25rem 0;
+}
+
+.home-calendar > .py-2 {
+  font-size: 0.75rem;
+  line-height: 1.2;
+}
+
+.home-calendar > .small {
+  font-size: 0.7rem;
+}
+
+.home-calendar ~ .d-flex .small {
+  font-size: 0.7rem;
+}
+
+@media (max-width: 575.98px) {
+  .home-badge {
+    font-size: 0.8rem;
+  }
+}
+
+/* Fallback para navegadores sin soporte de @container: apila en cuanto el
+   viewport baja del ancho donde la columna horizontal empieza a estrecharse
+   (equivale al umbral elegido: 1140px de contenedor = viewport =1200px). */
+@media (max-width: 1199.98px) {
+  .home-col {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 550px;
+    margin-inline: auto;
+  }
+
+  .home-col.text-lg-start {
+    text-align: center;
+  }
+}
+
+/* Umbral principal por Container Query.
+   El contenedor Bootstrap toma anchos escalonados: ~960px en el tramo lg
+   (viewport 992-1199) y ~1140px en xl (viewport =1200). Con un umbral de
+   1000px, el layout se apila cuando el contenedor mide 960px (tramo lg) y
+   mantiene las columnas lado a lado cuando mide 1140px+ (xl). Es decir, el
+   cambio a vertical ocurre ANTES de que el contenido se vuelva ilegible,
+   elevando el punto de quiebre efectivo por encima del breakpoint lg de
+   Bootstrap. */
+@container home-layout (max-width: 1000px) {
+  .home-col {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 550px;
+    margin-inline: auto;
+  }
+
+  .home-col.text-lg-start {
+    text-align: center;
+  }
+
+  .home-hero-title {
+    font-size: clamp(1.4rem, 5.5vw, 2.25rem);
+  }
+
+  .home-badge {
+    font-size: 0.75rem;
+  }
+
+  .home-hero-title + .lead,
+  .home-col .lead {
+    font-size: 1rem;
+  }
+
+  .home-col .h6 {
+    font-size: 0.85rem;
+  }
+}

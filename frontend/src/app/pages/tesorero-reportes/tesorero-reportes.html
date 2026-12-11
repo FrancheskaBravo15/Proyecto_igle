@@ -1,0 +1,110 @@
+<div class="page-wrapper container-fluid py-4">
+  <div class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+      <h3 class="h6 fw-bold text-primary mb-3">Filtro por rango de fechas</h3>
+
+      @if (mensajeError()) {
+        <div class="alert alert-danger">{{ mensajeError() }}</div>
+      }
+
+      <div class="row g-3">
+        <div class="col-md-3">
+          <label class="form-label">FECHA INICIO</label>
+          <input type="date" class="form-control" [(ngModel)]="filtro.fechaInicio" name="fechaInicio" />
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">FECHA FIN</label>
+          <input type="date" class="form-control" [(ngModel)]="filtro.fechaFin" name="fechaFin" />
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">FONDO</label>
+          <select class="form-select" [(ngModel)]="filtro.fondo" name="fondo">
+            <option value="Todos los fondos">Todos los fondos</option>
+            @for (f of fondosOpciones(); track f.id_fondo) { <option [value]="f.nombre">{{ f.nombre }}</option> }
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">TIPO</label>
+          <select class="form-select" [(ngModel)]="filtro.tipo" name="tipo">
+            @for (t of tipos; track t) { <option [value]="t">{{ t }}</option> }
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-primary mt-3" [disabled]="cargando()" (click)="generarReporte()">
+        {{ cargando() ? 'Generando...' : 'Generar reporte' }}
+      </button>
+    </div>
+  </div>
+
+  @if (reporteGenerado()) {
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-4">
+        <div class="card shadow-sm border-0 h-100">
+          <div class="card-body">
+            <div class="text-uppercase text-muted small fw-bold">TOTAL INGRESOS</div>
+            <div class="h4 fw-bold text-success mb-0">${{ totalIngresos.toFixed(2) }}</div>
+            <div class="text-muted small">{{ formatFecha(filtro.fechaInicio) }} - {{ formatFecha(filtro.fechaFin) }}</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4">
+        <div class="card shadow-sm border-0 h-100">
+          <div class="card-body">
+            <div class="text-uppercase text-muted small fw-bold">TOTAL EGRESOS</div>
+            <div class="h4 fw-bold text-danger mb-0">${{ totalEgresos.toFixed(2) }}</div>
+            <div class="text-muted small">{{ formatFecha(filtro.fechaInicio) }} - {{ formatFecha(filtro.fechaFin) }}</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4">
+        <div class="card shadow-sm border-0 h-100">
+          <div class="card-body">
+            <div class="text-uppercase text-muted small fw-bold">BALANCE</div>
+            <div class="h4 fw-bold text-primary mb-0">${{ balance.toFixed(2) }}</div>
+            <div class="text-muted small">Diferencia</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm border-0 mb-4">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+          <h3 class="h6 fw-bold text-primary mb-0">Detalle — {{ formatFecha(filtro.fechaInicio) }} a {{ formatFecha(filtro.fechaFin) }}</h3>
+          <button class="btn btn-primary btn-sm no-print" (click)="exportarPDF()">Exportar</button>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead>
+              <tr>
+                <th>DESCRIPCIÓN</th>
+                <th>FONDO</th>
+                <th>FECHA</th>
+                <th>TIPO</th>
+                <th>MONTO</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (m of detalle; track m.id_movimiento) {
+                <tr>
+                  <td>{{ m.descripcion || m.categoria || '—' }}</td>
+                  <td>{{ m.fondo_nombre }}</td>
+                  <td>{{ formatFecha(m.fecha) }}</td>
+                  <td>
+                    <span [class]="'badge rounded-pill ' + (m.tipo.toLowerCase() === 'ingreso' ? 'bg-success-subtle text-success' : 'bg-danger-subtle text-danger')">{{ m.tipo }}</span>
+                  </td>
+                  <td [class]="montoSigno(m) > 0 ? 'text-success fw-semibold' : 'text-danger fw-semibold'">
+                    {{ montoSigno(m) > 0 ? '+' : '-' }}${{ Math.abs(montoSigno(m)).toFixed(2) }}
+                  </td>
+                </tr>
+              }
+              @if (!detalle.length) {
+                <tr><td colspan="5" class="text-muted text-center py-4">No hay movimientos en el rango seleccionado.</td></tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  }
+</div>

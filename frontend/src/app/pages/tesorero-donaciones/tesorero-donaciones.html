@@ -1,0 +1,54 @@
+<div class="page-wrapper container-fluid py-4">
+  <div class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+      <h2 class="h6 fw-bold text-primary mb-1">Donaciones recibidas</h2>
+      <p class="text-muted small mb-3">Tesorero: {{ tesorero }} · {{ capilla }}</p>
+
+      @if (mensajeError()) {
+        <div class="alert alert-danger">{{ mensajeError() }}</div>
+      }
+
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead>
+            <tr>
+              <th>CAPILLA</th>
+              <th>FECHA</th>
+              <th>MONTO</th>
+              <th>ESTADO</th>
+              <th>ACCIONES</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (d of donaciones(); track d.id_donacion) {
+              <tr>
+                <td>{{ d.capilla_nombre || 'Fondo general' }}</td>
+                <td>{{ formatFecha(d.fecha) }}</td>
+                <td>${{ Number(d.monto).toFixed(2) }}</td>
+                <td>
+                  <span [class]="'badge rounded-pill ' + (d.estado === 'Aprobado' ? 'bg-success-subtle text-success' : d.estado === 'Pendiente' ? 'bg-warning-subtle text-warning-emphasis' : 'bg-danger-subtle text-danger')">{{ d.estado }}</span>
+                </td>
+                <td>
+                  <div class="d-flex gap-2">
+                    @if (d.id_documento) {
+                      <button class="btn btn-sm btn-outline-secondary" (click)="verComprobante(d)">Ver comprobante</button>
+                    }
+                    @if (d.estado === 'Pendiente') {
+                      <button class="btn btn-sm btn-primary" [disabled]="procesando() === d.id_donacion" (click)="aprobar(d)">Aprobar</button>
+                      <button class="btn btn-sm btn-outline-danger" [disabled]="procesando() === d.id_donacion" (click)="rechazar(d)">Rechazar</button>
+                    } @else if (!d.id_documento) {
+                      <span class="text-muted">—</span>
+                    }
+                  </div>
+                </td>
+              </tr>
+            }
+            @if (!donaciones().length) {
+              <tr><td colspan="5" class="text-muted text-center py-4">No hay donaciones registradas.</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

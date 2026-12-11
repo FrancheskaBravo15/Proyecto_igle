@@ -1,0 +1,201 @@
+<div class="page-wrapper container-fluid py-4">
+  @if (mensajeError() && !showModal) {
+    <div class="alert alert-danger">{{ mensajeError() }}</div>
+  }
+  @if (mensajeExito()) {
+    <div class="alert alert-success">{{ mensajeExito() }}</div>
+  }
+
+  <!-- Stats -->
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-md-4">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body">
+          <div class="text-uppercase text-muted small fw-bold">Total inscritos</div>
+          <div class="h4 fw-bold text-primary mb-0">{{ totalInscritos }}</div>
+          <div class="text-muted small">{{ capilla }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-4">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body">
+          <div class="text-uppercase text-muted small fw-bold">Primera comunión</div>
+          <div class="h4 fw-bold text-primary mb-0">{{ totalPrimeraComunion }}</div>
+          <div class="text-muted small">inscritos</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-4">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body">
+          <div class="text-uppercase text-muted small fw-bold">Confirmación</div>
+          <div class="h4 fw-bold text-primary mb-0">{{ totalConfirmacion }}</div>
+          <div class="text-muted small">inscritos</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabla -->
+  <div class="card shadow-sm border-0">
+    <div class="card-body">
+      <div class="mb-3 d-flex justify-content-between align-items-start flex-wrap gap-2">
+        <h3 class="h6 fw-bold text-primary mb-0">Inscritos — {{ capilla }}</h3>
+        <button class="btn btn-primary" (click)="openModal()">Nueva inscripción</button>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead>
+            <tr>
+              <th>Cédula</th>
+              <th>Nombre completo</th>
+              <th>Nivel</th>
+              <th>Catequista</th>
+              <th>Fecha inscripción</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (i of inscritos(); track i.id_inscrito) {
+              <tr>
+                <td>{{ i.cedula }}</td>
+                <td>{{ i.nombres }}</td>
+                <td>{{ nombreNivel(i.nivel) }}</td>
+                <td>{{ nombreCatequista(i) }}</td>
+                <td>{{ i.fecha_inscripcion | slice:0:10 }}</td>
+                <td>
+                  <span class="badge rounded-pill"
+                    [class.bg-success-subtle]="i.estado.toLowerCase() === 'activo'" [class.text-success]="i.estado.toLowerCase() === 'activo'"
+                    [class.bg-warning-subtle]="i.estado.toLowerCase() !== 'activo' && i.estado.toLowerCase() !== 'retirado'" [class.text-warning-emphasis]="i.estado.toLowerCase() !== 'activo' && i.estado.toLowerCase() !== 'retirado'"
+                    [class.bg-danger-subtle]="i.estado.toLowerCase() === 'retirado'" [class.text-danger]="i.estado.toLowerCase() === 'retirado'">{{ i.estado }}</span>
+                </td>
+                <td><button class="btn btn-sm btn-outline-primary" (click)="editar(i)">Editar</button></td>
+              </tr>
+            } @empty {
+              <tr><td colspan="7"><p class="text-muted text-center py-4 mb-0">No hay inscritos registrados.</p></td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Nueva inscripción -->
+@if (showModal) {
+  <div class="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-dark bg-opacity-50 p-3" style="z-index:1055;">
+    <div class="card shadow-lg border-0" style="width:100%; max-width:560px; max-height:90vh; overflow-y:auto;" (click)="$event.stopPropagation()">
+      <div class="card-body p-4">
+        <h2 class="h4 fw-bold text-primary mb-3">{{ editando ? 'Editar inscripción' : 'Nueva inscripción' }}</h2>
+
+        @if (mensajeError()) {
+          <div class="alert alert-danger">{{ mensajeError() }}</div>
+        }
+
+        @if (!editando) {
+          <div class="mb-3">
+            <label class="form-label">Nivel</label>
+            <select class="form-select" [ngModel]="nuevo.nivel" (ngModelChange)="onNivelChange($event)" name="nivel">
+              <option value="">Seleccionar</option>
+              @for (n of niveles; track n.value) { <option [value]="n.value">{{ n.label }}</option> }
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Cédula</label>
+            <div class="input-group">
+              <input type="text" class="form-control" [ngModel]="nuevo.cedula" (ngModelChange)="onCedulaChange($event)" name="cedula" placeholder="0000000000" maxlength="10" inputmode="numeric" />
+              <button type="button" class="btn btn-outline-secondary" [disabled]="buscandoCedula()" (click)="buscarPorCedula()" title="Buscar por cédula">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              </button>
+            </div>
+            @if (busquedaCedulaMsg()) {
+              <div class="text-muted small mt-1">{{ busquedaCedulaMsg() }}</div>
+            }
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Nombre completo</label>
+            <input type="text" class="form-control" [(ngModel)]="nuevo.nombres" name="nombres" placeholder="Se completa al buscar la cédula, o escríbelo si no está registrada" [attr.readonly]="personaEnSistema() ? '' : null" />
+          </div>
+          @if (!certificadoValidado()) {
+            <div class="mb-3">
+              <label class="form-label">Certificado prerrequisito (foto o PDF)</label>
+              <div>
+                <label class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 mb-1">
+                  <input type="file" hidden accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelect($event, 'certificadoNuevoArchivo')" />
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  {{ certificadoNuevoArchivo.nombre() || 'Subir certificado' }}
+                </label>
+              </div>
+              @if (certificadoNuevoArchivo.error()) {
+                <div class="text-danger small mt-1">{{ certificadoNuevoArchivo.error() }}</div>
+              }
+              <div class="form-text">Este certificado quedará pendiente de validar por el Sacerdote; el inscrito se activará automáticamente cuando lo valide.</div>
+            </div>
+          }
+        } @else {
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label class="form-label">Cédula</label>
+              <input type="text" class="form-control" [ngModel]="nuevo.cedula" name="cedula" disabled />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Nivel</label>
+              <select class="form-select" [(ngModel)]="nuevo.nivel" name="nivel" disabled>
+                <option value="">Seleccionar</option>
+                @for (n of niveles; track n.value) { <option [value]="n.value">{{ n.label }}</option> }
+              </select>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Nombre completo</label>
+            <input type="text" class="form-control" [ngModel]="nuevo.nombres" name="nombres" disabled />
+          </div>
+        }
+        @if (editando) {
+          <div class="mb-3">
+            <label class="form-label">Estado</label>
+            <select class="form-select" [(ngModel)]="nuevo.estado" name="estado" [disabled]="estadoBloqueadoPorCertificado() || verificandoCertificado()">
+              @for (e of estados; track e) { <option [value]="e">{{ e }}</option> }
+            </select>
+          </div>
+        }
+        @if (editando && estadoBloqueadoPorCertificado()) {
+          <div class="alert alert-warning py-2">
+            Este inscrito ya finalizó y tiene el certificado de {{ nombreNivel(editando.nivel) }} emitido, por lo que su estado ya no puede modificarse.
+          </div>
+        }
+        @if (!editando) {
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label class="form-label">Fecha de inscripción</label>
+              <input type="date" class="form-control" [(ngModel)]="nuevo.fecha_inscripcion" name="fecha_inscripcion" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Monto</label>
+              <input type="number" class="form-control" [(ngModel)]="nuevo.monto" name="monto" min="0" step="0.01" />
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Comprobante de pago (foto o PDF)</label>
+            <div>
+              <label class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 mb-1">
+                <input type="file" hidden accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelect($event, 'comprobanteArchivo')" />
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                {{ comprobanteArchivo.nombre() || 'Subir comprobante' }}
+              </label>
+            </div>
+            @if (comprobanteArchivo.error()) {
+              <div class="text-danger small mt-1">{{ comprobanteArchivo.error() }}</div>
+            }
+          </div>
+        }
+        <div class="d-flex justify-content-end gap-2">
+          <button type="button" class="btn btn-outline-secondary" (click)="showModal = false">Cancelar</button>
+          <button type="button" class="btn btn-primary" [disabled]="guardando()" (click)="guardar()">{{ guardando() ? 'Guardando...' : 'Guardar' }}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+}

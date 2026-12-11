@@ -1,0 +1,135 @@
+<div class="page-wrapper container-fluid py-4">
+  <div class="mb-4 d-flex justify-content-between align-items-start flex-wrap gap-2">
+    <div>
+      <h1 class="h3 fw-bold text-primary mb-1">Cierre de Mes</h1>
+      <p class="text-muted mb-0">Resumen financiero mensual — {{ alcanceUsuario }}</p>
+    </div>
+  </div>
+
+  <!-- Selector de período -->
+  <div class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+      <h3 class="h6 fw-bold text-primary mb-3">Generar cierre</h3>
+
+      @if (mensajeError()) {
+        <div class="alert alert-danger">{{ mensajeError() }}</div>
+      }
+      @if (mensajeExito()) {
+        <div class="alert alert-success">{{ mensajeExito() }}</div>
+      }
+
+      <div class="row g-3 align-items-end">
+        <div class="col-md-4">
+          <label class="form-label">MES</label>
+          <select class="form-select" [(ngModel)]="mes" name="mes">
+            @for (m of meses; track m) { <option [value]="m">{{ m }}</option> }
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">AÑO</label>
+          <input type="number" class="form-control" [(ngModel)]="anio" name="anio" min="2020" max="2030" />
+        </div>
+        <div class="col-md-4">
+          <button class="btn btn-primary w-100" [disabled]="generando()" (click)="generarCierre()">
+            {{ generando() ? 'Generando...' : 'Generar cierre' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Resultado del cierre -->
+  @if (cierreActual()) {
+    <div class="card shadow-sm border-0 mb-4">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+          <h2 class="h5 fw-bold text-primary mb-0">Cierre — {{ nombreMes(cierreActual()!.mes) }} {{ cierreActual()!.anio }} ({{ alcanceCierre(cierreActual()!) }})</h2>
+          <span class="badge rounded-pill bg-warning-subtle text-warning-emphasis">{{ cierreActual()!.estado }}</span>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-md-4">
+            <div class="card shadow-sm border-0 h-100">
+              <div class="card-body">
+                <div class="text-uppercase text-muted small fw-bold">TOTAL INGRESOS</div>
+                <div class="h4 fw-bold text-success mb-0">${{ totalIngresos.toFixed(2) }}</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4">
+            <div class="card shadow-sm border-0 h-100">
+              <div class="card-body">
+                <div class="text-uppercase text-muted small fw-bold">TOTAL EGRESOS</div>
+                <div class="h4 fw-bold text-danger mb-0">${{ totalEgresos.toFixed(2) }}</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4">
+            <div class="card shadow-sm border-0 h-100">
+              <div class="card-body">
+                <div class="text-uppercase text-muted small fw-bold">BALANCE</div>
+                <div class="h4 fw-bold text-primary mb-0">${{ balance.toFixed(2) }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="h6 fw-bold text-primary mb-3">Desglose por fondo</h3>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead>
+              <tr><th>FONDO</th><th>INGRESOS</th><th>EGRESOS</th><th>BALANCE</th></tr>
+            </thead>
+            <tbody>
+              @for (f of fondosDetalle(); track f.nombre) {
+                <tr>
+                  <td>{{ f.nombre }}</td>
+                  <td class="text-success fw-semibold">{{ f.ingresos > 0 ? '+$' + f.ingresos.toFixed(2) : '—' }}</td>
+                  <td class="text-danger fw-semibold">{{ f.egresos > 0 ? '-$' + f.egresos.toFixed(2) : '—' }}</td>
+                  <td [class]="(f.ingresos - f.egresos) >= 0 ? 'text-success fw-semibold' : 'text-danger fw-semibold'">${{ (f.ingresos - f.egresos).toFixed(2) }}</td>
+                </tr>
+              }
+              @if (!fondosDetalle().length) {
+                <tr><td colspan="4" class="text-muted text-center py-4">No hay movimientos registrados en este período.</td></tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <div class="text-end mt-3">
+          <button class="btn btn-outline-secondary" (click)="cancelar()">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Historial de cierres -->
+  <div class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+      <h3 class="h6 fw-bold text-primary mb-3">Historial de cierres</h3>
+      @if (historial().length === 0) {
+        <p class="text-muted text-center py-4 mb-0">No hay cierres registrados.</p>
+      } @else {
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead>
+              <tr><th>PERÍODO</th><th>ALCANCE</th><th>INGRESOS</th><th>EGRESOS</th><th>BALANCE</th><th>ESTADO</th></tr>
+            </thead>
+            <tbody>
+              @for (h of historial(); track h.id_cierre) {
+                <tr>
+                  <td>{{ nombreMes(h.mes) }} {{ h.anio }}</td>
+                  <td>{{ alcanceCierre(h) }}</td>
+                  <td class="text-success fw-semibold">+${{ Number(h.total_ingresos ?? 0).toFixed(2) }}</td>
+                  <td class="text-danger fw-semibold">-${{ Number(h.total_egresos ?? 0).toFixed(2) }}</td>
+                  <td>${{ (Number(h.total_ingresos ?? 0) - Number(h.total_egresos ?? 0)).toFixed(2) }}</td>
+                  <td><span class="badge rounded-pill bg-danger-subtle text-danger">{{ h.estado }}</span></td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </div>
+  </div>
+</div>

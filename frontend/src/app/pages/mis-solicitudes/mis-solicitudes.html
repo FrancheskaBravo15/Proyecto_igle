@@ -1,0 +1,45 @@
+<div class="container py-4">
+  <div class="mb-4">
+    <h1 class="h3 fw-bold text-primary mb-1">Mis Solicitudes</h1>
+    <p class="text-muted mb-0">Estado de tus inscripciones de catequesis, sacramentos e intenciones de misa</p>
+  </div>
+
+  @if (mensajeError()) {
+    <div class="alert alert-danger">{{ mensajeError() }}</div>
+  }
+
+  @if (solicitudes().length === 0) {
+    <p class="text-muted text-center py-4 mb-0">No tienes solicitudes registradas.</p>
+  } @else {
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead>
+              <tr>
+                <th>ORIGEN</th>
+                <th>TIPO</th>
+                <th>DETALLE</th>
+                <th>FECHA</th>
+                <th>ESTADO</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (s of solicitudes(); track $index) {
+                <tr>
+                  <td>{{ s.origen }}</td>
+                  <td>{{ s.tipo }}</td>
+                  <td>{{ s.detalle }}</td>
+                  <td>{{ s.fecha | slice:0:10 }}</td>
+                  <td>
+                    <span [class]="'badge rounded-pill ' + (s.estado === 'Aprobada' || s.estado === 'Atendida' || s.estado === 'Asignada' ? 'bg-success-subtle text-success' : s.estado === 'Rechazada' ? 'bg-danger-subtle text-danger' : 'bg-warning-subtle text-warning-emphasis')">{{ s.estado }}</span>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  }
+</div>

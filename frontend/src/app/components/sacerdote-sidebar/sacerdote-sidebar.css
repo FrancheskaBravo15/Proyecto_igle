@@ -1,0 +1,7 @@
+/* Como hijo directo de .app-row (flexbox), este host se estira automáticamente
+   a la altura del contenido gracias a align-items:stretch. height:100% deja
+   que el <nav class="h-100"> interno herede esa misma altura. */
+:host {
+  display: block;
+  height: 100%;
+}

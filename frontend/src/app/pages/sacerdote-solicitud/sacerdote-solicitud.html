@@ -1,0 +1,243 @@
+<div class="page-wrapper container-fluid py-4">
+    <div class="mb-4 d-flex justify-content-between align-items-start flex-wrap gap-2">
+        <div>
+            <h1 class="h3 fw-bold text-primary mb-1">Sacramentos</h1>
+        </div>
+    </div>
+
+    <app-form-alert tipo="error" [mensaje]="mensajeError()" />
+    <app-form-alert tipo="exito" [mensaje]="mensajeExito()" />
+
+    <!-- Stats -->
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <div class="h4 fw-bold text-warning-emphasis mb-0">{{ pendientes }}</div>
+                    <div class="text-uppercase text-muted small fw-bold">Pendientes</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <div class="h4 fw-bold text-success mb-0">{{ atendidas }}</div>
+                    <div class="text-uppercase text-muted small fw-bold">Atendidas</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <div class="h4 fw-bold text-primary mb-0">{{ totalMes }}</div>
+                    <div class="text-uppercase text-muted small fw-bold">Total mes</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabla -->
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Solicitante</th>
+                            <th>Sacramento</th>
+                            <th>Capilla</th>
+                            <th>Fecha solicitud</th>
+                            <th>Estado</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (s of solicitudes(); track s.id_solicitud) {
+                        <tr>
+                            <td>{{ s.solicitante_nombres }} {{ s.solicitante_apellidos }}</td>
+                            <td>{{ s.sacramento }}</td>
+                            <td>{{ s.capilla_nombre ?? '—' }}</td>
+                            <td>{{ s.fecha_solicitud?.slice(0,10) }}</td>
+                            <td>
+                                <span class="badge rounded-pill" [class]="s.estado === 'Pendiente' ? 'bg-warning-subtle text-warning-emphasis' : s.estado === 'Atendida' ? 'bg-success-subtle text-success' : 'bg-danger-subtle text-danger'">
+                    {{ s.estado }}
+                  </span>
+                            </td>
+                            <td>
+                                @if (s.estado === 'Pendiente') {
+                                <button class="btn btn-sm btn-outline-primary" (click)="abrirModal(s)">Asignar fecha</button>
+                                <button class="btn btn-sm btn-outline-danger" (click)="rechazar(s)">Rechazar</button> } @else if (s.estado === 'Atendida') {
+                                <button class="btn btn-sm btn-outline-primary" (click)="abrirModal(s)">Modificar fecha</button> }
+                            </td>
+                        </tr>
+                        } @if (solicitudes().length === 0) {
+                        <tr>
+                            <td colspan="6" class="text-muted text-center py-4">No hay solicitudes registradas</td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Asignar fecha — Bautismo -->
+@if (modalActivo === 'bautismo' && solicitudSeleccionada) {
+<div class="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-dark bg-opacity-50 p-3" style="z-index:1055;">
+    <div class="card shadow-lg border-0" style="width:100%; max-width:520px; max-height:90vh; overflow-y:auto;" (click)="$event.stopPropagation()">
+        <div class="card-body p-4">
+            <h2 class="h5 fw-bold text-primary mb-3">Asignar fecha — Bautismo</h2>
+
+            <app-form-alert tipo="error" [mensaje]="mensajeError()" />
+
+            <div class="text-uppercase text-muted small fw-bold mb-2">Datos del solicitante</div>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">Nombres</label>
+                    <input type="text" class="form-control" [value]="solicitudSeleccionada.solicitante_nombres" readonly />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Apellidos</label>
+                    <input type="text" class="form-control" [value]="solicitudSeleccionada.solicitante_apellidos" readonly />
+                </div>
+            </div>
+            <div class="mb-3 mt-3">
+                <label class="form-label">Capilla</label>
+                <input type="text" class="form-control" [value]="solicitudSeleccionada.capilla_nombre" readonly />
+            </div>
+
+            <div class="text-uppercase text-muted small fw-bold mb-2 mt-3">Datos del bautizando</div>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">Nombres</label>
+                    <input type="text" class="form-control" [value]="beneficiarioPorRol('Bautizando')?.nombres" readonly />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Cédula</label>
+                    <input type="text" class="form-control" [value]="beneficiarioPorRol('Bautizando')?.cedula" readonly />
+                </div>
+            </div>
+
+            <div class="text-uppercase text-muted small fw-bold mb-2 mt-3">Asignación</div>
+            <div [formGroup]="asignacionForm">
+                <div class="mb-3">
+                    <label class="form-label">Fecha de bautismo</label>
+                    <input type="date" class="form-control" formControlName="fecha" /> @if (asignacionForm.controls.fecha.invalid && asignacionForm.controls.fecha.touched) {
+                    <div class="text-danger small mt-1">{{ mensajeDeError(asignacionForm.controls.fecha.errors) }}</div>
+                    }
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Hora inicio</label>
+                        <select class="form-select" formControlName="hInicio">
+                <option [ngValue]="''">Seleccionar</option>
+                @for (h of opcionesHora; track h) { <option [value]="h">{{ h }}</option> }
+              </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Hora fin</label>
+                        <select class="form-select" formControlName="hFin">
+                <option [ngValue]="''">Seleccionar</option>
+                @for (h of opcionesHora; track h) { <option [value]="h">{{ h }}</option> }
+              </select>
+                    </div>
+                </div>
+                @if (asignacionForm.errors?.['rangoHorasInvalido'] && asignacionForm.controls.hFin.touched) {
+                <div class="text-danger small mt-1">La hora de inicio debe ser anterior a la hora de fin.</div>
+                }
+            </div>
+
+            <div class="d-flex justify-content-end gap-2 mt-4">
+                <button type="button" class="btn btn-outline-secondary" (click)="modalActivo = null">Cancelar</button>
+                <button type="button" class="btn btn-primary" [disabled]="guardando()" (click)="guardar()">{{ guardando() ? 'Guardando...' : 'Confirmar' }}</button>
+            </div>
+        </div>
+    </div>
+</div>
+}
+
+<!-- Modal Asignar fecha — Matrimonio -->
+@if (modalActivo === 'matrimonio' && solicitudSeleccionada) {
+<div class="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-dark bg-opacity-50 p-3" style="z-index:1055;">
+    <div class="card shadow-lg border-0" style="width:100%; max-width:520px; max-height:90vh; overflow-y:auto;" (click)="$event.stopPropagation()">
+        <div class="card-body p-4">
+            <h2 class="h5 fw-bold text-primary mb-3">Asignar fecha — Matrimonio</h2>
+
+            <app-form-alert tipo="error" [mensaje]="mensajeError()" />
+
+            <div class="text-uppercase text-muted small fw-bold mb-2">Datos del solicitante</div>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">Nombres</label>
+                    <input type="text" class="form-control" [value]="solicitudSeleccionada.solicitante_nombres" readonly />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Apellidos</label>
+                    <input type="text" class="form-control" [value]="solicitudSeleccionada.solicitante_apellidos" readonly />
+                </div>
+            </div>
+            <div class="mb-3 mt-3">
+                <label class="form-label">Capilla</label>
+                <input type="text" class="form-control" [value]="solicitudSeleccionada.capilla_nombre" readonly />
+            </div>
+
+            <div class="text-uppercase text-muted small fw-bold mb-2 mt-3">Cónyuges</div>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">Cónyuge 1</label>
+                    <input type="text" class="form-control" [value]="beneficiarioPorRol('Conyuge', 0)?.nombres" readonly />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Cédula</label>
+                    <input type="text" class="form-control" [value]="beneficiarioPorRol('Conyuge', 0)?.cedula" readonly />
+                </div>
+            </div>
+            <div class="row g-3 mt-1">
+                <div class="col-md-6">
+                    <label class="form-label">Cónyuge 2</label>
+                    <input type="text" class="form-control" [value]="beneficiarioPorRol('Conyuge', 1)?.nombres" readonly />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Cédula</label>
+                    <input type="text" class="form-control" [value]="beneficiarioPorRol('Conyuge', 1)?.cedula" readonly />
+                </div>
+            </div>
+
+            <div class="text-uppercase text-muted small fw-bold mb-2 mt-3">Asignación</div>
+            <div [formGroup]="asignacionForm">
+                <div class="mb-3">
+                    <label class="form-label">Fecha del matrimonio</label>
+                    <input type="date" class="form-control" formControlName="fecha" /> @if (asignacionForm.controls.fecha.invalid && asignacionForm.controls.fecha.touched) {
+                    <div class="text-danger small mt-1">{{ mensajeDeError(asignacionForm.controls.fecha.errors) }}</div>
+                    }
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Hora inicio</label>
+                        <select class="form-select" formControlName="hInicio">
+                <option [ngValue]="''">Seleccionar</option>
+                @for (h of opcionesHora; track h) { <option [value]="h">{{ h }}</option> }
+              </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Hora fin</label>
+                        <select class="form-select" formControlName="hFin">
+                <option [ngValue]="''">Seleccionar</option>
+                @for (h of opcionesHora; track h) { <option [value]="h">{{ h }}</option> }
+              </select>
+                    </div>
+                </div>
+                @if (asignacionForm.errors?.['rangoHorasInvalido'] && asignacionForm.controls.hFin.touched) {
+                <div class="text-danger small mt-1">La hora de inicio debe ser anterior a la hora de fin.</div>
+                }
+            </div>
+
+            <div class="d-flex justify-content-end gap-2 mt-4">
+                <button type="button" class="btn btn-outline-secondary" (click)="modalActivo = null">Cancelar</button>
+                <button type="button" class="btn btn-primary" [disabled]="guardando()" (click)="guardar()">{{ guardando() ? 'Guardando...' : 'Confirmar' }}</button>
+            </div>
+        </div>
+    </div>
+</div>
+}

@@ -1,0 +1,334 @@
+<div class="page-wrapper container-fluid py-4">
+  <div class="mb-4 d-flex justify-content-between align-items-start flex-wrap gap-2">
+    <div>
+      <h1 class="h3 fw-bold text-primary mb-1">Mi Catequesis</h1>
+      <p class="text-muted mb-0">Capilla {{ capilla }}</p>
+    </div>
+    <button class="btn btn-primary" (click)="abrirNuevo()">+ Nuevo inscrito</button>
+  </div>
+
+  @if (mensajeError()) {
+    <div class="alert alert-danger">{{ mensajeError() }}</div>
+  }
+  @if (mensajeExito()) {
+    <div class="alert alert-success">{{ mensajeExito() }}</div>
+  }
+
+  <div class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+      <div class="row g-2 mb-3">
+        <div class="col-md-8">
+          <input class="form-control" type="text" [(ngModel)]="busqueda" placeholder="Buscar inscrito..." />
+        </div>
+        <div class="col-md-4">
+          <select class="form-select" [(ngModel)]="filtroEstado" (ngModelChange)="onFiltroEstadoChange()">
+            <option value="">Todos los estados</option>
+            @for (e of estados; track e) { <option [value]="e">{{ e }}</option> }
+          </select>
+        </div>
+      </div>
+
+      @if (filtrados.length === 0) {
+        <p class="text-muted text-center py-4 mb-0">No se encontraron inscritos.</p>
+      } @else {
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead>
+              <tr>
+                <th>CÉDULA</th>
+                <th>NOMBRE</th>
+                <th>FECHA INSCRIPCIÓN</th>
+                <th>ESTADO</th>
+                <th>Monto</th>
+                <th>ACCIONES</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (i of filtrados; track i.id_inscrito) {
+                <tr>
+                  <td>{{ i.cedula }}</td>
+                  <td>{{ i.nombres }}</td>
+                  <td>{{ i.fecha_inscripcion | slice:0:10 }}</td>
+                  <td>
+                    <span [class]="'badge rounded-pill ' + (i.estado.toLowerCase() === 'activo' ? 'bg-success-subtle text-success' : i.estado.toLowerCase() === 'pendiente' ? 'bg-warning-subtle text-warning-emphasis' : 'bg-danger-subtle text-danger')">{{ i.estado }}</span>
+                  </td>
+                  <td>{{ i.monto ? ('$' + i.monto) : '—' }}</td>
+                  <td>
+                    <div class="d-flex gap-2">
+                      <button class="btn btn-sm btn-outline-primary" (click)="abrirEditar(i)">Editar</button>
+                      <button class="btn btn-sm btn-outline-primary" (click)="abrirHistorial(i)">Historial</button>
+                      <button class="btn btn-sm btn-outline-danger" (click)="abrirEliminar(i)" title="Eliminar">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/>
+                        </svg>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Nuevo inscrito -->
+@if (showNuevo) {
+  <div class="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-dark bg-opacity-50 p-3" style="z-index:1055;">
+    <div class="card shadow-lg border-0" style="width:100%; max-width:640px; max-height:90vh; overflow-y:auto;" (click)="$event.stopPropagation()">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <div>
+            <h2 class="h5 fw-bold text-primary mb-0">Nuevo inscrito</h2>
+            <p class="text-muted small mb-0">Catequista: {{ catequista }} · {{ capilla }}</p>
+          </div>
+          <button type="button" class="btn-close" (click)="cerrarNuevo()"></button>
+        </div>
+
+        @if (errorNuevo()) {
+          <div class="alert alert-danger">{{ errorNuevo() }}</div>
+        }
+
+        <div class="row g-3">
+          <div class="col-md-4">
+            <label class="form-label">NIVEL</label>
+            <select class="form-select" [ngModel]="nuevo.nivel" (ngModelChange)="onNivelChange($event)" name="nivel">
+              @for (n of niveles; track n) { <option [value]="n">{{ nivelLabel(n) }}</option> }
+            </select>
+          </div>
+          <div class="col-md-8">
+            <label class="form-label">CÉDULA</label>
+            <div class="input-group">
+              <input type="text" class="form-control" [ngModel]="nuevo.cedula" (ngModelChange)="onCedulaChange($event)" name="cedula" placeholder="0000000000" maxlength="10" inputmode="numeric" />
+              <button type="button" class="btn btn-outline-secondary" [disabled]="buscandoCedula()" (click)="buscarPorCedula()" title="Buscar por cédula">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              </button>
+            </div>
+            @if (busquedaCedulaMsg()) {
+              <div class="text-muted small mt-1">{{ busquedaCedulaMsg() }}</div>
+            }
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">NOMBRES</label>
+            <input type="text" class="form-control" [(ngModel)]="nuevo.nombres" [attr.readonly]="personaEnSistema() ? '' : null" name="nombres" placeholder="Nombres de la persona a inscribir" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">APELLIDOS</label>
+            <input type="text" class="form-control" [(ngModel)]="nuevo.apellidos" [attr.readonly]="personaEnSistema() ? '' : null" name="apellidos" placeholder="Apellidos de la persona a inscribir" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">FECHA DE INSCRIPCIÓN</label>
+            <input type="date" class="form-control" [(ngModel)]="nuevo.fecha_inscripcion" name="fecha_inscripcion" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">VALOR ($)</label>
+            <input type="number" class="form-control" [(ngModel)]="nuevo.monto" name="monto" min="0" step="0.01" />
+          </div>
+          @if (!certificadoValidado()) {
+            <div class="col-12">
+              <label class="form-label">CERTIFICADO PRERREQUISITO (foto o PDF)</label>
+              <div>
+                <label class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 mb-1">
+                  <input type="file" hidden accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelect($event, 'certificadoNuevoArchivo')" />
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  {{ certificadoNuevoArchivo.nombre() || 'Subir certificado' }}
+                </label>
+              </div>
+              @if (certificadoNuevoArchivo.error()) {
+                <div class="text-danger small mt-1">{{ certificadoNuevoArchivo.error() }}</div>
+              }
+              <div class="form-text">Este certificado quedará pendiente de validar por el Sacerdote; el inscrito se activará automáticamente cuando lo valide.</div>
+            </div>
+          }
+          <div class="col-12">
+            <label class="form-label">COMPROBANTE DE PAGO (foto o PDF)</label>
+            <div>
+              <label class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 mb-1">
+                <input type="file" hidden accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelect($event, 'comprobanteArchivo')" />
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                {{ comprobanteArchivo.nombre() || 'Subir comprobante' }}
+              </label>
+            </div>
+            @if (comprobanteArchivo.error()) {
+              <div class="text-danger small mt-1">{{ comprobanteArchivo.error() }}</div>
+            }
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2 mt-4">
+          <button type="button" class="btn btn-outline-secondary" (click)="cerrarNuevo()">Cancelar</button>
+          <button type="button" class="btn btn-primary" [disabled]="guardando()" (click)="guardarNuevo()">{{ guardando() ? 'Guardando...' : 'Guardar' }}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- Modal: Editar inscrito -->
+@if (showEditar && editando) {
+  <div class="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-dark bg-opacity-50 p-3" style="z-index:1055;">
+    <div class="card shadow-lg border-0" style="width:100%; max-width:640px; max-height:90vh; overflow-y:auto;" (click)="$event.stopPropagation()">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <div>
+            <h2 class="h5 fw-bold text-primary mb-0">Editar inscrito</h2>
+            <p class="text-muted small mb-0">Catequista: {{ catequista }} · {{ capilla }}</p>
+          </div>
+          <button type="button" class="btn-close" (click)="showEditar = false; editando = null"></button>
+        </div>
+
+        <div class="alert alert-primary">Los campos sombreados no pueden editarse.</div>
+
+        @if (errorEditar()) {
+          <div class="alert alert-danger">{{ errorEditar() }}</div>
+        }
+
+        <p class="text-uppercase text-muted small fw-bold mb-2">DATOS DEL INSCRITO</p>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">CÉDULA <span class="text-muted">🔒</span></label>
+            <input type="text" class="form-control" [value]="editando.cedula" readonly />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">FECHA DE INSCRIPCIÓN <span class="text-muted">🔒</span></label>
+            <input type="text" class="form-control" [value]="editando.fecha_inscripcion | slice:0:10" readonly />
+          </div>
+          <div class="col-12">
+            <label class="form-label">NOMBRE COMPLETO <span class="text-muted">🔒</span></label>
+            <input type="text" class="form-control" [value]="editando.nombres" readonly />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">NIVEL <span class="text-muted">🔒</span></label>
+            <input type="text" class="form-control" [value]="nivelLabel(editando.nivel)" readonly />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">VALOR <span class="text-muted">🔒</span></label>
+            <input type="text" class="form-control" [value]="editando.monto ? ('$' + editando.monto) : '—'" readonly />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">CAPILLA <span class="text-muted">🔒</span></label>
+            <input type="text" class="form-control" [value]="editando.capilla_nombre ?? capilla" readonly />
+          </div>
+        </div>
+
+        <p class="text-uppercase text-muted small fw-bold mb-2 mt-4">CAMPOS EDITABLES</p>
+        @if (estadoBloqueadoPorCertificado()) {
+          <div class="alert alert-warning py-2">
+            Este inscrito ya tiene el certificado de {{ nivelLabel(editando.nivel) }} emitido, por lo que su estado ya no puede modificarse.
+          </div>
+        }
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">ESTADO @if (estadoBloqueadoPorCertificado()) { <span class="text-muted">🔒</span> }</label>
+            <select class="form-select" [(ngModel)]="formEditar.estado" name="estado" [disabled]="estadoBloqueadoPorCertificado() || verificandoCertificado()">
+              @for (e of estados; track e) { <option [value]="e">{{ e }}</option> }
+            </select>
+          </div>
+          <div class="col-12">
+            <label class="form-label">NOTA (opcional)</label>
+            <input type="text" class="form-control" [(ngModel)]="formEditar.nota" name="nota" placeholder="Nota sobre el cambio de estado" />
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2 mt-4">
+          <button type="button" class="btn btn-outline-secondary" (click)="showEditar = false; editando = null">Cancelar</button>
+          <button type="button" class="btn btn-primary" [disabled]="guardando()" (click)="guardarEditar()">{{ guardando() ? 'Guardando...' : 'Guardar cambios' }}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- Modal: Eliminar inscrito -->
+@if (showEliminar && eliminarTarget) {
+  <div class="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-dark bg-opacity-50 p-3" style="z-index:1055;">
+    <div class="card shadow-lg border-0" style="width:100%; max-width:520px; max-height:90vh; overflow-y:auto;" (click)="$event.stopPropagation()">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <div>
+            <h2 class="h5 fw-bold text-danger mb-0">Eliminar inscrito</h2>
+            <p class="text-muted small mb-0">Esta acción no se puede deshacer</p>
+          </div>
+          <button type="button" class="btn-close" (click)="showEliminar = false; eliminarTarget = null"></button>
+        </div>
+
+        @if (errorEliminar()) {
+          <div class="alert alert-danger">{{ errorEliminar() }}</div>
+        }
+
+        <p class="mb-3">¿Está seguro de eliminar a <strong>{{ eliminarTarget.nombres }}</strong>?</p>
+
+        <div class="card bg-body-tertiary border-0 mb-3">
+          <div class="card-body py-2">
+            <div class="d-flex justify-content-between border-bottom py-2"><span class="text-muted">Nombre</span><span class="fw-semibold">{{ eliminarTarget.nombres }}</span></div>
+            <div class="d-flex justify-content-between border-bottom py-2"><span class="text-muted">Cédula</span><span class="fw-semibold">{{ eliminarTarget.cedula }}</span></div>
+            <div class="d-flex justify-content-between border-bottom py-2"><span class="text-muted">Nivel</span><span class="fw-semibold">{{ nivelLabel(eliminarTarget.nivel) }}</span></div>
+            <div class="d-flex justify-content-between py-2"><span class="text-muted">Capilla</span><span class="fw-semibold">{{ eliminarTarget.capilla_nombre ?? capilla }}</span></div>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2 mt-4">
+          <button type="button" class="btn btn-outline-secondary" (click)="showEliminar = false; eliminarTarget = null">Cancelar</button>
+          <button type="button" class="btn btn-outline-danger" [disabled]="guardando()" (click)="eliminar()">{{ guardando() ? 'Eliminando...' : 'Eliminar inscrito' }}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- Modal: Historial del inscrito -->
+@if (showHistorial && historialTarget) {
+  <div class="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-dark bg-opacity-50 p-3" style="z-index:1055;">
+    <div class="card shadow-lg border-0" style="width:100%; max-width:680px; max-height:90vh; overflow-y:auto;" (click)="$event.stopPropagation()">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <div>
+            <h2 class="h5 fw-bold text-primary mb-0">Historial del inscrito</h2>
+            <p class="text-muted small mb-0">{{ historialTarget.nombres }} · {{ historialTarget.cedula }}</p>
+          </div>
+          <button type="button" class="btn-close" (click)="showHistorial = false; historialTarget = null"></button>
+        </div>
+
+        <div class="d-flex gap-2 flex-wrap mb-3">
+          <span class="badge rounded-pill bg-primary-subtle text-primary">{{ nivelLabel(historialTarget.nivel) }}</span>
+          <span class="badge rounded-pill bg-primary-subtle text-primary">{{ historialTarget.capilla_nombre ?? capilla }}</span>
+          <span [class]="'badge rounded-pill ' + (historialTarget.estado.toLowerCase() === 'activo' ? 'bg-success-subtle text-success' : historialTarget.estado.toLowerCase() === 'pendiente' ? 'bg-warning-subtle text-warning-emphasis' : 'bg-danger-subtle text-danger')">{{ historialTarget.estado }}</span>
+        </div>
+
+        <p class="text-uppercase text-muted small fw-bold mb-2">HISTORIAL DE CAMBIOS DE ESTADO</p>
+
+        @if (cargandoHistorial()) {
+          <p class="text-muted text-center py-4 mb-0">Cargando historial...</p>
+        } @else if (historial().length === 0) {
+          <p class="text-muted text-center py-4 mb-0">Este inscrito no tiene historial registrado.</p>
+        } @else {
+          <div class="d-flex flex-column gap-3">
+            @for (h of historial(); track h.id_historial) {
+              <div class="border-start border-4 border-primary ps-3">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                  <span [class]="'badge rounded-pill ' + (h.estado_nuevo.toLowerCase() === 'activo' ? 'bg-success-subtle text-success' : h.estado_nuevo.toLowerCase() === 'pendiente' ? 'bg-warning-subtle text-warning-emphasis' : 'bg-danger-subtle text-danger')">{{ h.estado_nuevo }}</span>
+                  @if (h.estado_anterior) {
+                    <span class="text-muted small">desde {{ h.estado_anterior }}</span>
+                  }
+                  <span class="text-muted small">{{ h.fecha_cambio | slice:0:10 }}</span>
+                </div>
+                @if (h.comprobante) {
+                  <p class="text-muted small mb-0 mt-1">Comprobante: {{ h.comprobante }}</p>
+                }
+                @if (h.nota) {
+                  <p class="text-muted small mb-0 mt-1">{{ h.nota }}</p>
+                }
+              </div>
+            }
+          </div>
+        }
+
+        <div class="d-flex justify-content-end mt-4">
+          <button type="button" class="btn btn-outline-secondary" (click)="showHistorial = false; historialTarget = null">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+}

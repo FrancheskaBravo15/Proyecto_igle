@@ -1,0 +1,158 @@
+<div class="page-wrapper container-fluid py-4">
+  <div class="mb-4 d-flex justify-content-between align-items-start flex-wrap gap-2">
+    <div>
+      <h1 class="h3 fw-bold text-primary mb-1">Solicitudes recibidas</h1>
+      <p class="text-muted mb-0">Coordinador</p>
+    </div>
+  </div>
+
+  <app-form-alert tipo="error" [mensaje]="mensajeError()" />
+  <app-form-alert tipo="exito" [mensaje]="mensajeExito()" />
+
+  <!-- Stats -->
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body">
+          <div class="text-uppercase text-muted small fw-bold">Pendientes</div>
+          <div class="h4 fw-bold text-primary mb-0">{{ pendientes }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body">
+          <div class="text-uppercase text-muted small fw-bold">Aprobadas</div>
+          <div class="h4 fw-bold text-primary mb-0">{{ aprobadas() }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body">
+          <div class="text-uppercase text-muted small fw-bold">Rechazadas</div>
+          <div class="h4 fw-bold text-primary mb-0">{{ rechazadas() }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body">
+          <div class="text-uppercase text-muted small fw-bold">Total</div>
+          <div class="h4 fw-bold text-primary mb-0">{{ solicitudes().length }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pendientes de revisión -->
+  <div class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+      <div class="mb-3 d-flex justify-content-between align-items-start flex-wrap gap-2">
+        <h3 class="h6 fw-bold text-primary mb-0">Pendientes de revisión</h3>
+        @if (pendientes > 0) {
+          <span class="badge rounded-pill bg-warning-subtle text-warning-emphasis">{{ pendientes }} pendientes</span>
+        }
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead>
+            <tr>
+              <th>Cédula</th>
+              <th>Nombre completo</th>
+              <th>Nivel solicitado</th>
+              <th>Comprobante</th>
+              <th>Monto</th>
+              <th>Pago</th>
+              <th>Fecha</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (s of pendientesLista(); track s.id_inscripcion) {
+              <tr>
+                <td>{{ cedulaSolicitante(s) }}</td>
+                <td>{{ nombreSolicitante(s) }}</td>
+                <td>{{ s.nivel }}</td>
+                <td>
+                  @if (s.id_documento) {
+                    <button type="button" class="btn btn-sm btn-outline-secondary" (click)="verComprobante(s)">Ver comprobante</button>
+                  } @else {
+                    <span class="text-muted">—</span>
+                  }
+                </td>
+                <td>{{ '$' + Number(s.monto ?? 0).toFixed(2) }}</td>
+                <td>
+                  <span class="badge rounded-pill" [class.bg-success-subtle]="s.pago_confirmado" [class.text-success]="s.pago_confirmado" [class.bg-warning-subtle]="!s.pago_confirmado" [class.text-warning-emphasis]="!s.pago_confirmado">
+                    {{ s.pago_confirmado ? 'Confirmado' : 'Sin confirmar' }}
+                  </span>
+                </td>
+                <td>{{ s.fecha_solicitud | slice:0:10 }}</td>
+                <td>
+                  <div class="d-flex gap-2">
+                    <button class="btn btn-sm btn-primary" [disabled]="procesandoId() === s.id_inscripcion" (click)="aprobar(s)">Aprobar</button>
+                    <button class="btn btn-sm btn-outline-danger" [disabled]="procesandoId() === s.id_inscripcion" (click)="rechazar(s)">Rechazar</button>
+                  </div>
+                </td>
+              </tr>
+            } @empty {
+              <tr><td colspan="8"><p class="text-muted text-center py-4 mb-0">No hay solicitudes pendientes.</p></td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Historial -->
+  <div class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+      <div class="mb-3 d-flex justify-content-between align-items-start flex-wrap gap-2">
+        <h3 class="h6 fw-bold text-primary mb-0">Historial</h3>
+        <div style="min-width:240px;">
+          <input type="text" class="form-control form-control-sm" [(ngModel)]="busquedaHistorial" placeholder="Buscar por nombre o cédula..." />
+        </div>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead>
+            <tr>
+              <th>Cédula</th>
+              <th>Nombre completo</th>
+              <th>Nivel solicitado</th>
+              <th>Comprobante</th>
+              <th>Monto</th>
+              <th>Fecha</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (s of historial(); track s.id_inscripcion) {
+              <tr>
+                <td>{{ cedulaSolicitante(s) }}</td>
+                <td>{{ nombreSolicitante(s) }}</td>
+                <td>{{ s.nivel }}</td>
+                <td>
+                  @if (s.id_documento) {
+                    <button type="button" class="btn btn-sm btn-outline-secondary" (click)="verComprobante(s)">Ver comprobante</button>
+                  } @else {
+                    <span class="text-muted">—</span>
+                  }
+                </td>
+                <td>{{ '$' + Number(s.monto ?? 0).toFixed(2) }}</td>
+                <td>{{ s.fecha_solicitud | slice:0:10 }}</td>
+                <td>
+                  <span class="badge rounded-pill"
+                    [class.bg-success-subtle]="s.estado === 'Aprobada'" [class.text-success]="s.estado === 'Aprobada'"
+                    [class.bg-danger-subtle]="s.estado === 'Rechazada'" [class.text-danger]="s.estado === 'Rechazada'">{{ s.estado }}</span>
+                </td>
+              </tr>
+            } @empty {
+              <tr><td colspan="7"><p class="text-muted text-center py-4 mb-0">No hay solicitudes en el historial.</p></td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

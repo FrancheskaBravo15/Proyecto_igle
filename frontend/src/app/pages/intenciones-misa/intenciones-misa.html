@@ -1,0 +1,80 @@
+<div class="container py-4">
+  <div class="mb-4">
+    <h1 class="h3 fw-bold text-primary mb-1">Solicitar intención de Misa</h1>
+    <p class="text-muted mb-0">Completa el formulario y tu intención llegará al Padre Pepe de Orbe</p>
+  </div>
+
+  <app-form-alert tipo="error" [mensaje]="mensajeError()" />
+
+  <div class="card shadow-sm border-0 mb-4 form-card">
+    <div class="card-body p-4">
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <!-- Row 1: Cédula + Nombre Completo -->
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">CÉDULA</label>
+            <div class="input-group">
+              <input type="text" class="form-control" formControlName="cedula" placeholder="Ej. 0123456789" maxlength="10" readonly />
+              <span class="input-group-text">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8"/>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+              </span>
+            </div>
+            @if (form.controls.cedula.invalid && form.controls.cedula.touched) {
+              <div class="text-danger small mt-1">{{ mensajeDeError(form.controls.cedula.errors) }}</div>
+            }
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">NOMBRE COMPLETO</label>
+            <input type="text" class="form-control" formControlName="nombreCompleto" placeholder="Ej. Francheska Milenka Bravo Hurel" readonly />
+            @if (form.controls.nombreCompleto.invalid && form.controls.nombreCompleto.touched) {
+              <div class="text-danger small mt-1">{{ mensajeDeError(form.controls.nombreCompleto.errors) }}</div>
+            }
+          </div>
+        </div>
+
+        <!-- Row 2: Nombre de persona a mencionar -->
+        <div class="mb-3 mt-3">
+          <label class="form-label">NOMBRE DE LA PERSONA QUE DESEAN MENCIONAR</label>
+          <input type="text" class="form-control" formControlName="nombreMencionar" placeholder="Nombre completo de la persona" />
+          @if (form.controls.nombreMencionar.invalid && form.controls.nombreMencionar.touched) {
+            <div class="text-danger small mt-1">{{ mensajeDeError(form.controls.nombreMencionar.errors) }}</div>
+          }
+        </div>
+
+        <!-- Row 3: Tipo de Intención + Fechas -->
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">TIPO DE INTENCIÓN</label>
+            <select class="form-select" formControlName="tipoIntencion">
+              @for (t of tiposIntencion; track t) {
+                <option [value]="t">{{ t }}</option>
+              }
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">FECHA DESEADA</label>
+            <input type="date" class="form-control" formControlName="fechaDisponible" />
+            @if (form.controls.fechaDisponible.invalid && form.controls.fechaDisponible.touched) {
+              <div class="text-danger small mt-1">{{ mensajeDeError(form.controls.fechaDisponible.errors) }}</div>
+            }
+          </div>
+        </div>
+
+        <div class="mt-4">
+          <button type="submit" class="btn btn-primary w-100" [disabled]="guardando()">
+            {{ guardando() ? 'ENVIANDO...' : 'ENVIAR INTENCIÓN' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<app-success-modal
+  [visible]="showSuccess"
+  message="INTENCIÓN&#10;ENVIADA"
+  (closed)="reset()"
+/>

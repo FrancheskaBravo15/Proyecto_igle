@@ -1,0 +1,61 @@
+@if (modalService.showLogin()) {
+  <div class="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-dark bg-opacity-50 p-3" style="z-index:1055;">
+    <div class="card shadow-lg border-0" style="width:100%; max-width:420px;" (click)="$event.stopPropagation()">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <h2 class="h4 fw-bold text-primary mb-0">Iniciar Sesión</h2>
+          <button type="button" class="btn-close" (click)="cerrar()"></button>
+        </div>
+
+        <app-form-alert tipo="error" [mensaje]="mensajeError()" />
+
+        <form [formGroup]="form" (ngSubmit)="login()">
+          <div class="mb-3">
+            <label class="form-label">Correo</label>
+            <div class="input-group">
+              <span class="input-group-text">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="7" r="4"/>
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                </svg>
+              </span>
+              <input type="text" class="form-control" formControlName="username" placeholder="Correo" />
+            </div>
+            @if (form.controls.username.invalid && form.controls.username.touched) {
+              <div class="text-danger small mt-1">{{ mensajeDeError(form.controls.username.errors) }}</div>
+            }
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label">Contraseña</label>
+            <div class="input-group">
+              <span class="input-group-text">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="3" y="11" width="18" height="11" rx="2"/>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+              </span>
+              <input type="password" class="form-control" formControlName="password" placeholder="Contraseña" />
+            </div>
+            @if (form.controls.password.invalid && form.controls.password.touched) {
+              <div class="text-danger small mt-1">{{ mensajeDeError(form.controls.password.errors) }}</div>
+            }
+          </div>
+
+          <div class="text-end mb-3">
+            <a class="link-primary small" style="cursor:pointer;" (click)="modalService.openForgotPassword()">¿Olvidaste tu contraseña?</a>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100" [disabled]="cargando()">
+            {{ cargando() ? 'Ingresando...' : 'Ingresar' }}
+          </button>
+
+          <p class="text-center text-muted small mt-3 mb-0">
+            ¿No tienes cuenta?
+            <a class="link-primary" style="cursor:pointer;" (click)="modalService.openRegister()">Regístrate aquí.</a>
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+}

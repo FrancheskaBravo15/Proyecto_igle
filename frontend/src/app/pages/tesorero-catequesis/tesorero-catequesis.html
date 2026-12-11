@@ -1,0 +1,73 @@
+<div class="page-wrapper container-fluid py-4">
+  @if (mensajeError()) {
+    <div class="alert alert-danger">{{ mensajeError() }}</div>
+  }
+
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-md-4">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body">
+          <div class="text-uppercase text-muted small fw-bold">PRIMERA COMUNIÓN</div>
+          <div class="h4 fw-bold text-primary mb-0">${{ totalPrimera().toFixed(2) }}</div>
+          <div class="text-muted small">{{ inscritosPrimera() }} inscritos</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-4">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body">
+          <div class="text-uppercase text-muted small fw-bold">CONFIRMACIÓN</div>
+          <div class="h4 fw-bold text-primary mb-0">${{ totalConfirmacion().toFixed(2) }}</div>
+          <div class="text-muted small">{{ inscritosConfirmacion() }} inscritos</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-4">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body">
+          <div class="text-uppercase text-muted small fw-bold">TOTAL RECAUDADO</div>
+          <div class="h4 fw-bold text-primary mb-0">${{ totalRecaudado.toFixed(2) }}</div>
+          <div class="text-muted small">{{ capillasCount() }} capillas</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+      <h3 class="h6 fw-bold text-primary mb-3">{{ esTesoreroGeneral ? 'Por nivel y capilla' : 'Por nivel' }}</h3>
+
+      <p class="text-uppercase text-muted small fw-bold mb-2">PRIMERA COMUNIÓN</p>
+      @for (c of primera(); track c.capilla) {
+        <div class="d-flex align-items-center gap-3 mb-2">
+          @if (esTesoreroGeneral) {
+            <span class="small text-nowrap" style="width:140px;">{{ c.capilla }}</span>
+          }
+          <div class="progress flex-grow-1" style="height:8px;">
+            <div class="progress-bar bg-success" [style.width.%]="pct(c, primera())"></div>
+          </div>
+          <span class="small text-muted text-nowrap">{{ c.inscritos }} · ${{ c.monto.toFixed(2) }}</span>
+        </div>
+      }
+      @if (!primera().length) {
+        <p class="text-muted mb-3">Sin inscritos registrados.</p>
+      }
+
+      <p class="text-uppercase text-muted small fw-bold mb-2 mt-4">CONFIRMACIÓN</p>
+      @for (c of confirmacion(); track c.capilla) {
+        <div class="d-flex align-items-center gap-3 mb-2">
+          @if (esTesoreroGeneral) {
+            <span class="small text-nowrap" style="width:140px;">{{ c.capilla }}</span>
+          }
+          <div class="progress flex-grow-1" style="height:8px;">
+            <div class="progress-bar bg-warning" [style.width.%]="pct(c, confirmacion())"></div>
+          </div>
+          <span class="small text-muted text-nowrap">{{ c.inscritos }} · ${{ c.monto.toFixed(2) }}</span>
+        </div>
+      }
+      @if (!confirmacion().length) {
+        <p class="text-muted mb-0">Sin inscritos registrados.</p>
+      }
+    </div>
+  </div>
+</div>

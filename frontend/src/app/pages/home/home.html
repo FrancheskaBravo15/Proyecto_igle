@@ -1,0 +1,101 @@
+<!-- Hero + Schedule Section -->
+<section class="home-section bg-white border-bottom">
+    <div class="home-layout container py-4 py-lg-5">
+        <div class="row g-4 g-lg-5 align-items-center">
+            <!-- Hero Section -->
+            <div class="home-col col-lg-5 text-center text-lg-start">
+
+                <span class="home-badge badge rounded-pill bg-white text-primary border border-primary-subtle px-3 py-2 mb-4 fw-normal">
+      @if (authService.isLoggedIn()) {
+        Bienvenido a nuestra comunidad {{ authService.shortName() }}
+      } @else {
+        Bienvenido a nuestra comunidad
+      }
+    </span>
+
+                <h1 class="home-hero-title display-5 fw-bold text-primary mb-3">
+                    Parroquia <span class="text-warning-emphasis">Nuestra Señora<br>de Guadalupe</span><br> tu hogar espiritual
+                </h1>
+
+                <p class="lead text-muted mb-4">Acompañándote en tu camino de fe y servicio a la comunidad.</p>
+            </div>
+
+            <!-- Schedule Section -->
+            <div class="home-col col-lg-7">
+                <div class="row g-4 g-xl-5">
+                    <div class="home-misa col-xl-6">
+                        <h2 class="h6 text-uppercase text-muted fw-bold mb-3">Horario de misa</h2>
+                        @if (mensajeError()) {
+                        <div class="alert alert-danger">{{ mensajeError() }}</div>
+                        }
+                        <div class="row g-3">
+                            @for (masa of masas(); track masa.nombre) {
+                            <div class="col-md-6">
+                                <div class="card h-100 shadow-sm">
+                                    <div class="card-body">
+                                        <h3 class="h6 fw-bold text-primary">{{ masa.nombre }}</h3>
+                                        @for (h of masa.horarios; track h.fecha + h.hora) {
+                                        <div class="mb-2 small">
+                                            <div class="text-muted">{{ h.fecha }}</div>
+                                            <div class="fw-semibold">{{ h.hora }}</div>
+                                        </div>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="col-xl-6">
+            <h2 class="h6 text-uppercase text-muted fw-bold mb-3">Horario de eventos</h2>
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <button class="btn btn-sm btn-light" (click)="mesAnterior()">&lsaquo;</button>
+                        <span class="fw-bold text-capitalize">{{ monthLabel() }}</span>
+                        <button class="btn btn-sm btn-light" (click)="mesSiguiente()">&rsaquo;</button>
+                    </div>
+
+                    <div class="home-calendar d-grid gap-1 text-center" style="grid-template-columns: repeat(7, 1fr);">
+                        <div class="small fw-bold text-muted">LU</div>
+                        <div class="small fw-bold text-muted">MA</div>
+                        <div class="small fw-bold text-muted">MI</div>
+                        <div class="small fw-bold text-muted">JU</div>
+                        <div class="small fw-bold text-muted">VI</div>
+                        <div class="small fw-bold text-muted">SA</div>
+                        <div class="small fw-bold text-muted">DO</div>
+
+                        @for (week of calendarWeeks(); track $index) { @for (day of week; track $index) {
+                        <div class="py-2 rounded small position-relative" [class]="claseCeldaDia(day)" [class.bg-primary]="isToday(day)" [class.text-white]="isToday(day)" [class.fw-bold]="isToday(day) || hasEvent(day)" [class.invisible]="!day">
+                            {{ day ?? '' }}
+                            @if (categoriasDelDia(day).length > 1) {
+                              <span class="d-flex gap-1 justify-content-center position-absolute" style="bottom:2px;left:50%;transform:translateX(-50%);">
+                                @for (cat of categoriasDelDia(day); track cat) {
+                                  <span class="rounded-circle d-inline-block" [class]="claseDotCategoria(cat)" style="width:6px;height:6px;"></span>
+                                }
+                              </span>
+                            }
+                        </div>
+                        } }
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2 mt-3">
+                        <span class="d-inline-flex align-items-center gap-1 small text-muted">
+              <span class="rounded-circle bg-primary d-inline-block" style="width:8px;height:8px;"></span> Hoy
+                        </span>
+                        @for (cat of categoriasLeyenda; track cat) {
+                        <span class="d-inline-flex align-items-center gap-1 small text-muted">
+              <span class="rounded-circle d-inline-block" [class]="claseDotCategoria(cat)" style="width:8px;height:8px;"></span>
+              {{ cat }}
+                        </span>
+                        }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+</section>

@@ -1,0 +1,735 @@
+<div class="container py-4">
+  <div class="mb-4">
+    <h1 class="h3 fw-bold text-primary mb-1">Inscripciones</h1>
+    <p class="text-muted mb-0">Servicios espirituales disponibles para toda la comunidad</p>
+  </div>
+
+  <!-- Sacramentos cards -->
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+      <div class="card shadow-sm border-0 h-100" style="cursor:pointer;" (click)="open('bautizo')">
+        <div class="card-body text-center">
+          <div class="bg-primary-subtle rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width:64px;height:64px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="12" r="8" fill="#C8A880"/>
+              <path d="M20 28 Q16 44 20 56 Q32 60 44 56 Q48 44 44 28 Q38 22 32 22 Q26 22 20 28Z" fill="#A0C8E0" opacity="0.6"/>
+              <path d="M24 28 Q28 24 32 24 Q36 24 40 28" stroke="#6090B0" stroke-width="2" fill="none"/>
+              <line x1="32" y1="4" x2="32" y2="0" stroke="#C58A15" stroke-width="2"/>
+              <line x1="29" y1="2" x2="35" y2="2" stroke="#C58A15" stroke-width="2"/>
+            </svg>
+          </div>
+          <h3 class="h6 fw-bold text-primary mb-2">Bautizo</h3>
+          <p class="text-muted small mb-0">Solicita una fecha. El Padre Pepe de Orbe asignará y validará personalmente tu fecha.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-6 col-lg-3">
+      <div class="card shadow-sm border-0 h-100" style="cursor:pointer;" (click)="open('comunion-select')">
+        <div class="card-body text-center">
+          <div class="bg-primary-subtle rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width:64px;height:64px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 64 64" fill="none">
+              <path d="M24 20 Q32 8 40 20 L44 52 L20 52Z" fill="#D4A870" opacity="0.7"/>
+              <ellipse cx="32" cy="20" rx="10" ry="6" fill="#C8A060"/>
+              <rect x="28" y="52" width="8" height="10" fill="#A07840"/>
+              <rect x="18" y="60" width="28" height="4" rx="2" fill="#A07840"/>
+            </svg>
+          </div>
+          <h3 class="h6 fw-bold text-primary mb-2">Primera<br>Comunión</h3>
+          <p class="text-muted small mb-0">Primera Comunión. Envía tu solicitud al catequista. Requiere $5 de inscripción.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-6 col-lg-3">
+      <div class="card shadow-sm border-0 h-100" style="cursor:pointer;" (click)="open('confirmacion-select')">
+        <div class="card-body text-center">
+          <div class="bg-primary-subtle rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width:64px;height:64px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 64 64" fill="none">
+              <line x1="32" y1="4" x2="32" y2="52" stroke="#A07840" stroke-width="4" stroke-linecap="round"/>
+              <line x1="14" y1="22" x2="50" y2="22" stroke="#A07840" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="32" cy="4" r="4" fill="#C58A15"/>
+              <path d="M18 50 Q32 44 46 50" stroke="#C58A15" stroke-width="2" fill="none"/>
+              <path d="M24 56 Q32 52 40 56" stroke="#C58A15" stroke-width="2" fill="none"/>
+            </svg>
+          </div>
+          <h3 class="h6 fw-bold text-primary mb-2">Confirmación</h3>
+          <p class="text-muted small mb-0">La confirmación. Envía tu solicitud al catequista. Requiere $5 de inscripción.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-6 col-lg-3">
+      <div class="card shadow-sm border-0 h-100" style="cursor:pointer;" (click)="open('matrimonio')">
+        <div class="card-body text-center">
+          <div class="bg-primary-subtle rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width:64px;height:64px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 64 64" fill="none">
+              <circle cx="22" cy="32" r="14" fill="none" stroke="#C8A060" stroke-width="4"/>
+              <circle cx="42" cy="32" r="14" fill="none" stroke="#C8A060" stroke-width="4"/>
+              <circle cx="22" cy="32" r="10" fill="none" stroke="#E8C880" stroke-width="2"/>
+              <circle cx="42" cy="32" r="10" fill="none" stroke="#E8C880" stroke-width="2"/>
+            </svg>
+          </div>
+          <h3 class="h6 fw-bold text-primary mb-2">Matrimonio</h3>
+          <p class="text-muted small mb-0">Solicita una fecha. El Padre Pepe de Orbe asignará y validará personalmente tu fecha.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Certificado -->
+  <div class="card shadow-sm border-0 mb-4">
+    <div class="card-body d-flex flex-wrap align-items-center justify-content-between gap-3">
+      <p class="mb-0">Si usted ya ha hecho cualquiera de los sacramentos, adjunte por favor su certificación:</p>
+      <button class="btn btn-primary d-inline-flex align-items-center gap-2 flex-shrink-0" (click)="open('certificado')">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="17 8 12 3 7 8"/>
+          <line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+        Subir Certificado
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL: Bautizo ══ -->
+@if (activeModal === 'bautizo') {
+  <div class="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-dark bg-opacity-50 p-3" style="z-index:1055;">
+    <div class="card shadow-lg border-0" style="width:100%; max-width:480px; max-height:90vh; overflow-y:auto;" (click)="$event.stopPropagation()">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <h2 class="h5 fw-bold text-primary mb-0">Bautizo</h2>
+          <button type="button" class="btn-close" (click)="close()"></button>
+        </div>
+        <app-form-alert tipo="error" [mensaje]="mensajeError()" />
+        <form [formGroup]="bautizoForm" (ngSubmit)="submit()">
+          <div class="mb-3">
+            <label class="form-label">CÉDULA DE REPRESENTANTE</label>
+            <div class="input-group">
+              <input type="text" class="form-control" formControlName="cedulaRep" placeholder="Ej. 0123456789" maxlength="10" />
+              <button type="button" class="btn btn-outline-secondary" [disabled]="buscando()" (click)="buscarRepresentanteBautizo()" title="Buscar por cédula">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              </button>
+            </div>
+            @if (bautizoForm.controls.cedulaRep.invalid && bautizoForm.controls.cedulaRep.touched) {
+              <div class="text-danger small mt-1">{{ mensajeDeError(bautizoForm.controls.cedulaRep.errors) }}</div>
+            }
+            @if (bautizoBusqueda()) {
+              <div class="text-muted small mt-1">{{ bautizoBusqueda() }}</div>
+            }
+          </div>
+          <div class="mb-3">
+            <label class="form-label">NOMBRE COMPLETO DE REPRESENTANTE</label>
+            <input type="text" class="form-control" formControlName="nombreRep" [attr.readonly]="bautizoRepresentanteEnSistema() ? '' : null" placeholder="Busca la cédula para completar este campo" />
+            <div class="form-text">Este campo se completa automáticamente al buscar la cédula del representante.</div>
+            @if (bautizoForm.controls.nombreRep.invalid && bautizoForm.controls.nombreRep.touched) {
+              <div class="text-danger small mt-1">{{ mensajeDeError(bautizoForm.controls.nombreRep.errors) }}</div>
+            }
+          </div>
+          <div class="mb-3">
+            <label class="form-label">CÉDULA DEL BAUTIZADO</label>
+            <input type="text" class="form-control" formControlName="cedulaRepresentado" maxlength="10" placeholder="Cédula del bautizado" (blur)="verificarCedulaBautizado()" />
+            @if (bautizoForm.controls.cedulaRepresentado.invalid && bautizoForm.controls.cedulaRepresentado.touched) {
+              <div class="text-danger small mt-1">{{ mensajeDeError(bautizoForm.controls.cedulaRepresentado.errors) }}</div>
+            }
+            <div class="text-muted small mt-1">La persona bautizada no necesita estar registrada en el sistema.</div>
+            @if (bautizoDuplicado()) {
+              <div class="text-danger small mt-1">Ya existe una solicitud de Bautizo aceptada para esta cédula.</div>
+            }
+            @if (bautizoCertificadoExistente()) {
+              <div class="text-danger small mt-1">Esta persona ya tiene el certificado de Bautismo emitido. No se puede volver a solicitar este sacramento para ella.</div>
+            }
+          </div>
+          <div class="row g-3 mt-0">
+            <div class="col-md-6">
+              <label class="form-label">NOMBRES</label>
+              <input type="text" class="form-control" formControlName="nombres" placeholder="Nombres de la persona que se va a inscribir" />
+              @if (bautizoForm.controls.nombres.invalid && bautizoForm.controls.nombres.touched) {
+                <div class="text-danger small mt-1">{{ mensajeDeError(bautizoForm.controls.nombres.errors) }}</div>
+              }
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">APELLIDOS</label>
+              <input type="text" class="form-control" formControlName="apellidos" placeholder="Apellidos de la persona que se va a inscribir" />
+              @if (bautizoForm.controls.apellidos.invalid && bautizoForm.controls.apellidos.touched) {
+                <div class="text-danger small mt-1">{{ mensajeDeError(bautizoForm.controls.apellidos.errors) }}</div>
+              }
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary w-100" [disabled]="guardando() || bautizoDuplicado() || bautizoCertificadoExistente()">
+            {{ guardando() ? 'ENVIANDO...' : 'ENVIAR SOLICITUD' }}
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- ══ MODAL: Primera Comunión — Seleccionar tipo ══ -->
+@if (activeModal === 'comunion-select') {
+  <div class="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-dark bg-opacity-50 p-3" style="z-index:1055;">
+    <div class="card shadow-lg border-0" style="width:100%; max-width:480px; max-height:90vh; overflow-y:auto;" (click)="$event.stopPropagation()">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <h2 class="h5 fw-bold text-primary mb-0">Seleccione el tipo de inscripción</h2>
+          <button type="button" class="btn-close" (click)="close()"></button>
+        </div>
+        <div class="d-grid gap-2 d-md-flex mb-3">
+          <button type="button" class="btn btn-outline-primary flex-fill py-3" (click)="selectComunion('comunion-propia')">Inscripción<br>Propia</button>
+          <button type="button" class="btn btn-outline-primary flex-fill py-3" (click)="selectComunion('comunion-terceros')">Inscripción<br>de Terceros</button>
+        </div>
+        <div class="border rounded p-3 mb-3">
+          <div class="d-flex justify-content-between border-bottom py-1">
+            <span class="text-muted small">Nivel Solicitado:</span>
+            <strong>Primera Comunión</strong>
+          </div>
+          <div class="d-flex justify-content-between py-1">
+            <span class="text-muted small">Costo de Inscripción:</span>
+            <strong>$5.00</strong>
+          </div>
+        </div>
+        <div class="d-flex justify-content-between border-bottom py-2">
+          <span class="text-muted small">Capilla Asignada:</span>
+          <strong>{{ authService.user()?.capilla }}</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- ══ MODAL: Inscripción Propia ══ -->
+@if (activeModal === 'comunion-propia') {
+  <div class="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-dark bg-opacity-50 p-3" style="z-index:1055;">
+    <div class="card shadow-lg border-0" style="width:100%; max-width:480px; max-height:90vh; overflow-y:auto;" (click)="$event.stopPropagation()">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <h2 class="h5 fw-bold text-primary mb-0">Datos - Inscripción Propia</h2>
+          <button type="button" class="btn-close" (click)="close()"></button>
+        </div>
+        <div class="row g-2 mb-3">
+          <div class="col-6">
+            <div class="text-uppercase text-muted small fw-bold">CÉDULA</div>
+            <div class="fw-semibold">{{ authService.user()?.cedula }}</div>
+          </div>
+          <div class="col-6">
+            <div class="text-uppercase text-muted small fw-bold">TELÉFONO</div>
+            <div class="fw-semibold">{{ authService.user()?.telefono }}</div>
+          </div>
+          <div class="col-6">
+            <div class="text-uppercase text-muted small fw-bold">NOMBRES</div>
+            <div class="fw-semibold">{{ authService.user()?.nombres }}</div>
+          </div>
+          <div class="col-6">
+            <div class="text-uppercase text-muted small fw-bold">APELLIDOS</div>
+            <div class="fw-semibold">{{ authService.user()?.apellidos }}</div>
+          </div>
+        </div>
+        <div class="border rounded p-3 mb-3">
+          <div class="d-flex justify-content-between border-bottom py-1">
+            <span class="text-muted small">Nivel Solicitado:</span>
+            <strong>Primera Comunión</strong>
+          </div>
+          <div class="d-flex justify-content-between py-1">
+            <span class="text-muted small">Costo de Inscripción:</span>
+            <strong>$5.00</strong>
+          </div>
+        </div>
+        <div class="d-flex justify-content-between border-bottom py-2 mb-3">
+          <span class="text-muted small">Capilla Asignada:</span>
+          <strong>{{ authService.user()?.capilla }}</strong>
+        </div>
+        <app-form-alert tipo="error" [mensaje]="mensajeError()" />
+        <form [formGroup]="comunionPropiaForm" (ngSubmit)="submit()">
+          <div class="mb-3">
+            <label class="form-label">FOTO DEL COMPROBANTE</label>
+            <label class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 mb-1">
+              <input type="file" hidden accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelect($event, 'comunionPropiaComprobante')" />
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              {{ comunionPropiaComprobante.nombre() || 'Seleccionar archivo' }}
+            </label>
+            <div class="form-text">Solo la visualiza el Tesorero y el Sacerdote para validar el pago.</div>
+            @if (comunionPropiaComprobante.error()) {
+              <div class="text-danger small mt-1">{{ comunionPropiaComprobante.error() }}</div>
+            }
+          </div>
+          <button type="submit" class="btn btn-primary w-100" [disabled]="guardando()">
+            {{ guardando() ? 'ENVIANDO...' : 'ENVIAR SOLICITUD' }}
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- ══ MODAL: Inscripción de Terceros ══ -->
+@if (activeModal === 'comunion-terceros') {
+  <div class="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-dark bg-opacity-50 p-3" style="z-index:1055;">
+    <div class="card shadow-lg border-0" style="width:100%; max-width:520px; max-height:90vh; overflow-y:auto;" (click)="$event.stopPropagation()">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <h2 class="h5 fw-bold text-primary mb-0">Datos - Inscripción de Terceros</h2>
+          <button type="button" class="btn-close" (click)="close()"></button>
+        </div>
+        <app-form-alert tipo="error" [mensaje]="mensajeError()" />
+        <form [formGroup]="comunionTercerosForm" (ngSubmit)="submit()">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">CÉDULA DEL EXTERNO</label>
+              <div class="input-group">
+                <input type="text" class="form-control" formControlName="cedula" placeholder="Ej. 0123456789" maxlength="10" />
+                <button type="button" class="btn btn-outline-secondary" [disabled]="buscando()" (click)="buscarTerceroComunion()" title="Buscar por cédula">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </button>
+              </div>
+              @if (comunionTercerosForm.controls.cedula.invalid && comunionTercerosForm.controls.cedula.touched) {
+                <div class="text-danger small mt-1">{{ mensajeDeError(comunionTercerosForm.controls.cedula.errors) }}</div>
+              }
+              @if (comunionBusqueda()) {
+                <div [class]="'small mt-1 ' + (comunionDuplicado() || comunionBloqueado() ? 'text-danger' : 'text-muted')">{{ comunionBusqueda() }}</div>
+              }
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">TELÉFONO</label>
+              <input type="text" class="form-control" formControlName="telefono" [attr.readonly]="comunionPersonaEnSistema() ? '' : null" placeholder="Ej. 0968546372" maxlength="10" />
+              @if (comunionTercerosForm.controls.telefono.invalid && comunionTercerosForm.controls.telefono.touched) {
+                <div class="text-danger small mt-1">{{ mensajeDeError(comunionTercerosForm.controls.telefono.errors) }}</div>
+              }
+            </div>
+          </div>
+          <div class="row g-3 mt-0">
+            <div class="col-md-6">
+              <label class="form-label">NOMBRES</label>
+              <input type="text" class="form-control" formControlName="nombres" [attr.readonly]="comunionPersonaEnSistema() ? '' : null" placeholder="Nombres de la persona que se va a inscribir" />
+              @if (comunionTercerosForm.controls.nombres.invalid && comunionTercerosForm.controls.nombres.touched) {
+                <div class="text-danger small mt-1">{{ mensajeDeError(comunionTercerosForm.controls.nombres.errors) }}</div>
+              }
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">APELLIDOS</label>
+              <input type="text" class="form-control" formControlName="apellidos" [attr.readonly]="comunionPersonaEnSistema() ? '' : null" placeholder="Apellidos de la persona que se va a inscribir" />
+              @if (comunionTercerosForm.controls.apellidos.invalid && comunionTercerosForm.controls.apellidos.touched) {
+                <div class="text-danger small mt-1">{{ mensajeDeError(comunionTercerosForm.controls.apellidos.errors) }}</div>
+              }
+            </div>
+          </div>
+          <div class="border rounded p-3 my-3">
+            <div class="d-flex justify-content-between border-bottom py-1">
+              <span class="text-muted small">NIVEL SOLICITADO:</span>
+              <strong>Primera Comunión</strong>
+            </div>
+            <div class="d-flex justify-content-between py-1">
+              <span class="text-muted small">COSTO DE INSCRIPCIÓN:</span>
+              <strong>$5.00</strong>
+            </div>
+          </div>
+          <div class="d-flex justify-content-between border-bottom py-2 mb-3">
+            <span class="text-muted small">CAPILLA ASIGNADA:</span>
+            <strong>{{ authService.user()?.capilla }}</strong>
+          </div>
+          @if (!comunionCertificadoValidado()) {
+            <p class="text-muted small mb-1">Certificado de Bautismo (opcional, solo si la persona no tiene cuenta propia registrada).</p>
+            <label class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 mb-1">
+              <input type="file" hidden accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelect($event, 'comunionArchivo')" />
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              {{ comunionArchivo.nombre() || 'Subir certificado de Bautismo' }}
+            </label>
+            @if (comunionArchivo.error()) {
+              <div class="text-danger small mt-1 mb-2">{{ comunionArchivo.error() }}</div>
+            }
+          }
+          <p class="text-muted small mb-1 mt-2">Comprobante de pago (obligatorio).</p>
+          <label class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 mb-1">
+            <input type="file" hidden accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelect($event, 'comunionTercerosComprobante')" />
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            {{ comunionTercerosComprobante.nombre() || 'Subir comprobante de pago' }}
+          </label>
+          @if (comunionTercerosComprobante.error()) {
+            <div class="text-danger small mt-1">{{ comunionTercerosComprobante.error() }}</div>
+          }
+          <button type="submit" class="btn btn-primary w-100 mt-3" [disabled]="guardando() || comunionDuplicado() || comunionBloqueado()">
+            {{ guardando() ? 'ENVIANDO...' : 'ENVIAR SOLICITUD' }}
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- ══ MODAL: Confirmación — Seleccionar tipo ══ -->
+@if (activeModal === 'confirmacion-select') {
+  <div class="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-dark bg-opacity-50 p-3" style="z-index:1055;">
+    <div class="card shadow-lg border-0" style="width:100%; max-width:480px; max-height:90vh; overflow-y:auto;" (click)="$event.stopPropagation()">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <h2 class="h5 fw-bold text-primary mb-0">Seleccione el tipo de inscripción</h2>
+          <button type="button" class="btn-close" (click)="close()"></button>
+        </div>
+        <div class="d-grid gap-2 d-md-flex mb-3">
+          <button type="button" class="btn btn-outline-primary flex-fill py-3" (click)="selectConfirmacion('confirmacion-propia')">Inscripción<br>Propia</button>
+          <button type="button" class="btn btn-outline-primary flex-fill py-3" (click)="selectConfirmacion('confirmacion-terceros')">Inscripción<br>de Terceros</button>
+        </div>
+        <div class="border rounded p-3 mb-3">
+          <div class="d-flex justify-content-between border-bottom py-1">
+            <span class="text-muted small">Nivel Solicitado:</span>
+            <strong>Confirmación</strong>
+          </div>
+          <div class="d-flex justify-content-between py-1">
+            <span class="text-muted small">Costo de Inscripción:</span>
+            <strong>$5.00</strong>
+          </div>
+        </div>
+        <div class="d-flex justify-content-between border-bottom py-2">
+          <span class="text-muted small">Capilla Asignada:</span>
+          <strong>{{ authService.user()?.capilla }}</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- ══ MODAL: Confirmación — Inscripción Propia ══ -->
+@if (activeModal === 'confirmacion-propia') {
+  <div class="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-dark bg-opacity-50 p-3" style="z-index:1055;">
+    <div class="card shadow-lg border-0" style="width:100%; max-width:480px; max-height:90vh; overflow-y:auto;" (click)="$event.stopPropagation()">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <h2 class="h5 fw-bold text-primary mb-0">Datos - Inscripción Propia</h2>
+          <button type="button" class="btn-close" (click)="close()"></button>
+        </div>
+        <div class="row g-2 mb-3">
+          <div class="col-6">
+            <div class="text-uppercase text-muted small fw-bold">CÉDULA</div>
+            <div class="fw-semibold">{{ authService.user()?.cedula }}</div>
+          </div>
+          <div class="col-6">
+            <div class="text-uppercase text-muted small fw-bold">TELÉFONO</div>
+            <div class="fw-semibold">{{ authService.user()?.telefono }}</div>
+          </div>
+          <div class="col-6">
+            <div class="text-uppercase text-muted small fw-bold">NOMBRES</div>
+            <div class="fw-semibold">{{ authService.user()?.nombres }}</div>
+          </div>
+          <div class="col-6">
+            <div class="text-uppercase text-muted small fw-bold">APELLIDOS</div>
+            <div class="fw-semibold">{{ authService.user()?.apellidos }}</div>
+          </div>
+        </div>
+        <div class="border rounded p-3 mb-3">
+          <div class="d-flex justify-content-between border-bottom py-1">
+            <span class="text-muted small">Nivel Solicitado:</span>
+            <strong>Confirmación</strong>
+          </div>
+          <div class="d-flex justify-content-between py-1">
+            <span class="text-muted small">Costo de Inscripción:</span>
+            <strong>$5.00</strong>
+          </div>
+        </div>
+        <div class="d-flex justify-content-between border-bottom py-2 mb-3">
+          <span class="text-muted small">Capilla Asignada:</span>
+          <strong>{{ authService.user()?.capilla }}</strong>
+        </div>
+        <app-form-alert tipo="error" [mensaje]="mensajeError()" />
+        <form [formGroup]="confirmacionPropiaForm" (ngSubmit)="submit()">
+          <div class="mb-3">
+            <label class="form-label">FOTO DEL COMPROBANTE</label>
+            <label class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 mb-1">
+              <input type="file" hidden accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelect($event, 'confirmacionPropiaComprobante')" />
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              {{ confirmacionPropiaComprobante.nombre() || 'Seleccionar archivo' }}
+            </label>
+            <div class="form-text">Solo la visualiza el Tesorero y el Sacerdote para validar el pago.</div>
+            @if (confirmacionPropiaComprobante.error()) {
+              <div class="text-danger small mt-1">{{ confirmacionPropiaComprobante.error() }}</div>
+            }
+          </div>
+          <button type="submit" class="btn btn-primary w-100" [disabled]="guardando()">
+            {{ guardando() ? 'ENVIANDO...' : 'ENVIAR SOLICITUD' }}
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- ══ MODAL: Confirmación — Inscripción de Terceros ══ -->
+@if (activeModal === 'confirmacion-terceros') {
+  <div class="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-dark bg-opacity-50 p-3" style="z-index:1055;">
+    <div class="card shadow-lg border-0" style="width:100%; max-width:520px; max-height:90vh; overflow-y:auto;" (click)="$event.stopPropagation()">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <h2 class="h5 fw-bold text-primary mb-0">Datos - Inscripción de Terceros</h2>
+          <button type="button" class="btn-close" (click)="close()"></button>
+        </div>
+        <app-form-alert tipo="error" [mensaje]="mensajeError()" />
+        <form [formGroup]="confirmacionTercerosForm" (ngSubmit)="submit()">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">CÉDULA DEL EXTERNO</label>
+              <div class="input-group">
+                <input type="text" class="form-control" formControlName="cedula" placeholder="Ej. 0123456789" maxlength="10" />
+                <button type="button" class="btn btn-outline-secondary" [disabled]="buscando()" (click)="buscarTerceroConfirmacion()" title="Buscar por cédula">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </button>
+              </div>
+              @if (confirmacionTercerosForm.controls.cedula.invalid && confirmacionTercerosForm.controls.cedula.touched) {
+                <div class="text-danger small mt-1">{{ mensajeDeError(confirmacionTercerosForm.controls.cedula.errors) }}</div>
+              }
+              @if (confirmacionBusqueda()) {
+                <div [class]="'small mt-1 ' + (confirmacionDuplicado() || confirmacionBloqueado() ? 'text-danger' : 'text-muted')">{{ confirmacionBusqueda() }}</div>
+              }
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">TELÉFONO</label>
+              <input type="text" class="form-control" formControlName="telefono" [attr.readonly]="confirmacionPersonaEnSistema() ? '' : null" placeholder="Ej. 0968546372" maxlength="10" />
+              @if (confirmacionTercerosForm.controls.telefono.invalid && confirmacionTercerosForm.controls.telefono.touched) {
+                <div class="text-danger small mt-1">{{ mensajeDeError(confirmacionTercerosForm.controls.telefono.errors) }}</div>
+              }
+            </div>
+          </div>
+          <div class="row g-3 mt-0">
+            <div class="col-md-6">
+              <label class="form-label">NOMBRES</label>
+              <input type="text" class="form-control" formControlName="nombres" [attr.readonly]="confirmacionPersonaEnSistema() ? '' : null" placeholder="Nombres de la persona que se va a inscribir" />
+              @if (confirmacionTercerosForm.controls.nombres.invalid && confirmacionTercerosForm.controls.nombres.touched) {
+                <div class="text-danger small mt-1">{{ mensajeDeError(confirmacionTercerosForm.controls.nombres.errors) }}</div>
+              }
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">APELLIDOS</label>
+              <input type="text" class="form-control" formControlName="apellidos" [attr.readonly]="confirmacionPersonaEnSistema() ? '' : null" placeholder="Apellidos de la persona que se va a inscribir" />
+              @if (confirmacionTercerosForm.controls.apellidos.invalid && confirmacionTercerosForm.controls.apellidos.touched) {
+                <div class="text-danger small mt-1">{{ mensajeDeError(confirmacionTercerosForm.controls.apellidos.errors) }}</div>
+              }
+            </div>
+          </div>
+          <div class="border rounded p-3 my-3">
+            <div class="d-flex justify-content-between border-bottom py-1">
+              <span class="text-muted small">NIVEL SOLICITADO:</span>
+              <strong>Confirmación</strong>
+            </div>
+            <div class="d-flex justify-content-between py-1">
+              <span class="text-muted small">COSTO DE INSCRIPCIÓN:</span>
+              <strong>$5.00</strong>
+            </div>
+          </div>
+          <div class="d-flex justify-content-between border-bottom py-2 mb-3">
+            <span class="text-muted small">CAPILLA ASIGNADA:</span>
+            <strong>{{ authService.user()?.capilla }}</strong>
+          </div>
+          @if (!confirmacionCertificadoValidado()) {
+            <p class="text-muted small mb-1">Certificado de Primera Comunión (opcional, solo si la persona no tiene cuenta propia registrada).</p>
+            <label class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 mb-1">
+              <input type="file" hidden accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelect($event, 'confirmacionArchivo')" />
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              {{ confirmacionArchivo.nombre() || 'Subir certificado de Primera Comunión' }}
+            </label>
+            @if (confirmacionArchivo.error()) {
+              <div class="text-danger small mt-1 mb-2">{{ confirmacionArchivo.error() }}</div>
+            }
+          }
+          <p class="text-muted small mb-1 mt-2">Comprobante de pago (obligatorio).</p>
+          <label class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 mb-1">
+            <input type="file" hidden accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelect($event, 'confirmacionTercerosComprobante')" />
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            {{ confirmacionTercerosComprobante.nombre() || 'Subir comprobante de pago' }}
+          </label>
+          @if (confirmacionTercerosComprobante.error()) {
+            <div class="text-danger small mt-1">{{ confirmacionTercerosComprobante.error() }}</div>
+          }
+          <button type="submit" class="btn btn-primary w-100 mt-3" [disabled]="guardando() || confirmacionDuplicado() || confirmacionBloqueado()">
+            {{ guardando() ? 'ENVIANDO...' : 'ENVIAR SOLICITUD' }}
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- ══ MODAL: Matrimonio ══ -->
+@if (activeModal === 'matrimonio') {
+  <div class="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-dark bg-opacity-50 p-3" style="z-index:1055;">
+    <div class="card shadow-lg border-0" style="width:100%; max-width:640px; max-height:90vh; overflow-y:auto;" (click)="$event.stopPropagation()">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <h2 class="h5 fw-bold text-primary mb-0">Solicitud de Matrimonio</h2>
+          <button type="button" class="btn-close" (click)="close()"></button>
+        </div>
+        <app-form-alert tipo="error" [mensaje]="mensajeError()" />
+        @if (matrimonioForm.errors?.['cedulasIguales']) {
+          <app-form-alert tipo="error" [mensaje]="mensajeDeError(matrimonioForm.errors)" />
+        }
+        <form [formGroup]="matrimonioForm" (ngSubmit)="submit()">
+
+          <!-- ══ PERSONA 1 ══ -->
+          <div class="border rounded p-3 mb-3">
+            <h4 class="h6 fw-bold text-primary mb-3">Persona 1</h4>
+            <div class="mb-3">
+              <label class="form-label">CÉDULA</label>
+              <div class="input-group">
+                <input type="text" class="form-control" formControlName="cedula1" placeholder="Ej. 0123456789" maxlength="10" />
+                <button type="button" class="btn btn-outline-secondary" [disabled]="buscando()" (click)="buscarPrimerContrayente()" title="Buscar por cédula">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </button>
+              </div>
+              @if (matrimonioForm.controls.cedula1.invalid && matrimonioForm.controls.cedula1.touched) {
+                <div class="text-danger small mt-1">{{ mensajeDeError(matrimonioForm.controls.cedula1.errors) }}</div>
+              }
+              @if (matrimonioBusqueda1()) {
+                <div [class]="'small mt-1 ' + (matrimonioDuplicado1() ? 'text-danger' : matrimonioCertificado1() ? 'text-success' : 'text-muted')">{{ matrimonioBusqueda1() }}</div>
+              }
+            </div>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">NOMBRES</label>
+                <input type="text" class="form-control" formControlName="nombre1" [attr.readonly]="matrimonioPersona1EnSistema() ? '' : null" placeholder="Nombres" />
+                @if (matrimonioForm.controls.nombre1.invalid && matrimonioForm.controls.nombre1.touched) {
+                  <div class="text-danger small mt-1">{{ mensajeDeError(matrimonioForm.controls.nombre1.errors) }}</div>
+                }
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">APELLIDOS</label>
+                <input type="text" class="form-control" formControlName="apellidos1" [attr.readonly]="matrimonioPersona1EnSistema() ? '' : null" placeholder="Apellidos" />
+                @if (matrimonioForm.controls.apellidos1.invalid && matrimonioForm.controls.apellidos1.touched) {
+                  <div class="text-danger small mt-1">{{ mensajeDeError(matrimonioForm.controls.apellidos1.errors) }}</div>
+                }
+              </div>
+            </div>
+            <div class="mb-3 mt-3">
+              <label class="form-label">TELÉFONO</label>
+              <input type="text" class="form-control" formControlName="telefono1" [attr.readonly]="matrimonioPersona1EnSistema() ? '' : null" placeholder="Ej. 0991234567" maxlength="10" />
+              @if (matrimonioForm.controls.telefono1.invalid && matrimonioForm.controls.telefono1.touched) {
+                <div class="text-danger small mt-1">{{ mensajeDeError(matrimonioForm.controls.telefono1.errors) }}</div>
+              }
+            </div>
+            @if (matrimonioBusqueda1() && !matrimonioCertificado1()) {
+              <div class="mb-0">
+                <label class="form-label">CERTIFICADO DE CONFIRMACIÓN (respaldo)</label>
+                <label class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 mb-1">
+                  <input type="file" hidden accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelect($event, 'matrimonioArchivo1')" />
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  {{ matrimonioArchivo1.nombre() || 'Subir certificado de Confirmación' }}
+                </label>
+                @if (matrimonioArchivo1.error()) {
+                  <div class="text-danger small mt-1">{{ matrimonioArchivo1.error() }}</div>
+                }
+              </div>
+            }
+          </div>
+
+          <!-- ══ PERSONA 2 ══ -->
+          <div class="border rounded p-3 mb-3">
+            <h4 class="h6 fw-bold text-primary mb-3">Persona 2</h4>
+            <div class="mb-3">
+              <label class="form-label">CÉDULA</label>
+              <div class="input-group">
+                <input type="text" class="form-control" formControlName="cedula2" placeholder="Ej. 0123456789" maxlength="10" />
+                <button type="button" class="btn btn-outline-secondary" [disabled]="buscando()" (click)="buscarSegundoContrayente()" title="Buscar por cédula">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </button>
+              </div>
+              @if (matrimonioForm.controls.cedula2.invalid && matrimonioForm.controls.cedula2.touched) {
+                <div class="text-danger small mt-1">{{ mensajeDeError(matrimonioForm.controls.cedula2.errors) }}</div>
+              }
+              @if (matrimonioBusqueda2()) {
+                <div [class]="'small mt-1 ' + (matrimonioDuplicado2() ? 'text-danger' : matrimonioCertificado2() ? 'text-success' : 'text-muted')">{{ matrimonioBusqueda2() }}</div>
+              }
+            </div>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">NOMBRES</label>
+                <input type="text" class="form-control" formControlName="nombre2" [attr.readonly]="matrimonioPersona2EnSistema() ? '' : null" placeholder="Nombres" />
+                @if (matrimonioForm.controls.nombre2.invalid && matrimonioForm.controls.nombre2.touched) {
+                  <div class="text-danger small mt-1">{{ mensajeDeError(matrimonioForm.controls.nombre2.errors) }}</div>
+                }
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">APELLIDOS</label>
+                <input type="text" class="form-control" formControlName="apellidos2" [attr.readonly]="matrimonioPersona2EnSistema() ? '' : null" placeholder="Apellidos" />
+                @if (matrimonioForm.controls.apellidos2.invalid && matrimonioForm.controls.apellidos2.touched) {
+                  <div class="text-danger small mt-1">{{ mensajeDeError(matrimonioForm.controls.apellidos2.errors) }}</div>
+                }
+              </div>
+            </div>
+            <div class="mb-3 mt-3">
+              <label class="form-label">TELÉFONO</label>
+              <input type="text" class="form-control" formControlName="telefono2" [attr.readonly]="matrimonioPersona2EnSistema() ? '' : null" placeholder="Ej. 0991234567" maxlength="10" />
+              @if (matrimonioForm.controls.telefono2.invalid && matrimonioForm.controls.telefono2.touched) {
+                <div class="text-danger small mt-1">{{ mensajeDeError(matrimonioForm.controls.telefono2.errors) }}</div>
+              }
+            </div>
+            @if (matrimonioBusqueda2() && !matrimonioCertificado2()) {
+              <div class="mb-0">
+                <label class="form-label">CERTIFICADO DE CONFIRMACIÓN (respaldo)</label>
+                <label class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 mb-1">
+                  <input type="file" hidden accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelect($event, 'matrimonioArchivo2')" />
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  {{ matrimonioArchivo2.nombre() || 'Subir certificado de Confirmación' }}
+                </label>
+                @if (matrimonioArchivo2.error()) {
+                  <div class="text-danger small mt-1">{{ matrimonioArchivo2.error() }}</div>
+                }
+              </div>
+            }
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100" [disabled]="guardando() || matrimonioDuplicado1() || matrimonioDuplicado2()">
+            {{ guardando() ? 'ENVIANDO...' : 'ENVIAR SOLICITUD' }}
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- ══ MODAL: Subir Certificado ══ -->
+@if (activeModal === 'certificado') {
+  <div class="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-dark bg-opacity-50 p-3" style="z-index:1055;">
+    <div class="card shadow-lg border-0" style="width:100%; max-width:480px; max-height:90vh; overflow-y:auto;" (click)="$event.stopPropagation()">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <h2 class="h5 fw-bold text-primary mb-0">Subir Certificado</h2>
+          <button type="button" class="btn-close" (click)="close()"></button>
+        </div>
+        <app-form-alert tipo="error" [mensaje]="mensajeError()" />
+        <form [formGroup]="certificadoForm" (ngSubmit)="submit()">
+          <div class="mb-3">
+            <label class="form-label">SACRAMENTOS</label>
+            <select class="form-select" formControlName="sacramento" (change)="onSacramentoCertificadoChange()">
+              <option value="">Seleccionar</option>
+              @for (s of sacramentosOpciones; track s) {
+                <option [value]="s">{{ s }}</option>
+              }
+            </select>
+            @if (certificadoForm.controls.sacramento.invalid && certificadoForm.controls.sacramento.touched) {
+              <div class="text-danger small mt-1">{{ mensajeDeError(certificadoForm.controls.sacramento.errors) }}</div>
+            }
+            @if (certificadoDuplicado()) {
+              <div class="text-danger small mt-1">Ya subiste un certificado de este sacramento anteriormente.</div>
+            }
+          </div>
+          <div class="mb-3">
+            <label class="form-label">SUBIR CERTIFICADO</label>
+            <label class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 mb-1">
+              <input type="file" hidden accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelect($event, 'certificadoArchivo')" />
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              {{ certificadoArchivo.nombre() || 'Seleccionar archivo' }}
+            </label>
+            @if (certificadoArchivo.error()) {
+              <div class="text-danger small mt-1">{{ certificadoArchivo.error() }}</div>
+            }
+          </div>
+          <button type="submit" class="btn btn-primary w-100" [disabled]="guardando() || certificadoDuplicado()">
+            {{ guardando() ? 'ENVIANDO...' : 'ENVIAR SOLICITUD' }}
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+}
+
+<app-success-modal
+  [visible]="showSuccess"
+  [message]="mensajeExitoModal"
+  (closed)="showSuccess = false"
+/>

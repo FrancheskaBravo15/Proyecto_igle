@@ -1,0 +1,102 @@
+<div class="page-wrapper container-fluid py-4">
+  <div class="mb-4 d-flex justify-content-between align-items-start flex-wrap gap-2">
+    <div>
+      <h1 class="h3 fw-bold text-primary mb-1">Miembros</h1>
+      <p class="text-muted mb-0">{{ capilla }}</p>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+      @if (!mensajeError()) {
+        <span class="badge rounded-pill bg-primary-subtle text-primary">{{ filtrados.length }} miembros</span>
+        <button class="btn btn-primary btn-sm" (click)="abrirNotificar()">Enviar notificación</button>
+      }
+    </div>
+  </div>
+
+  @if (mensajeExito()) {
+    <div class="alert alert-success">{{ mensajeExito() }}</div>
+  }
+
+  @if (mensajeError()) {
+    <div class="alert alert-danger">{{ mensajeError() }}</div>
+  } @else {
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <div class="mb-3">
+          <input class="form-control" type="text" [(ngModel)]="busqueda" placeholder="Buscar por nombre, cédula o rol..." />
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead>
+              <tr>
+                <th>Nombre completo</th>
+                <th>Cédula</th>
+                <th>Teléfono</th>
+                <th>Email</th>
+                <th>Rol</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (m of filtrados; track m.id_usuario) {
+                <tr>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <div class="bg-primary-subtle text-primary rounded-circle d-inline-flex align-items-center justify-content-center flex-shrink-0 fw-bold" style="width:36px;height:36px;">{{ m.nombres[0] }}</div>
+                      {{ m.nombres }} {{ m.apellidos }}
+                    </div>
+                  </td>
+                  <td>{{ m.cedula }}</td>
+                  <td>{{ m.telefono || '—' }}</td>
+                  <td>{{ m.correo }}</td>
+                  <td><span class="badge rounded-pill bg-primary-subtle text-primary">{{ m.rol }}</span></td>
+                  <td><button class="btn btn-sm btn-outline-primary" (click)="abrirNotificar(m)">Notificar</button></td>
+                </tr>
+              } @empty {
+                <tr><td colspan="6"><p class="text-muted text-center py-4 mb-0">No hay miembros registrados.</p></td></tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  }
+</div>
+
+<!-- Modal Enviar notificación -->
+@if (showNotificar) {
+  <div class="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-dark bg-opacity-50 p-3" style="z-index:1055;" (click)="closeOnOverlay($event)">
+    <div class="card shadow-lg border-0" style="width:100%; max-width:480px; max-height:90vh; overflow-y:auto;" (click)="$event.stopPropagation()">
+      <div class="card-body p-4">
+        <h2 class="h5 fw-bold text-primary mb-1">Enviar notificación</h2>
+        <p class="text-muted small mb-3">
+          @if (notificarTarget) {
+            Para {{ notificarTarget.nombres }} {{ notificarTarget.apellidos }}
+          } @else {
+            Para todos los miembros de {{ capilla }}
+          }
+        </p>
+
+        @if (errorNotificar()) {
+          <div class="alert alert-danger">{{ errorNotificar() }}</div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label">Título</label>
+          <input type="text" class="form-control" [(ngModel)]="formNotificar.titulo" name="titulo" placeholder="Ej. Reunión de catequistas" />
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Mensaje</label>
+          <textarea class="form-control" rows="4" [(ngModel)]="formNotificar.mensaje" name="mensaje" placeholder="Escribe el mensaje..."></textarea>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2 mt-4">
+          <button type="button" class="btn btn-outline-secondary" (click)="cerrarNotificar()">Cancelar</button>
+          <button type="button" class="btn btn-primary" [disabled]="enviandoNotificacion()" (click)="enviarNotificacion()">
+            {{ enviandoNotificacion() ? 'Enviando...' : 'Enviar' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+}

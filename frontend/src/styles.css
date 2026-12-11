@@ -1,0 +1,173 @@
+:root {
+  --primary: #6B3315;
+  --primary-dark: #4A2210;
+  --primary-mid: #7D4020;
+  --accent: #C58A15;
+  --accent-hover: #A57210;
+  --cream: #FFFDF8;
+  --cream-contact: #FFF5EC;
+  --white: #ffffff;
+  --text-on-dark: #ffffff;
+  --text-dark: #2C1204;
+  --text-muted: #8B6B4E;
+  --border: #E8D5B7;
+  /* Valor inicial antes de que FooterComponent mida su alto real con ResizeObserver. */
+  --footer-height: 80px;
+
+  /* Escala de espaciado (alineada a la base de Bootstrap 5: 4px). */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 3rem;
+
+  /* Escala de tamaños de encabezado — la página Home es la referencia base. */
+  --fs-hero: clamp(1.6rem, 2.6vw, 2.5rem);
+  --fs-page-title: 1.75rem; /* = Bootstrap h3 */
+  --fs-section: 1rem;       /* = Bootstrap h6 */
+  --fs-card: 1rem;
+  --fs-modal: 1.5rem;       /* = Bootstrap h4 */
+  --fs-stat: 1.5rem;        /* = Bootstrap h4 */
+
+  /* Retheme Bootstrap's own variables with the parish palette */
+  --bs-primary: var(--primary);
+  --bs-primary-rgb: 107, 51, 21;
+  --bs-secondary: var(--accent);
+  --bs-secondary-rgb: 197, 138, 21;
+  --bs-body-bg: var(--white);
+  --bs-body-color: var(--text-dark);
+  --bs-border-color: var(--border);
+  --bs-link-color: var(--accent-hover);
+  --bs-link-color-rgb: 165, 114, 16;
+  --bs-link-hover-color: var(--accent);
+}
+
+/* La app es una "shell" de un viewport completo (ver app.css): html/body no
+   deben scrollear como documento, eso lo hace .app-shell internamente. */
+html, body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+/* Bootstrap components that hardcode colors instead of reading the
+   root variables above — retint just these to match the palette. */
+
+.btn-primary {
+  --bs-btn-bg: var(--primary);
+  --bs-btn-border-color: var(--primary);
+  --bs-btn-hover-bg: var(--primary-dark);
+  --bs-btn-hover-border-color: var(--primary-dark);
+  --bs-btn-active-bg: var(--primary-dark);
+  --bs-btn-active-border-color: var(--primary-dark);
+  --bs-btn-disabled-bg: var(--primary);
+  --bs-btn-disabled-border-color: var(--primary);
+  --bs-btn-focus-shadow-rgb: 107, 51, 21;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--primary);
+  --bs-btn-border-color: var(--primary);
+  --bs-btn-hover-bg: var(--primary);
+  --bs-btn-hover-border-color: var(--primary);
+  --bs-btn-active-bg: var(--primary);
+  --bs-btn-active-border-color: var(--primary);
+  --bs-btn-focus-shadow-rgb: 107, 51, 21;
+}
+
+.btn-secondary,
+.btn-warning {
+  --bs-btn-bg: var(--accent);
+  --bs-btn-border-color: var(--accent);
+  --bs-btn-hover-bg: var(--accent-hover);
+  --bs-btn-hover-border-color: var(--accent-hover);
+  --bs-btn-active-bg: var(--accent-hover);
+  --bs-btn-active-border-color: var(--accent-hover);
+  --bs-btn-color: #fff;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-color: #fff;
+}
+
+.bg-primary { background-color: var(--primary) !important; }
+.text-primary { color: var(--primary) !important; }
+.border-primary { border-color: var(--primary) !important; }
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 0.25rem rgba(197, 138, 21, 0.25);
+}
+
+.form-check-input:checked {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.nav-link.active,
+.nav-pills .nav-link.active {
+  color: var(--white) !important;
+  background-color: var(--primary) !important;
+}
+
+.progress-bar {
+  background-color: var(--accent);
+}
+
+.dropdown-item.active,
+.dropdown-item:active {
+  background-color: var(--primary);
+}
+
+.page-link {
+  color: var(--primary);
+}
+
+.page-item.active .page-link {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+/* "Exportar PDF" en los reportes usa el diálogo de impresión del navegador: al
+   imprimir se oculta la navegación y cualquier control marcado como .no-print.
+   html/body normalmente están fijados a un viewport (ver el bloque de arriba y
+   app.css) para que solo .app-shell scrollee internamente; en impresión eso
+   recorta el contenido a lo que cabe en una pantalla, así que aquí se restaura
+   el flujo natural para que el documento completo se pagine correctamente. */
+@media print {
+  html, body {
+    height: auto;
+    overflow: visible;
+  }
+
+  app-navbar,
+  app-sacerdote-sidebar,
+  app-footer,
+  .no-print {
+    display: none !important;
+  }
+
+  /* Las tablas con scroll horizontal (Bootstrap) también deben dejar de recortar. */
+  .table-responsive {
+    overflow: visible !important;
+  }
+}
+
+/* Título de hero/landing — usa la escala de la página Home. */
+.page-hero-title {
+  font-size: var(--fs-hero);
+}
+
+/* Centrar tarjetas de formularios (páginas de un solo formulario). */
+.form-card {
+  width: 100%;
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Centrar dashboards y listados largos. */
+.page-wrapper {
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+}

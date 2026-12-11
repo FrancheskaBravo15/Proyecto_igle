@@ -1,0 +1,321 @@
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+    <div class="container-fluid px-3 px-lg-4">
+        <a class="navbar-brand d-flex align-items-center gap-2" routerLink="/">
+            <img src="/logo-parroquia.png" width="70" height="70" alt="Parroquia Nuestra Señora de Guadalupe" style="object-fit: contain;" />
+            <span class="lh-sm small fw-bold text-primary">
+        Parroquia<br>Nuestra Señora de<br>Guadalupe
+      </span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+            <!-- Links: sin sesión -->
+            @if (!authService.isLoggedIn()) {
+            <ul class="navbar-nav mx-lg-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link rounded-pill px-3" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Inicio</a></li>
+                <li class="nav-item"><a class="nav-link rounded-pill px-3" routerLink="/sobre-nosotros" routerLinkActive="active">Sobre Nosotros</a></li>
+                <li class="nav-item"><a class="nav-link rounded-pill px-3" routerLink="/contacto" routerLinkActive="active">Contacto</a></li>
+            </ul>
+            <div class="d-flex gap-2">
+                <button class="btn btn-outline-primary" (click)="modalService.openLogin()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="7" r="4"/>
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            </svg>
+            Iniciar Sesión
+          </button>
+                <button class="btn btn-primary" (click)="modalService.openRegister()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="7" r="4"/>
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            </svg>
+            Registrarse
+          </button>
+            </div>
+            }
+
+            <!-- Links: con sesión Coordinador -->
+            @if (authService.isLoggedIn() && authService.user()?.rol === 'Coordinador') {
+            <ul class="navbar-nav mx-lg-auto mb-2 mb-lg-0 flex-wrap">
+                <li class="nav-item"><a class="nav-link rounded-pill px-3" routerLink="/coordinador/inicio" routerLinkActive="active">Inicio</a></li>
+                <li class="nav-item"><a class="nav-link rounded-pill px-3" routerLink="/coordinador/solicitudes" routerLinkActive="active">Solicitudes</a></li>
+                <li class="nav-item"><a class="nav-link rounded-pill px-3" routerLink="/coordinador/eventos" routerLinkActive="active">Eventos</a></li>
+                <li class="nav-item"><a class="nav-link rounded-pill px-3" routerLink="/coordinador/catequesis" routerLinkActive="active">Catequesis</a></li>
+                <li class="nav-item"><a class="nav-link rounded-pill px-3" routerLink="/coordinador/actas" routerLinkActive="active">Actas</a></li>
+                <li class="nav-item"><a class="nav-link rounded-pill px-3" routerLink="/coordinador/directorio" routerLinkActive="active">Miembros</a></li>
+                <li class="nav-item"><a class="nav-link rounded-pill px-3" routerLink="/coordinador/comunicados" routerLinkActive="active">Comunicados</a></li>
+                <li class="nav-item"><a class="nav-link rounded-pill px-3" routerLink="/coordinador/reportes" routerLinkActive="active">Reportes</a></li>
+            </ul>
+            <div class="dropdown ms-2 me-3">
+                <button class="btn btn-light position-relative rounded-circle d-inline-flex align-items-center justify-content-center" type="button" style="width:40px;height:40px;" (click)="toggleNotificaciones()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            @if (notificacionesPendientes() > 0) {
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size:.7rem;">
+                {{ notificacionesPendientes() }}
+              </span>
+            }
+          </button>
+                <ul class="dropdown-menu dropdown-menu-end p-2 notification-dropdown" [class.show]="showNotificaciones">
+                    <li class="px-2 py-1 text-uppercase text-muted small fw-bold">Notificaciones</li>
+                    @if (notificaciones().length === 0) {
+                    <li class="px-2 py-3 text-center text-muted small">No hay notificaciones.</li>
+                    } @for (n of notificaciones(); track $index) {
+                    <li>
+                        <div class="dropdown-item text-wrap py-2">
+                            <div class="fw-semibold small">{{ n.titulo }}</div>
+                            <div class="text-muted small">{{ n.mensaje }}</div>
+                        </div>
+                    </li>
+                    }
+                </ul>
+            </div>
+            <div class="dropdown">
+                <button class="btn btn-light dropdown-toggle d-flex align-items-center gap-2 rounded-pill" type="button" (click)="toggleDropdown()">
+            <span class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center flex-shrink-0" style="width:32px;height:32px;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="7" r="4"/>
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              </svg>
+            </span>
+            <span class="d-flex flex-column lh-sm text-start">
+              <span class="fw-bold small">{{ authService.shortName() }}</span>
+              <span class="text-muted" style="font-size:.72rem;">{{ authService.user()?.rol }}</span>
+            </span>
+          </button>
+                <ul class="dropdown-menu dropdown-menu-end" [class.show]="showDropdown">
+                    <li><a class="dropdown-item" routerLink="/mi-perfil" (click)="showDropdown = false">Mi perfil</a></li>
+                    <li><a class="dropdown-item text-danger" (click)="logout()">Cerrar sesión</a></li>
+                </ul>
+            </div>
+            }
+
+            <!-- Links: con sesión Tesorero -->
+            @if (authService.isLoggedIn() && authService.user()?.rol === 'Tesorero') {
+            <ul class="navbar-nav mx-lg-auto mb-2 mb-lg-0 flex-wrap">
+                <li class="nav-item"><a class="nav-link rounded-pill px-3" routerLink="/tesorero/fondos" routerLinkActive="active">Fondos</a></li>
+                <li class="nav-item"><a class="nav-link rounded-pill px-3" routerLink="/tesorero/donaciones" routerLinkActive="active">Donaciones</a></li>
+                <li class="nav-item"><a class="nav-link rounded-pill px-3" routerLink="/tesorero/catequesis" routerLinkActive="active">Valores Catequesis</a></li>
+                <li class="nav-item"><a class="nav-link rounded-pill px-3" routerLink="/tesorero/movimiento" routerLinkActive="active">Registrar Movimiento</a></li>
+                <li class="nav-item"><a class="nav-link rounded-pill px-3" routerLink="/tesorero/reportes" routerLinkActive="active">Reportes</a></li>
+                <li class="nav-item"><a class="nav-link rounded-pill px-3" routerLink="/tesorero/cierre" routerLinkActive="active">Cierre</a></li>
+            </ul>
+            <div class="dropdown ms-2 me-3">
+                <button class="btn btn-light position-relative rounded-circle d-inline-flex align-items-center justify-content-center" type="button" style="width:40px;height:40px;" (click)="toggleNotificaciones()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            @if (notificacionesPendientes() > 0) {
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size:.7rem;">
+                {{ notificacionesPendientes() }}
+              </span>
+            }
+          </button>
+                <ul class="dropdown-menu dropdown-menu-end p-2 notification-dropdown" [class.show]="showNotificaciones">
+                    <li class="px-2 py-1 text-uppercase text-muted small fw-bold">Notificaciones</li>
+                    @if (notificaciones().length === 0) {
+                    <li class="px-2 py-3 text-center text-muted small">No hay notificaciones.</li>
+                    } @for (n of notificaciones(); track $index) {
+                    <li>
+                        <div class="dropdown-item text-wrap py-2">
+                            <div class="fw-semibold small">{{ n.titulo }}</div>
+                            <div class="text-muted small">{{ n.mensaje }}</div>
+                        </div>
+                    </li>
+                    }
+                </ul>
+            </div>
+            <div class="dropdown">
+                <button class="btn btn-light dropdown-toggle d-flex align-items-center gap-2 rounded-pill" type="button" (click)="toggleDropdown()">
+            <span class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center flex-shrink-0" style="width:32px;height:32px;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="7" r="4"/>
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              </svg>
+            </span>
+            <span class="d-flex flex-column lh-sm text-start">
+              <span class="fw-bold small">{{ authService.shortName() }}</span>
+              <span class="text-muted" style="font-size:.72rem;">{{ authService.user()?.rol }}</span>
+            </span>
+          </button>
+                <ul class="dropdown-menu dropdown-menu-end" [class.show]="showDropdown">
+                    <li><a class="dropdown-item" routerLink="/mi-perfil" (click)="showDropdown = false">Mi perfil</a></li>
+                    <li><a class="dropdown-item text-danger" (click)="logout()">Cerrar sesión</a></li>
+                </ul>
+            </div>
+            }
+
+            <!-- Links: con sesión Catequista -->
+            @if (authService.isLoggedIn() && authService.user()?.rol === 'Catequista') {
+            <ul class="navbar-nav mx-lg-auto mb-2 mb-lg-0 flex-wrap">
+                <li class="nav-item"><a class="nav-link rounded-pill px-3" routerLink="/catequista/inicio" routerLinkActive="active">Inicio</a></li>
+                <li class="nav-item"><a class="nav-link rounded-pill px-3" routerLink="/catequista/solicitudes" routerLinkActive="active">Solicitudes</a></li>
+                <li class="nav-item"><a class="nav-link rounded-pill px-3" routerLink="/catequista/catequesis" routerLinkActive="active">Mi catequesis</a></li>
+                <li class="nav-item"><a class="nav-link rounded-pill px-3" routerLink="/catequista/eventos" routerLinkActive="active">Eventos</a></li>
+            </ul>
+            <div class="dropdown ms-2 me-3">
+                <button class="btn btn-light position-relative rounded-circle d-inline-flex align-items-center justify-content-center" type="button" style="width:40px;height:40px;" (click)="toggleNotificaciones()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            @if (notificacionesPendientes() > 0) {
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size:.7rem;">
+                {{ notificacionesPendientes() }}
+              </span>
+            }
+          </button>
+                <ul class="dropdown-menu dropdown-menu-end p-2 notification-dropdown" [class.show]="showNotificaciones">
+                    <li class="px-2 py-1 text-uppercase text-muted small fw-bold">Notificaciones</li>
+                    @if (notificaciones().length === 0) {
+                    <li class="px-2 py-3 text-center text-muted small">No hay notificaciones.</li>
+                    } @for (n of notificaciones(); track $index) {
+                    <li>
+                        <div class="dropdown-item text-wrap py-2">
+                            <div class="fw-semibold small">{{ n.titulo }}</div>
+                            <div class="text-muted small">{{ n.mensaje }}</div>
+                        </div>
+                    </li>
+                    }
+                </ul>
+            </div>
+            <div class="dropdown">
+                <button class="btn btn-light dropdown-toggle d-flex align-items-center gap-2 rounded-pill" type="button" (click)="toggleDropdown()">
+            <span class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center flex-shrink-0" style="width:32px;height:32px;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="7" r="4"/>
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              </svg>
+            </span>
+            <span class="d-flex flex-column lh-sm text-start">
+              <span class="fw-bold small">{{ authService.shortName() }}</span>
+              <span class="text-muted" style="font-size:.72rem;">{{ authService.user()?.rol }}</span>
+            </span>
+          </button>
+                <ul class="dropdown-menu dropdown-menu-end" [class.show]="showDropdown">
+                    <li><a class="dropdown-item" routerLink="/mi-perfil" (click)="showDropdown = false">Mi perfil</a></li>
+                    <li><a class="dropdown-item text-danger" (click)="logout()">Cerrar sesión</a></li>
+                </ul>
+            </div>
+            }
+
+            <!-- Links: con sesión Laico -->
+            @if (authService.isLoggedIn() && authService.user()?.rol === 'Laico') {
+            <ul class="navbar-nav mx-lg-auto mb-2 mb-lg-0 flex-wrap">
+                <li class="nav-item"><a class="nav-link rounded-pill px-3" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Inicio</a></li>
+                <li class="nav-item"><a class="nav-link rounded-pill px-3" routerLink="/sobre-nosotros" routerLinkActive="active">Sobre Nosotros</a></li>
+                <li class="nav-item"><a class="nav-link rounded-pill px-3" routerLink="/inscripciones" routerLinkActive="active">Inscripciones</a></li>
+                <li class="nav-item"><a class="nav-link rounded-pill px-3" routerLink="/intenciones-misa" routerLinkActive="active">Intenciones de Misa</a></li>
+                <li class="nav-item"><a class="nav-link rounded-pill px-3" routerLink="/donaciones" routerLinkActive="active">Donaciones</a></li>
+                <li class="nav-item"><a class="nav-link rounded-pill px-3" routerLink="/eventos" routerLinkActive="active">Eventos</a></li>
+                <li class="nav-item"><a class="nav-link rounded-pill px-3" routerLink="/comunicados" routerLinkActive="active">Comunicados</a></li>
+                <li class="nav-item"><a class="nav-link rounded-pill px-3" routerLink="/contacto" routerLinkActive="active">Contacto</a></li>
+            </ul>
+            <div class="dropdown ms-2 me-3">
+                <button class="btn btn-light position-relative rounded-circle d-inline-flex align-items-center justify-content-center" type="button" style="width:40px;height:40px;" (click)="toggleNotificaciones()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            @if (notificacionesPendientes() > 0) {
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size:.7rem;">
+                {{ notificacionesPendientes() }}
+              </span>
+            }
+          </button>
+                <ul class="dropdown-menu dropdown-menu-end p-2 notification-dropdown" [class.show]="showNotificaciones">
+                    <li class="px-2 py-1 text-uppercase text-muted small fw-bold">Notificaciones</li>
+                    @if (notificaciones().length === 0) {
+                    <li class="px-2 py-3 text-center text-muted small">No hay notificaciones.</li>
+                    } @for (n of notificaciones(); track $index) {
+                    <li>
+                        <div class="dropdown-item text-wrap py-2">
+                            <div class="fw-semibold small">{{ n.titulo }}</div>
+                            <div class="text-muted small">{{ n.mensaje }}</div>
+                        </div>
+                    </li>
+                    }
+                </ul>
+            </div>
+            <div class="dropdown">
+                <button class="btn btn-light dropdown-toggle d-flex align-items-center gap-2 rounded-pill" type="button" (click)="toggleDropdown()">
+            <span class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center flex-shrink-0" style="width:32px;height:32px;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="7" r="4"/>
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              </svg>
+            </span>
+            <span class="d-flex flex-column lh-sm text-start">
+              <span class="fw-bold small">{{ authService.shortName() }}</span>
+              <span class="text-muted" style="font-size:.72rem;">{{ authService.user()?.rol }}</span>
+            </span>
+          </button>
+                <ul class="dropdown-menu dropdown-menu-end" [class.show]="showDropdown">
+                    <li><a class="dropdown-item" routerLink="/mi-perfil" (click)="showDropdown = false">Mi perfil</a></li>
+                    <li><a class="dropdown-item" routerLink="/mis-documentos" (click)="showDropdown = false">Mis documentos</a></li>
+                    <li><a class="dropdown-item" routerLink="/mis-solicitudes" (click)="showDropdown = false">Mis solicitudes</a></li>
+                    <li><a class="dropdown-item" routerLink="/mis-certificados" (click)="showDropdown = false">Mis certificados</a></li>
+                    <li>
+                        <hr class="dropdown-divider">
+                    </li>
+                    <li><a class="dropdown-item text-danger" (click)="logout()">Cerrar sesión</a></li>
+                </ul>
+            </div>
+            }
+
+            <!-- Links: con sesión Sacerdote (usa sidebar, solo menú usuario) -->
+            @if (authService.isLoggedIn() && authService.user()?.rol === 'Sacerdote') {
+            <div class="dropdown">
+                <button class="btn btn-light dropdown-toggle d-flex align-items-center gap-2 rounded-pill" type="button" (click)="toggleDropdown()">
+            <span class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center flex-shrink-0" style="width:32px;height:32px;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="7" r="4"/>
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              </svg>
+            </span>
+            <span class="d-flex flex-column lh-sm text-start">
+              <span class="fw-bold small">{{ authService.shortName() }}</span>
+              <span class="text-muted" style="font-size:.72rem;">{{ authService.user()?.rol }}</span>
+            </span>
+          </button>
+                <ul class="dropdown-menu dropdown-menu-end" [class.show]="showDropdown">
+                    <li><a class="dropdown-item" routerLink="/mi-perfil" (click)="showDropdown = false">Mi perfil</a></li>
+                    <li><a class="dropdown-item text-danger" (click)="logout()">Cerrar sesión</a></li>
+                </ul>
+            </div>
+            <div class="dropdown ms-2 me-3">
+                <button class="btn btn-light position-relative rounded-circle d-inline-flex align-items-center justify-content-center" type="button" style="width:40px;height:40px;" (click)="toggleNotificaciones()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            @if (notificacionesPendientes() > 0) {
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size:.7rem;">
+                {{ notificacionesPendientes() }}
+              </span>
+            }
+          </button>
+                <ul class="dropdown-menu dropdown-menu-end p-2 notification-dropdown" [class.show]="showNotificaciones">
+                    <li class="px-2 py-1 text-uppercase text-muted small fw-bold">Notificaciones</li>
+                    @if (notificaciones().length === 0) {
+                    <li class="px-2 py-3 text-center text-muted small">No hay notificaciones.</li>
+                    } @for (n of notificaciones(); track $index) {
+                    <li>
+                        <div class="dropdown-item text-wrap py-2">
+                            <div class="fw-semibold small">{{ n.titulo }}</div>
+                            <div class="text-muted small">{{ n.mensaje }}</div>
+                        </div>
+                    </li>
+                    }
+                </ul>
+            </div>
+            }
+        </div>
+    </div>
+</nav>
