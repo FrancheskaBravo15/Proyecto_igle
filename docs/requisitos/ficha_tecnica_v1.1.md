@@ -23,3 +23,23 @@ La ficha v1.0 mezclaba Angular 20 y Angular 21 y describía el backend como Type
 
 Arquitectura: cliente-servidor de tres capas. La API REST se organiza en rutas, controladores, servicios y repositorios.
 
+## 2. Módulos del sistema (corrige DEF-30)
+
+La ficha v1.0 describía 6 módulos en una sección y 10 en otra. El producto tiene **13 módulos**, que corresponden a las rutas de `backend/src/routes/`:
+
+| N.º | Módulo | Roles principales |
+|---|---|---|
+| 1 | Usuarios y autenticación | Todos; el Sacerdote administra |
+| 2 | Horarios de misa (eucaristías) | Público, Sacerdote |
+| 3 | Catequesis (inscripciones e inscritos) | Laico, Catequista, Coordinador, Sacerdote |
+| 4 | Solicitudes de sacramento | Laico, Catequista, Sacerdote |
+| 5 | Finanzas (fondos, donaciones, movimientos, cierre de mes) | Laico, Tesorero, Coordinador, Sacerdote |
+| 6 | Eventos | Coordinador, Sacerdote |
+| 7 | Certificados | Laico, Catequista, Coordinador, Sacerdote |
+| 8 | Intenciones de misa | Laico, Sacerdote |
+| 9 | Comunicados | Coordinador, Sacerdote |
+| 10 | Actas | Coordinador, Tesorero, Sacerdote |
+| 11 | Documentos | Usuarios con sesión iniciada |
+| 12 | Reportes y estadísticas | Tesorero, Coordinador, Sacerdote |
+| 13 | Bitácora de auditoría y notificaciones | Sacerdote; notificaciones para todos |
+
