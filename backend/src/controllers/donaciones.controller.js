@@ -114,6 +114,13 @@ export const aprobarDonacion = async(req, res) => {
             });
         }
 
+        // DEF-01: solo una donación Pendiente puede aprobarse (evita ingresos duplicados).
+        if (donacionActual.estado !== 'Pendiente') {
+            return res.status(409).json({
+                mensaje: `La donación ya fue resuelta (estado: ${donacionActual.estado})`
+            });
+        }
+
         const donacion = await aprobarDonacionService(id, req.usuario.id_usuario);
 
         await crearNotificacionService(
@@ -149,6 +156,13 @@ export const rechazarDonacion = async(req, res) => {
         if (!puedeGestionarDonacion(req.usuario, donacionActual)) {
             return res.status(403).json({
                 mensaje: 'No tiene permisos para gestionar esta donación'
+            });
+        }
+
+        // DEF-01: solo una donación Pendiente puede rechazarse.
+        if (donacionActual.estado !== 'Pendiente') {
+            return res.status(409).json({
+                mensaje: `La donación ya fue resuelta (estado: ${donacionActual.estado})`
             });
         }
 
