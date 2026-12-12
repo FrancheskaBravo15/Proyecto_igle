@@ -105,6 +105,21 @@ export const aprobarInscripcion = async(req, res) => {
     try {
         const id = Number(req.params.id);
 
+        const actual = await obtenerInscripcionPorIdService(id);
+
+        if (!actual) {
+            return res.status(404).json({
+                mensaje: 'Solicitud de inscripción no encontrada'
+            });
+        }
+
+        // DEF-04: solo una solicitud Pendiente puede aprobarse.
+        if (actual.estado !== 'Pendiente') {
+            return res.status(409).json({
+                mensaje: `La solicitud ya fue resuelta (estado: ${actual.estado})`
+            });
+        }
+
         const inscripcion = await aprobarInscripcionService(id, req.usuario.id_usuario);
 
         if (!inscripcion) {
@@ -134,6 +149,21 @@ export const aprobarInscripcion = async(req, res) => {
 export const rechazarInscripcion = async(req, res) => {
     try {
         const id = Number(req.params.id);
+
+        const actual = await obtenerInscripcionPorIdService(id);
+
+        if (!actual) {
+            return res.status(404).json({
+                mensaje: 'Solicitud de inscripción no encontrada'
+            });
+        }
+
+        // DEF-04: solo una solicitud Pendiente puede rechazarse.
+        if (actual.estado !== 'Pendiente') {
+            return res.status(409).json({
+                mensaje: `La solicitud ya fue resuelta (estado: ${actual.estado})`
+            });
+        }
 
         const inscripcion = await rechazarInscripcionService(id, req.usuario.id_usuario);
 
