@@ -43,3 +43,17 @@ La ficha v1.0 describía 6 módulos en una sección y 10 en otra. El producto ti
 | 12 | Reportes y estadísticas | Tesorero, Coordinador, Sacerdote |
 | 13 | Bitácora de auditoría y notificaciones | Sacerdote; notificaciones para todos |
 
+## 3. Requisitos modificados (corrige DEF-31)
+
+| Requisito | Cambio en la v1.1 | Motivo |
+|---|---|---|
+| Vínculo exclusivo de un movimiento financiero con un evento **o** una misa | **Eliminado** | El requisito se retiró del diseño y del código, pero seguía escrito en la ficha v1.0. Un movimiento puede registrarse sin evento ni misa asociados. |
+| Alcance por capilla del Catequista, Coordinador y Tesorero | **Aclarado** | Cada rol gestiona solo los registros de su capilla; el Sacerdote tiene alcance parroquial (SC-02). |
+| Exportar reportes financieros desde el perfil de Coordinador (RF-FIN-07) | **Pendiente de decisión de la parroquia** | Contradicción DR-03 con la sección 3.2; ver SC-03 (pospuesta). |
+
+## 4. Historial del documento
+
+| Versión | Fecha | Cambio |
+|---|---|---|
+| 1.0 | 31-jul-2026 | Versión entregada en Ingeniería de Software I |
+| 1.1 | dic-2026 | Correcciones DEF-29, DEF-30 y DEF-31 (SC-07) |
