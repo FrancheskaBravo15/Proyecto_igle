@@ -7,6 +7,7 @@ import {
     eliminarInscripcionService
 } from '../services/inscripcionesCatequesis.service.js';
 import { crearNotificacionService } from '../services/notificaciones.service.js';
+import { puedeGestionarCapilla } from '../utils/alcanceCapilla.js';
 
 export const listarInscripciones = async(req, res) => {
     try {
@@ -113,6 +114,13 @@ export const aprobarInscripcion = async(req, res) => {
             });
         }
 
+        // DEF-03: el Catequista o el Coordinador solo gestiona solicitudes de su capilla.
+        if (!puedeGestionarCapilla(req.usuario, actual.id_capilla)) {
+            return res.status(403).json({
+                mensaje: 'Solo puede gestionar solicitudes de su propia capilla'
+            });
+        }
+
         // DEF-04: solo una solicitud Pendiente puede aprobarse.
         if (actual.estado !== 'Pendiente') {
             return res.status(409).json({
@@ -155,6 +163,13 @@ export const rechazarInscripcion = async(req, res) => {
         if (!actual) {
             return res.status(404).json({
                 mensaje: 'Solicitud de inscripción no encontrada'
+            });
+        }
+
+        // DEF-03: el Catequista o el Coordinador solo gestiona solicitudes de su capilla.
+        if (!puedeGestionarCapilla(req.usuario, actual.id_capilla)) {
+            return res.status(403).json({
+                mensaje: 'Solo puede gestionar solicitudes de su propia capilla'
             });
         }
 
