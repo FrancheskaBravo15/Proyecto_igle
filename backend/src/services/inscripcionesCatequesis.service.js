@@ -10,6 +10,7 @@ import { obtenerCertificadoPrerequisitoRepository } from '../repositories/certif
 import { obtenerUsuarioPorIdRepository } from '../repositories/usuarios.repository.js';
 
 const NIVELES_VALIDOS = ['Primera Comunion', 'Confirmacion'];
+const MONTO_INSCRIPCION = 5.00;
 
 export const obtenerInscripcionesService = async(filtros) => {
     return await obtenerInscripcionesRepository(filtros);
@@ -20,6 +21,10 @@ export const obtenerInscripcionPorIdService = async(id) => {
 };
 
 export const crearInscripcionService = async(datos) => {
+    // DEF-02: el pago de catequesis es fijo; no se acepta otro monto enviado por el cliente.
+    if (datos.monto !== undefined && datos.monto !== null && Number(datos.monto) !== MONTO_INSCRIPCION) {
+        throw new Error(`El monto de la inscripción debe ser $${MONTO_INSCRIPCION.toFixed(2)}`);
+    }
     if (!NIVELES_VALIDOS.includes(datos.nivel)) {
         throw new Error(`Nivel inválido. Niveles permitidos: ${NIVELES_VALIDOS.join(', ')}`);
     }
@@ -46,7 +51,7 @@ export const crearInscripcionService = async(datos) => {
         id_laico: datos.id_laico,
         nivel: datos.nivel,
         id_capilla: datos.id_capilla,
-        monto: datos.monto || 5.00,
+        monto: MONTO_INSCRIPCION,
         id_documento: datos.id_documento
     });
 };
