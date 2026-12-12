@@ -9,4 +9,4 @@ contra la base `sys_pruebas` (nunca contra datos reales).
 | Capilla de prueba | Virgen del Rosario |
 | Usuario de prueba (catequesis, SC-02) | catequista_rosario |
 | Usuario de prueba (aviso 403, SC-06) | coordinador_fatima |
-| Versión bajo prueba | v1.0.0 |
+| Versión bajo prueba | v1.2.0 |
