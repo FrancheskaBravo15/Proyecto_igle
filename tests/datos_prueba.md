@@ -7,5 +7,5 @@ contra la base `sys_pruebas` (nunca contra datos reales).
 |---|---|
 | Base de datos | sys_pruebas |
 | Capilla de prueba | Virgen del Rosario |
-| Usuario de prueba | coordinador_rosario |
+| Usuario de prueba | coordinador_fatima |
 | Versión bajo prueba | v1.0.0 |
