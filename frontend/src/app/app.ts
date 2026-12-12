@@ -7,6 +7,7 @@ import { ForgotPasswordModalComponent } from './components/forgot-password-modal
 import { ResetPasswordModalComponent } from './components/reset-password-modal/reset-password-modal';
 import { SacerdoteSidebarComponent } from './components/sacerdote-sidebar/sacerdote-sidebar';
 import { FooterComponent } from './components/footer/footer';
+import { AvisoComponent } from './components/aviso/aviso';
 import { AuthService } from './services/auth.service';
 import { SidebarStateService } from './services/sidebar-state.service';
 
@@ -21,7 +22,8 @@ import { SidebarStateService } from './services/sidebar-state.service';
     ForgotPasswordModalComponent,
     ResetPasswordModalComponent,
     SacerdoteSidebarComponent,
-    FooterComponent
+    FooterComponent,
+    AvisoComponent
   ],
   templateUrl: './app.html',
   styleUrl: './app.css'
