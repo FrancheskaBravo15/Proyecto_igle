@@ -29,6 +29,9 @@ import { verificarConexion } from './database/connection.js';
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// P-03 (Tarea 16): no revelar la tecnología del servidor en el encabezado X-Powered-By.
+app.disable('x-powered-by');
+
 app.use(cors());
 app.use(express.json({ limit: '10mb' }));
 
