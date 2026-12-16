@@ -11,7 +11,7 @@
 
         <form [formGroup]="form" (ngSubmit)="login()">
           <div class="mb-3">
-            <label class="form-label">Correo</label>
+            <label for="login-modal-username" class="form-label">Correo</label>
             <div class="input-group">
               <span class="input-group-text">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -19,7 +19,7 @@
                   <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
                 </svg>
               </span>
-              <input type="text" class="form-control" formControlName="username" placeholder="Correo" />
+              <input id="login-modal-username" type="text" class="form-control" formControlName="username" placeholder="Correo" />
             </div>
             @if (form.controls.username.invalid && form.controls.username.touched) {
               <div class="text-danger small mt-1">{{ mensajeDeError(form.controls.username.errors) }}</div>
@@ -27,7 +27,7 @@
           </div>
 
           <div class="mb-2">
-            <label class="form-label">Contraseña</label>
+            <label for="login-modal-password" class="form-label">Contraseña</label>
             <div class="input-group">
               <span class="input-group-text">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -35,7 +35,7 @@
                   <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
                 </svg>
               </span>
-              <input type="password" class="form-control" formControlName="password" placeholder="Contraseña" />
+              <input id="login-modal-password" type="password" class="form-control" formControlName="password" placeholder="Contraseña" />
             </div>
             @if (form.controls.password.invalid && form.controls.password.touched) {
               <div class="text-danger small mt-1">{{ mensajeDeError(form.controls.password.errors) }}</div>

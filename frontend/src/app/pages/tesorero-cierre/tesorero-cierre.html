@@ -20,14 +20,14 @@
 
       <div class="row g-3 align-items-end">
         <div class="col-md-4">
-          <label class="form-label">MES</label>
-          <select class="form-select" [(ngModel)]="mes" name="mes">
+          <label for="tesorero-cierre-mes" class="form-label">MES</label>
+          <select id="tesorero-cierre-mes" class="form-select" [(ngModel)]="mes" name="mes">
             @for (m of meses; track m) { <option [value]="m">{{ m }}</option> }
           </select>
         </div>
         <div class="col-md-4">
-          <label class="form-label">AÑO</label>
-          <input type="number" class="form-control" [(ngModel)]="anio" name="anio" min="2020" max="2030" />
+          <label for="tesorero-cierre-anio" class="form-label">AÑO</label>
+          <input id="tesorero-cierre-anio" type="number" class="form-control" [(ngModel)]="anio" name="anio" min="2020" max="2030" />
         </div>
         <div class="col-md-4">
           <button class="btn btn-primary w-100" [disabled]="generando()" (click)="generarCierre()">

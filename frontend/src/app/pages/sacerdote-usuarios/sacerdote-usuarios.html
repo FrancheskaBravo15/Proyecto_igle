@@ -56,23 +56,23 @@
     <div class="card-body">
       <div class="row g-3 align-items-end">
         <div class="col-6 col-md-3">
-          <label class="form-label small text-muted mb-1">Nombres</label>
-          <input type="text" class="form-control" [(ngModel)]="filtroNombre" name="filtroNombre" placeholder="Buscar por nombres" />
+          <label for="sacerdote-usuarios-filtronombre" class="form-label small text-muted mb-1">Nombres</label>
+          <input id="sacerdote-usuarios-filtronombre" type="text" class="form-control" [(ngModel)]="filtroNombre" name="filtroNombre" placeholder="Buscar por nombres" />
         </div>
         <div class="col-6 col-md-3">
-          <label class="form-label small text-muted mb-1">Apellidos</label>
-          <input type="text" class="form-control" [(ngModel)]="filtroApellido" name="filtroApellido" placeholder="Buscar por apellidos" />
+          <label for="sacerdote-usuarios-filtroapellido" class="form-label small text-muted mb-1">Apellidos</label>
+          <input id="sacerdote-usuarios-filtroapellido" type="text" class="form-control" [(ngModel)]="filtroApellido" name="filtroApellido" placeholder="Buscar por apellidos" />
         </div>
         <div class="col-6 col-md-3">
-          <label class="form-label small text-muted mb-1">Rol</label>
-          <select class="form-select" [(ngModel)]="filtroRol" name="filtroRol">
+          <label for="sacerdote-usuarios-filtrorol" class="form-label small text-muted mb-1">Rol</label>
+          <select id="sacerdote-usuarios-filtrorol" class="form-select" [(ngModel)]="filtroRol" name="filtroRol">
             <option value="">Todos los roles</option>
             @for (r of roles; track r) { <option [value]="r">{{ r }}</option> }
           </select>
         </div>
         <div class="col-6 col-md-3">
-          <label class="form-label small text-muted mb-1">Capilla</label>
-          <select class="form-select" [(ngModel)]="filtroCapilla" name="filtroCapilla">
+          <label for="sacerdote-usuarios-filtrocapilla" class="form-label small text-muted mb-1">Capilla</label>
+          <select id="sacerdote-usuarios-filtrocapilla" class="form-select" [(ngModel)]="filtroCapilla" name="filtroCapilla">
             <option [ngValue]="null">Todas las capillas</option>
             @for (c of capillas(); track c.id_capilla) { <option [ngValue]="c.id_capilla">{{ c.nombre }}</option> }
           </select>
@@ -146,46 +146,46 @@
 
         <div class="row g-3">
           <div class="col-md-6">
-            <label class="form-label">Nombres</label>
-            <input type="text" class="form-control" [(ngModel)]="nuevo.nombres" name="nombres" placeholder="Nombres" />
+            <label for="sacerdote-usuarios-nombres" class="form-label">Nombres</label>
+            <input id="sacerdote-usuarios-nombres" type="text" class="form-control" [(ngModel)]="nuevo.nombres" name="nombres" placeholder="Nombres" />
           </div>
           <div class="col-md-6">
-            <label class="form-label">Apellidos</label>
-            <input type="text" class="form-control" [(ngModel)]="nuevo.apellidos" name="apellidos" placeholder="Apellidos" />
+            <label for="sacerdote-usuarios-apellidos" class="form-label">Apellidos</label>
+            <input id="sacerdote-usuarios-apellidos" type="text" class="form-control" [(ngModel)]="nuevo.apellidos" name="apellidos" placeholder="Apellidos" />
           </div>
         </div>
 
         <div class="row g-3 mt-1">
           <div class="col-md-6">
-            <label class="form-label">Cédula</label>
-            <input type="text" class="form-control" [ngModel]="nuevo.cedula" (ngModelChange)="nuevo.cedula = soloDigitos($event, 10)" name="cedula" placeholder="0000000000" maxlength="10" inputmode="numeric" />
+            <label for="sacerdote-usuarios-cedula" class="form-label">Cédula</label>
+            <input id="sacerdote-usuarios-cedula" type="text" class="form-control" [ngModel]="nuevo.cedula" (ngModelChange)="nuevo.cedula = soloDigitos($event, 10)" name="cedula" placeholder="0000000000" maxlength="10" inputmode="numeric" />
           </div>
           <div class="col-md-6">
-            <label class="form-label">Teléfono</label>
-            <input type="text" class="form-control" [(ngModel)]="nuevo.telefono" name="telefono" placeholder="0900000000" />
+            <label for="sacerdote-usuarios-telefono" class="form-label">Teléfono</label>
+            <input id="sacerdote-usuarios-telefono" type="text" class="form-control" [(ngModel)]="nuevo.telefono" name="telefono" placeholder="0900000000" />
           </div>
         </div>
 
         <div class="mb-3 mt-3">
-          <label class="form-label">Correo electrónico</label>
-          <input type="email" class="form-control" [(ngModel)]="nuevo.correo" name="correo" placeholder="correo@ejemplo.com" />
+          <label for="sacerdote-usuarios-correo" class="form-label">Correo electrónico</label>
+          <input id="sacerdote-usuarios-correo" type="email" class="form-control" [(ngModel)]="nuevo.correo" name="correo" placeholder="correo@ejemplo.com" />
         </div>
 
         <div class="mb-3">
-          <label class="form-label">Contraseña</label>
-          <input type="password" class="form-control" [(ngModel)]="nuevo.contrasena" name="contrasena" placeholder="Contraseña temporal" />
+          <label for="sacerdote-usuarios-contrasena" class="form-label">Contraseña</label>
+          <input id="sacerdote-usuarios-contrasena" type="password" class="form-control" [(ngModel)]="nuevo.contrasena" name="contrasena" placeholder="Contraseña temporal" />
         </div>
 
         <div class="row g-3">
           <div class="col-md-6">
-            <label class="form-label">Rol</label>
-            <select class="form-select" [(ngModel)]="nuevo.rol" name="rol">
+            <label for="sacerdote-usuarios-rol" class="form-label">Rol</label>
+            <select id="sacerdote-usuarios-rol" class="form-select" [(ngModel)]="nuevo.rol" name="rol">
               @for (r of rolesAsignables; track r) { <option [value]="r">{{ r }}</option> }
             </select>
           </div>
           <div class="col-md-6">
-            <label class="form-label">Capilla</label>
-            <select class="form-select" [(ngModel)]="nuevo.id_capilla" name="capilla">
+            <label for="sacerdote-usuarios-capilla" class="form-label">Capilla</label>
+            <select id="sacerdote-usuarios-capilla" class="form-select" [(ngModel)]="nuevo.id_capilla" name="capilla">
               <option [ngValue]="null">Sin capilla</option>
               @for (c of capillas(); track c.id_capilla) { <option [ngValue]="c.id_capilla">{{ c.nombre }}</option> }
             </select>
@@ -213,8 +213,8 @@
         }
 
         <div class="mb-3">
-          <label class="form-label">Rol</label>
-          <select class="form-select" [(ngModel)]="edicion.rol" name="editRol" [disabled]="editando.rol === 'Sacerdote'">
+          <label for="sacerdote-usuarios-editrol" class="form-label">Rol</label>
+          <select id="sacerdote-usuarios-editrol" class="form-select" [(ngModel)]="edicion.rol" name="editRol" [disabled]="editando.rol === 'Sacerdote'">
             @for (r of opcionesRolEdicion; track r) { <option [value]="r">{{ r }}</option> }
           </select>
           @if (editando.rol === 'Sacerdote') {
@@ -223,8 +223,8 @@
         </div>
 
         <div class="mb-3">
-          <label class="form-label">Capilla</label>
-          <select class="form-select" [(ngModel)]="edicion.id_capilla" name="editCapilla">
+          <label for="sacerdote-usuarios-editcapilla" class="form-label">Capilla</label>
+          <select id="sacerdote-usuarios-editcapilla" class="form-select" [(ngModel)]="edicion.id_capilla" name="editCapilla">
             <option [ngValue]="null">Sin capilla</option>
             @for (c of capillas(); track c.id_capilla) { <option [ngValue]="c.id_capilla">{{ c.nombre }}</option> }
           </select>

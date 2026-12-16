@@ -115,31 +115,31 @@
 
         <div class="row g-3">
           <div class="col-md-6">
-            <label class="form-label">N° de acta</label>
-            <input type="text" class="form-control" [ngModel]="editando?.numero ?? 'Se genera automáticamente'" name="numero" readonly />
+            <label for="sacerdote-actas-numero" class="form-label">N° de acta</label>
+            <input id="sacerdote-actas-numero" type="text" class="form-control" [ngModel]="editando?.numero ?? 'Se genera automáticamente'" name="numero" readonly />
           </div>
           <div class="col-md-6">
-            <label class="form-label">Fecha</label>
-            <input type="date" class="form-control" [(ngModel)]="nueva.fecha" name="fecha" />
+            <label for="sacerdote-actas-fecha" class="form-label">Fecha</label>
+            <input id="sacerdote-actas-fecha" type="date" class="form-control" [(ngModel)]="nueva.fecha" name="fecha" />
           </div>
         </div>
 
         <div class="mb-3 mt-3">
-          <label class="form-label">Título</label>
-          <input type="text" class="form-control" [(ngModel)]="nueva.titulo" name="titulo" placeholder="Título del acta" />
+          <label for="sacerdote-actas-titulo" class="form-label">Título</label>
+          <input id="sacerdote-actas-titulo" type="text" class="form-control" [(ngModel)]="nueva.titulo" name="titulo" placeholder="Título del acta" />
         </div>
 
         <div class="row g-3">
           <div class="col-md-6">
-            <label class="form-label">Tipo</label>
-            <select class="form-select" [(ngModel)]="nueva.tipo" name="tipo">
+            <label for="sacerdote-actas-tipo" class="form-label">Tipo</label>
+            <select id="sacerdote-actas-tipo" class="form-select" [(ngModel)]="nueva.tipo" name="tipo">
               @for (t of tipos; track t) { <option [value]="t">{{ t }}</option> }
             </select>
           </div>
           @if (nueva.tipo === 'Capilla') {
             <div class="col-md-6">
-              <label class="form-label">Capilla</label>
-              <select class="form-select" [(ngModel)]="nueva.id_capilla" name="id_capilla">
+              <label for="sacerdote-actas-id-capilla" class="form-label">Capilla</label>
+              <select id="sacerdote-actas-id-capilla" class="form-select" [(ngModel)]="nueva.id_capilla" name="id_capilla">
                 <option [ngValue]="undefined">Seleccionar capilla</option>
                 @for (c of capillas(); track c.id_capilla) { <option [ngValue]="c.id_capilla">{{ c.nombre }}</option> }
               </select>
@@ -149,28 +149,28 @@
 
         <div class="row g-3 mt-1">
           <div class="col-md-6">
-            <label class="form-label">Lugar</label>
-            <input type="text" class="form-control" [(ngModel)]="nueva.lugar" name="lugar" placeholder="Lugar de la reunión" />
+            <label for="sacerdote-actas-lugar" class="form-label">Lugar</label>
+            <input id="sacerdote-actas-lugar" type="text" class="form-control" [(ngModel)]="nueva.lugar" name="lugar" placeholder="Lugar de la reunión" />
           </div>
           <div class="col-md-6">
-            <label class="form-label">Asistentes</label>
-            <input type="number" class="form-control" [(ngModel)]="nueva.asistentes" name="asistentes" min="0" />
+            <label for="sacerdote-actas-asistentes" class="form-label">Asistentes</label>
+            <input id="sacerdote-actas-asistentes" type="number" class="form-control" [(ngModel)]="nueva.asistentes" name="asistentes" min="0" />
           </div>
         </div>
 
         <div class="mb-3">
-          <label class="form-label">Descripción / Contenido</label>
-          <textarea class="form-control" [(ngModel)]="nueva.descripcion" name="descripcion" rows="4" placeholder="Describa el contenido del acta..."></textarea>
+          <label for="sacerdote-actas-descripcion" class="form-label">Descripción / Contenido</label>
+          <textarea id="sacerdote-actas-descripcion" class="form-control" [(ngModel)]="nueva.descripcion" name="descripcion" rows="4" placeholder="Describa el contenido del acta..."></textarea>
         </div>
 
         <div class="row g-3">
           <div class="col-md-6">
-            <label class="form-label">Próxima reunión</label>
-            <input type="date" class="form-control" [(ngModel)]="nueva.proxima_reunion" name="proxima_reunion" />
+            <label for="sacerdote-actas-proxima-reunion" class="form-label">Próxima reunión</label>
+            <input id="sacerdote-actas-proxima-reunion" type="date" class="form-control" [(ngModel)]="nueva.proxima_reunion" name="proxima_reunion" />
           </div>
           <div class="col-md-6">
-            <label class="form-label">Estado</label>
-            <select class="form-select" [(ngModel)]="nueva.estado" name="estado">
+            <label for="sacerdote-actas-estado" class="form-label">Estado</label>
+            <select id="sacerdote-actas-estado" class="form-select" [(ngModel)]="nueva.estado" name="estado">
               @for (e of estados; track e) { <option [value]="e">{{ e }}</option> }
             </select>
           </div>

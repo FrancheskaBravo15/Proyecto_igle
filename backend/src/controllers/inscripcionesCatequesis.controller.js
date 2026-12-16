@@ -102,7 +102,13 @@ export const registrarInscripcion = async(req, res) => {
     }
 };
 
-export const aprobarInscripcion = async(req, res) => {
+/**
+ * P-07 (Tarea 16): lógica común para aprobar o rechazar una solicitud de inscripción.
+ * Antes estaba duplicada en aprobarInscripcion y rechazarInscripcion.
+ * Conserva las reglas DEF-03 (el Catequista o el Coordinador solo gestiona solicitudes
+ * de su capilla) y DEF-04 (solo una solicitud Pendiente puede resolverse).
+ */
+const resolverInscripcion = async(req, res, accion) => {
     try {
         const id = Number(req.params.id);
 
@@ -114,21 +120,19 @@ export const aprobarInscripcion = async(req, res) => {
             });
         }
 
-        // DEF-03: el Catequista o el Coordinador solo gestiona solicitudes de su capilla.
         if (!puedeGestionarCapilla(req.usuario, actual.id_capilla)) {
             return res.status(403).json({
                 mensaje: 'Solo puede gestionar solicitudes de su propia capilla'
             });
         }
 
-        // DEF-04: solo una solicitud Pendiente puede aprobarse.
         if (actual.estado !== 'Pendiente') {
             return res.status(409).json({
                 mensaje: `La solicitud ya fue resuelta (estado: ${actual.estado})`
             });
         }
 
-        const inscripcion = await aprobarInscripcionService(id, req.usuario.id_usuario);
+        const inscripcion = await accion.servicio(id, req.usuario.id_usuario);
 
         if (!inscripcion) {
             return res.status(404).json({
@@ -138,73 +142,33 @@ export const aprobarInscripcion = async(req, res) => {
 
         await crearNotificacionService(
             inscripcion.id_laico,
-            'Inscripción de catequesis aprobada',
-            `Tu inscripción a ${inscripcion.nivel} fue aprobada por el catequista.`
+            `Inscripción de catequesis ${accion.resultado}`,
+            `Tu inscripción a ${inscripcion.nivel} fue ${accion.resultado} por el catequista.`
         );
 
         res.json({
-            mensaje: 'Solicitud de inscripción aprobada correctamente',
+            mensaje: `Solicitud de inscripción ${accion.resultado} correctamente`,
             inscripcion
         });
     } catch (error) {
         res.status(500).json({
-            mensaje: 'Error al aprobar solicitud de inscripción',
+            mensaje: `Error al ${accion.verbo} solicitud de inscripción`,
             error: error.message
         });
     }
 };
 
-export const rechazarInscripcion = async(req, res) => {
-    try {
-        const id = Number(req.params.id);
+export const aprobarInscripcion = (req, res) => resolverInscripcion(req, res, {
+    servicio: aprobarInscripcionService,
+    resultado: 'aprobada',
+    verbo: 'aprobar'
+});
 
-        const actual = await obtenerInscripcionPorIdService(id);
-
-        if (!actual) {
-            return res.status(404).json({
-                mensaje: 'Solicitud de inscripción no encontrada'
-            });
-        }
-
-        // DEF-03: el Catequista o el Coordinador solo gestiona solicitudes de su capilla.
-        if (!puedeGestionarCapilla(req.usuario, actual.id_capilla)) {
-            return res.status(403).json({
-                mensaje: 'Solo puede gestionar solicitudes de su propia capilla'
-            });
-        }
-
-        // DEF-04: solo una solicitud Pendiente puede rechazarse.
-        if (actual.estado !== 'Pendiente') {
-            return res.status(409).json({
-                mensaje: `La solicitud ya fue resuelta (estado: ${actual.estado})`
-            });
-        }
-
-        const inscripcion = await rechazarInscripcionService(id, req.usuario.id_usuario);
-
-        if (!inscripcion) {
-            return res.status(404).json({
-                mensaje: 'Solicitud de inscripción no encontrada'
-            });
-        }
-
-        await crearNotificacionService(
-            inscripcion.id_laico,
-            'Inscripción de catequesis rechazada',
-            `Tu inscripción a ${inscripcion.nivel} fue rechazada por el catequista.`
-        );
-
-        res.json({
-            mensaje: 'Solicitud de inscripción rechazada correctamente',
-            inscripcion
-        });
-    } catch (error) {
-        res.status(500).json({
-            mensaje: 'Error al rechazar solicitud de inscripción',
-            error: error.message
-        });
-    }
-};
+export const rechazarInscripcion = (req, res) => resolverInscripcion(req, res, {
+    servicio: rechazarInscripcionService,
+    resultado: 'rechazada',
+    verbo: 'rechazar'
+});
 
 export const borrarInscripcion = async(req, res) => {
     try {

@@ -134,34 +134,34 @@
         }
 
         <div class="mb-3">
-          <label class="form-label">Nombre del evento</label>
-          <input type="text" class="form-control" [(ngModel)]="nuevo.nombre" name="nombre" placeholder="Ej. Bingo parroquial" />
+          <label for="coordinador-eventos-nombre" class="form-label">Nombre del evento</label>
+          <input id="coordinador-eventos-nombre" type="text" class="form-control" [(ngModel)]="nuevo.nombre" name="nombre" placeholder="Ej. Bingo parroquial" />
         </div>
         <div class="mb-3">
-          <label class="form-label">Tipo</label>
-          <select class="form-select" [(ngModel)]="nuevo.tipo_ambito" name="tipo" disabled>
+          <label for="coordinador-eventos-tipo" class="form-label">Tipo</label>
+          <select id="coordinador-eventos-tipo" class="form-select" [(ngModel)]="nuevo.tipo_ambito" name="tipo" disabled>
             @for (t of tipos; track t) { <option [value]="t">{{ t }}</option> }
           </select>
         </div>
         <div class="mb-3">
-          <label class="form-label">Lugar</label>
-          <input type="text" class="form-control" [(ngModel)]="nuevo.lugar" name="lugar" placeholder="Lugar del evento" />
+          <label for="coordinador-eventos-lugar" class="form-label">Lugar</label>
+          <input id="coordinador-eventos-lugar" type="text" class="form-control" [(ngModel)]="nuevo.lugar" name="lugar" placeholder="Lugar del evento" />
         </div>
         <div class="mb-3">
-          <label class="form-label">Fecha</label>
-          <input type="date" class="form-control" [(ngModel)]="nuevo.fecha" name="fecha" />
+          <label for="coordinador-eventos-fecha" class="form-label">Fecha</label>
+          <input id="coordinador-eventos-fecha" type="date" class="form-control" [(ngModel)]="nuevo.fecha" name="fecha" />
         </div>
         <div class="row g-3 mb-3">
           <div class="col-md-6">
-            <label class="form-label">Hora inicio</label>
-            <select class="form-select" [(ngModel)]="nuevo.hora_inicio" name="hInicio">
+            <label for="coordinador-eventos-hinicio" class="form-label">Hora inicio</label>
+            <select id="coordinador-eventos-hinicio" class="form-select" [(ngModel)]="nuevo.hora_inicio" name="hInicio">
               <option [ngValue]="undefined">Seleccionar</option>
               @for (h of opcionesHora; track h) { <option [value]="h">{{ h }}</option> }
             </select>
           </div>
           <div class="col-md-6">
-            <label class="form-label">Hora fin</label>
-            <select class="form-select" [(ngModel)]="nuevo.hora_fin" name="hFin">
+            <label for="coordinador-eventos-hfin" class="form-label">Hora fin</label>
+            <select id="coordinador-eventos-hfin" class="form-select" [(ngModel)]="nuevo.hora_fin" name="hFin">
               <option [ngValue]="undefined">Seleccionar</option>
               @for (h of opcionesHora; track h) { <option [value]="h">{{ h }}</option> }
             </select>

@@ -105,9 +105,9 @@
         <app-form-alert tipo="error" [mensaje]="mensajeError()" />
         <form [formGroup]="bautizoForm" (ngSubmit)="submit()">
           <div class="mb-3">
-            <label class="form-label">CÉDULA DE REPRESENTANTE</label>
+            <label for="inscripciones-cedularep" class="form-label">CÉDULA DE REPRESENTANTE</label>
             <div class="input-group">
-              <input type="text" class="form-control" formControlName="cedulaRep" placeholder="Ej. 0123456789" maxlength="10" />
+              <input id="inscripciones-cedularep" type="text" class="form-control" formControlName="cedulaRep" placeholder="Ej. 0123456789" maxlength="10" />
               <button type="button" class="btn btn-outline-secondary" [disabled]="buscando()" (click)="buscarRepresentanteBautizo()" title="Buscar por cédula">
                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
               </button>
@@ -120,16 +120,16 @@
             }
           </div>
           <div class="mb-3">
-            <label class="form-label">NOMBRE COMPLETO DE REPRESENTANTE</label>
-            <input type="text" class="form-control" formControlName="nombreRep" [attr.readonly]="bautizoRepresentanteEnSistema() ? '' : null" placeholder="Busca la cédula para completar este campo" />
+            <label for="inscripciones-nombrerep" class="form-label">NOMBRE COMPLETO DE REPRESENTANTE</label>
+            <input id="inscripciones-nombrerep" type="text" class="form-control" formControlName="nombreRep" [attr.readonly]="bautizoRepresentanteEnSistema() ? '' : null" placeholder="Busca la cédula para completar este campo" />
             <div class="form-text">Este campo se completa automáticamente al buscar la cédula del representante.</div>
             @if (bautizoForm.controls.nombreRep.invalid && bautizoForm.controls.nombreRep.touched) {
               <div class="text-danger small mt-1">{{ mensajeDeError(bautizoForm.controls.nombreRep.errors) }}</div>
             }
           </div>
           <div class="mb-3">
-            <label class="form-label">CÉDULA DEL BAUTIZADO</label>
-            <input type="text" class="form-control" formControlName="cedulaRepresentado" maxlength="10" placeholder="Cédula del bautizado" (blur)="verificarCedulaBautizado()" />
+            <label for="inscripciones-cedularepresentado" class="form-label">CÉDULA DEL BAUTIZADO</label>
+            <input id="inscripciones-cedularepresentado" type="text" class="form-control" formControlName="cedulaRepresentado" maxlength="10" placeholder="Cédula del bautizado" (blur)="verificarCedulaBautizado()" />
             @if (bautizoForm.controls.cedulaRepresentado.invalid && bautizoForm.controls.cedulaRepresentado.touched) {
               <div class="text-danger small mt-1">{{ mensajeDeError(bautizoForm.controls.cedulaRepresentado.errors) }}</div>
             }
@@ -143,15 +143,15 @@
           </div>
           <div class="row g-3 mt-0">
             <div class="col-md-6">
-              <label class="form-label">NOMBRES</label>
-              <input type="text" class="form-control" formControlName="nombres" placeholder="Nombres de la persona que se va a inscribir" />
+              <label for="inscripciones-nombres" class="form-label">NOMBRES</label>
+              <input id="inscripciones-nombres" type="text" class="form-control" formControlName="nombres" placeholder="Nombres de la persona que se va a inscribir" />
               @if (bautizoForm.controls.nombres.invalid && bautizoForm.controls.nombres.touched) {
                 <div class="text-danger small mt-1">{{ mensajeDeError(bautizoForm.controls.nombres.errors) }}</div>
               }
             </div>
             <div class="col-md-6">
-              <label class="form-label">APELLIDOS</label>
-              <input type="text" class="form-control" formControlName="apellidos" placeholder="Apellidos de la persona que se va a inscribir" />
+              <label for="inscripciones-apellidos" class="form-label">APELLIDOS</label>
+              <input id="inscripciones-apellidos" type="text" class="form-control" formControlName="apellidos" placeholder="Apellidos de la persona que se va a inscribir" />
               @if (bautizoForm.controls.apellidos.invalid && bautizoForm.controls.apellidos.touched) {
                 <div class="text-danger small mt-1">{{ mensajeDeError(bautizoForm.controls.apellidos.errors) }}</div>
               }
@@ -242,9 +242,9 @@
         <app-form-alert tipo="error" [mensaje]="mensajeError()" />
         <form [formGroup]="comunionPropiaForm" (ngSubmit)="submit()">
           <div class="mb-3">
-            <label class="form-label">FOTO DEL COMPROBANTE</label>
-            <label class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 mb-1">
-              <input type="file" hidden accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelect($event, 'comunionPropiaComprobante')" />
+            <label for="inscripciones-foto-del-comprobante" class="form-label">FOTO DEL COMPROBANTE</label>
+            <label for="inscripciones-foto-del-comprobante" class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 mb-1">
+              <input id="inscripciones-foto-del-comprobante" type="file" hidden accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelect($event, 'comunionPropiaComprobante')" />
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
               {{ comunionPropiaComprobante.nombre() || 'Seleccionar archivo' }}
             </label>
@@ -275,9 +275,9 @@
         <form [formGroup]="comunionTercerosForm" (ngSubmit)="submit()">
           <div class="row g-3">
             <div class="col-md-6">
-              <label class="form-label">CÉDULA DEL EXTERNO</label>
+              <label for="inscripciones-cedula" class="form-label">CÉDULA DEL EXTERNO</label>
               <div class="input-group">
-                <input type="text" class="form-control" formControlName="cedula" placeholder="Ej. 0123456789" maxlength="10" />
+                <input id="inscripciones-cedula" type="text" class="form-control" formControlName="cedula" placeholder="Ej. 0123456789" maxlength="10" />
                 <button type="button" class="btn btn-outline-secondary" [disabled]="buscando()" (click)="buscarTerceroComunion()" title="Buscar por cédula">
                   <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                 </button>
@@ -290,8 +290,8 @@
               }
             </div>
             <div class="col-md-6">
-              <label class="form-label">TELÉFONO</label>
-              <input type="text" class="form-control" formControlName="telefono" [attr.readonly]="comunionPersonaEnSistema() ? '' : null" placeholder="Ej. 0968546372" maxlength="10" />
+              <label for="inscripciones-telefono" class="form-label">TELÉFONO</label>
+              <input id="inscripciones-telefono" type="text" class="form-control" formControlName="telefono" [attr.readonly]="comunionPersonaEnSistema() ? '' : null" placeholder="Ej. 0968546372" maxlength="10" />
               @if (comunionTercerosForm.controls.telefono.invalid && comunionTercerosForm.controls.telefono.touched) {
                 <div class="text-danger small mt-1">{{ mensajeDeError(comunionTercerosForm.controls.telefono.errors) }}</div>
               }
@@ -299,15 +299,15 @@
           </div>
           <div class="row g-3 mt-0">
             <div class="col-md-6">
-              <label class="form-label">NOMBRES</label>
-              <input type="text" class="form-control" formControlName="nombres" [attr.readonly]="comunionPersonaEnSistema() ? '' : null" placeholder="Nombres de la persona que se va a inscribir" />
+              <label for="inscripciones-nombres-2" class="form-label">NOMBRES</label>
+              <input id="inscripciones-nombres-2" type="text" class="form-control" formControlName="nombres" [attr.readonly]="comunionPersonaEnSistema() ? '' : null" placeholder="Nombres de la persona que se va a inscribir" />
               @if (comunionTercerosForm.controls.nombres.invalid && comunionTercerosForm.controls.nombres.touched) {
                 <div class="text-danger small mt-1">{{ mensajeDeError(comunionTercerosForm.controls.nombres.errors) }}</div>
               }
             </div>
             <div class="col-md-6">
-              <label class="form-label">APELLIDOS</label>
-              <input type="text" class="form-control" formControlName="apellidos" [attr.readonly]="comunionPersonaEnSistema() ? '' : null" placeholder="Apellidos de la persona que se va a inscribir" />
+              <label for="inscripciones-apellidos-2" class="form-label">APELLIDOS</label>
+              <input id="inscripciones-apellidos-2" type="text" class="form-control" formControlName="apellidos" [attr.readonly]="comunionPersonaEnSistema() ? '' : null" placeholder="Apellidos de la persona que se va a inscribir" />
               @if (comunionTercerosForm.controls.apellidos.invalid && comunionTercerosForm.controls.apellidos.touched) {
                 <div class="text-danger small mt-1">{{ mensajeDeError(comunionTercerosForm.controls.apellidos.errors) }}</div>
               }
@@ -329,8 +329,8 @@
           </div>
           @if (!comunionCertificadoValidado()) {
             <p class="text-muted small mb-1">Certificado de Bautismo (opcional, solo si la persona no tiene cuenta propia registrada).</p>
-            <label class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 mb-1">
-              <input type="file" hidden accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelect($event, 'comunionArchivo')" />
+            <label for="inscripciones-campo" class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 mb-1">
+              <input id="inscripciones-campo" type="file" hidden accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelect($event, 'comunionArchivo')" />
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
               {{ comunionArchivo.nombre() || 'Subir certificado de Bautismo' }}
             </label>
@@ -339,8 +339,8 @@
             }
           }
           <p class="text-muted small mb-1 mt-2">Comprobante de pago (obligatorio).</p>
-          <label class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 mb-1">
-            <input type="file" hidden accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelect($event, 'comunionTercerosComprobante')" />
+          <label for="inscripciones-campo-2" class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 mb-1">
+            <input id="inscripciones-campo-2" type="file" hidden accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelect($event, 'comunionTercerosComprobante')" />
             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
             {{ comunionTercerosComprobante.nombre() || 'Subir comprobante de pago' }}
           </label>
@@ -432,9 +432,9 @@
         <app-form-alert tipo="error" [mensaje]="mensajeError()" />
         <form [formGroup]="confirmacionPropiaForm" (ngSubmit)="submit()">
           <div class="mb-3">
-            <label class="form-label">FOTO DEL COMPROBANTE</label>
-            <label class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 mb-1">
-              <input type="file" hidden accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelect($event, 'confirmacionPropiaComprobante')" />
+            <label for="inscripciones-foto-del-comprobante-2" class="form-label">FOTO DEL COMPROBANTE</label>
+            <label for="inscripciones-foto-del-comprobante-2" class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 mb-1">
+              <input id="inscripciones-foto-del-comprobante-2" type="file" hidden accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelect($event, 'confirmacionPropiaComprobante')" />
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
               {{ confirmacionPropiaComprobante.nombre() || 'Seleccionar archivo' }}
             </label>
@@ -465,9 +465,9 @@
         <form [formGroup]="confirmacionTercerosForm" (ngSubmit)="submit()">
           <div class="row g-3">
             <div class="col-md-6">
-              <label class="form-label">CÉDULA DEL EXTERNO</label>
+              <label for="inscripciones-cedula-2" class="form-label">CÉDULA DEL EXTERNO</label>
               <div class="input-group">
-                <input type="text" class="form-control" formControlName="cedula" placeholder="Ej. 0123456789" maxlength="10" />
+                <input id="inscripciones-cedula-2" type="text" class="form-control" formControlName="cedula" placeholder="Ej. 0123456789" maxlength="10" />
                 <button type="button" class="btn btn-outline-secondary" [disabled]="buscando()" (click)="buscarTerceroConfirmacion()" title="Buscar por cédula">
                   <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                 </button>
@@ -480,8 +480,8 @@
               }
             </div>
             <div class="col-md-6">
-              <label class="form-label">TELÉFONO</label>
-              <input type="text" class="form-control" formControlName="telefono" [attr.readonly]="confirmacionPersonaEnSistema() ? '' : null" placeholder="Ej. 0968546372" maxlength="10" />
+              <label for="inscripciones-telefono-2" class="form-label">TELÉFONO</label>
+              <input id="inscripciones-telefono-2" type="text" class="form-control" formControlName="telefono" [attr.readonly]="confirmacionPersonaEnSistema() ? '' : null" placeholder="Ej. 0968546372" maxlength="10" />
               @if (confirmacionTercerosForm.controls.telefono.invalid && confirmacionTercerosForm.controls.telefono.touched) {
                 <div class="text-danger small mt-1">{{ mensajeDeError(confirmacionTercerosForm.controls.telefono.errors) }}</div>
               }
@@ -489,15 +489,15 @@
           </div>
           <div class="row g-3 mt-0">
             <div class="col-md-6">
-              <label class="form-label">NOMBRES</label>
-              <input type="text" class="form-control" formControlName="nombres" [attr.readonly]="confirmacionPersonaEnSistema() ? '' : null" placeholder="Nombres de la persona que se va a inscribir" />
+              <label for="inscripciones-nombres-3" class="form-label">NOMBRES</label>
+              <input id="inscripciones-nombres-3" type="text" class="form-control" formControlName="nombres" [attr.readonly]="confirmacionPersonaEnSistema() ? '' : null" placeholder="Nombres de la persona que se va a inscribir" />
               @if (confirmacionTercerosForm.controls.nombres.invalid && confirmacionTercerosForm.controls.nombres.touched) {
                 <div class="text-danger small mt-1">{{ mensajeDeError(confirmacionTercerosForm.controls.nombres.errors) }}</div>
               }
             </div>
             <div class="col-md-6">
-              <label class="form-label">APELLIDOS</label>
-              <input type="text" class="form-control" formControlName="apellidos" [attr.readonly]="confirmacionPersonaEnSistema() ? '' : null" placeholder="Apellidos de la persona que se va a inscribir" />
+              <label for="inscripciones-apellidos-3" class="form-label">APELLIDOS</label>
+              <input id="inscripciones-apellidos-3" type="text" class="form-control" formControlName="apellidos" [attr.readonly]="confirmacionPersonaEnSistema() ? '' : null" placeholder="Apellidos de la persona que se va a inscribir" />
               @if (confirmacionTercerosForm.controls.apellidos.invalid && confirmacionTercerosForm.controls.apellidos.touched) {
                 <div class="text-danger small mt-1">{{ mensajeDeError(confirmacionTercerosForm.controls.apellidos.errors) }}</div>
               }
@@ -519,8 +519,8 @@
           </div>
           @if (!confirmacionCertificadoValidado()) {
             <p class="text-muted small mb-1">Certificado de Primera Comunión (opcional, solo si la persona no tiene cuenta propia registrada).</p>
-            <label class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 mb-1">
-              <input type="file" hidden accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelect($event, 'confirmacionArchivo')" />
+            <label for="inscripciones-campo-3" class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 mb-1">
+              <input id="inscripciones-campo-3" type="file" hidden accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelect($event, 'confirmacionArchivo')" />
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
               {{ confirmacionArchivo.nombre() || 'Subir certificado de Primera Comunión' }}
             </label>
@@ -529,8 +529,8 @@
             }
           }
           <p class="text-muted small mb-1 mt-2">Comprobante de pago (obligatorio).</p>
-          <label class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 mb-1">
-            <input type="file" hidden accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelect($event, 'confirmacionTercerosComprobante')" />
+          <label for="inscripciones-campo-4" class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 mb-1">
+            <input id="inscripciones-campo-4" type="file" hidden accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelect($event, 'confirmacionTercerosComprobante')" />
             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
             {{ confirmacionTercerosComprobante.nombre() || 'Subir comprobante de pago' }}
           </label>
@@ -565,9 +565,9 @@
           <div class="border rounded p-3 mb-3">
             <h4 class="h6 fw-bold text-primary mb-3">Persona 1</h4>
             <div class="mb-3">
-              <label class="form-label">CÉDULA</label>
+              <label for="inscripciones-cedula1" class="form-label">CÉDULA</label>
               <div class="input-group">
-                <input type="text" class="form-control" formControlName="cedula1" placeholder="Ej. 0123456789" maxlength="10" />
+                <input id="inscripciones-cedula1" type="text" class="form-control" formControlName="cedula1" placeholder="Ej. 0123456789" maxlength="10" />
                 <button type="button" class="btn btn-outline-secondary" [disabled]="buscando()" (click)="buscarPrimerContrayente()" title="Buscar por cédula">
                   <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                 </button>
@@ -581,32 +581,32 @@
             </div>
             <div class="row g-3">
               <div class="col-md-6">
-                <label class="form-label">NOMBRES</label>
-                <input type="text" class="form-control" formControlName="nombre1" [attr.readonly]="matrimonioPersona1EnSistema() ? '' : null" placeholder="Nombres" />
+                <label for="inscripciones-nombre1" class="form-label">NOMBRES</label>
+                <input id="inscripciones-nombre1" type="text" class="form-control" formControlName="nombre1" [attr.readonly]="matrimonioPersona1EnSistema() ? '' : null" placeholder="Nombres" />
                 @if (matrimonioForm.controls.nombre1.invalid && matrimonioForm.controls.nombre1.touched) {
                   <div class="text-danger small mt-1">{{ mensajeDeError(matrimonioForm.controls.nombre1.errors) }}</div>
                 }
               </div>
               <div class="col-md-6">
-                <label class="form-label">APELLIDOS</label>
-                <input type="text" class="form-control" formControlName="apellidos1" [attr.readonly]="matrimonioPersona1EnSistema() ? '' : null" placeholder="Apellidos" />
+                <label for="inscripciones-apellidos1" class="form-label">APELLIDOS</label>
+                <input id="inscripciones-apellidos1" type="text" class="form-control" formControlName="apellidos1" [attr.readonly]="matrimonioPersona1EnSistema() ? '' : null" placeholder="Apellidos" />
                 @if (matrimonioForm.controls.apellidos1.invalid && matrimonioForm.controls.apellidos1.touched) {
                   <div class="text-danger small mt-1">{{ mensajeDeError(matrimonioForm.controls.apellidos1.errors) }}</div>
                 }
               </div>
             </div>
             <div class="mb-3 mt-3">
-              <label class="form-label">TELÉFONO</label>
-              <input type="text" class="form-control" formControlName="telefono1" [attr.readonly]="matrimonioPersona1EnSistema() ? '' : null" placeholder="Ej. 0991234567" maxlength="10" />
+              <label for="inscripciones-telefono1" class="form-label">TELÉFONO</label>
+              <input id="inscripciones-telefono1" type="text" class="form-control" formControlName="telefono1" [attr.readonly]="matrimonioPersona1EnSistema() ? '' : null" placeholder="Ej. 0991234567" maxlength="10" />
               @if (matrimonioForm.controls.telefono1.invalid && matrimonioForm.controls.telefono1.touched) {
                 <div class="text-danger small mt-1">{{ mensajeDeError(matrimonioForm.controls.telefono1.errors) }}</div>
               }
             </div>
             @if (matrimonioBusqueda1() && !matrimonioCertificado1()) {
               <div class="mb-0">
-                <label class="form-label">CERTIFICADO DE CONFIRMACIÓN (respaldo)</label>
-                <label class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 mb-1">
-                  <input type="file" hidden accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelect($event, 'matrimonioArchivo1')" />
+                <label for="inscripciones-certificado-de-confirmacion-respaldo" class="form-label">CERTIFICADO DE CONFIRMACIÓN (respaldo)</label>
+                <label for="inscripciones-certificado-de-confirmacion-respaldo" class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 mb-1">
+                  <input id="inscripciones-certificado-de-confirmacion-respaldo" type="file" hidden accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelect($event, 'matrimonioArchivo1')" />
                   <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                   {{ matrimonioArchivo1.nombre() || 'Subir certificado de Confirmación' }}
                 </label>
@@ -621,9 +621,9 @@
           <div class="border rounded p-3 mb-3">
             <h4 class="h6 fw-bold text-primary mb-3">Persona 2</h4>
             <div class="mb-3">
-              <label class="form-label">CÉDULA</label>
+              <label for="inscripciones-cedula2" class="form-label">CÉDULA</label>
               <div class="input-group">
-                <input type="text" class="form-control" formControlName="cedula2" placeholder="Ej. 0123456789" maxlength="10" />
+                <input id="inscripciones-cedula2" type="text" class="form-control" formControlName="cedula2" placeholder="Ej. 0123456789" maxlength="10" />
                 <button type="button" class="btn btn-outline-secondary" [disabled]="buscando()" (click)="buscarSegundoContrayente()" title="Buscar por cédula">
                   <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                 </button>
@@ -637,32 +637,32 @@
             </div>
             <div class="row g-3">
               <div class="col-md-6">
-                <label class="form-label">NOMBRES</label>
-                <input type="text" class="form-control" formControlName="nombre2" [attr.readonly]="matrimonioPersona2EnSistema() ? '' : null" placeholder="Nombres" />
+                <label for="inscripciones-nombre2" class="form-label">NOMBRES</label>
+                <input id="inscripciones-nombre2" type="text" class="form-control" formControlName="nombre2" [attr.readonly]="matrimonioPersona2EnSistema() ? '' : null" placeholder="Nombres" />
                 @if (matrimonioForm.controls.nombre2.invalid && matrimonioForm.controls.nombre2.touched) {
                   <div class="text-danger small mt-1">{{ mensajeDeError(matrimonioForm.controls.nombre2.errors) }}</div>
                 }
               </div>
               <div class="col-md-6">
-                <label class="form-label">APELLIDOS</label>
-                <input type="text" class="form-control" formControlName="apellidos2" [attr.readonly]="matrimonioPersona2EnSistema() ? '' : null" placeholder="Apellidos" />
+                <label for="inscripciones-apellidos2" class="form-label">APELLIDOS</label>
+                <input id="inscripciones-apellidos2" type="text" class="form-control" formControlName="apellidos2" [attr.readonly]="matrimonioPersona2EnSistema() ? '' : null" placeholder="Apellidos" />
                 @if (matrimonioForm.controls.apellidos2.invalid && matrimonioForm.controls.apellidos2.touched) {
                   <div class="text-danger small mt-1">{{ mensajeDeError(matrimonioForm.controls.apellidos2.errors) }}</div>
                 }
               </div>
             </div>
             <div class="mb-3 mt-3">
-              <label class="form-label">TELÉFONO</label>
-              <input type="text" class="form-control" formControlName="telefono2" [attr.readonly]="matrimonioPersona2EnSistema() ? '' : null" placeholder="Ej. 0991234567" maxlength="10" />
+              <label for="inscripciones-telefono2" class="form-label">TELÉFONO</label>
+              <input id="inscripciones-telefono2" type="text" class="form-control" formControlName="telefono2" [attr.readonly]="matrimonioPersona2EnSistema() ? '' : null" placeholder="Ej. 0991234567" maxlength="10" />
               @if (matrimonioForm.controls.telefono2.invalid && matrimonioForm.controls.telefono2.touched) {
                 <div class="text-danger small mt-1">{{ mensajeDeError(matrimonioForm.controls.telefono2.errors) }}</div>
               }
             </div>
             @if (matrimonioBusqueda2() && !matrimonioCertificado2()) {
               <div class="mb-0">
-                <label class="form-label">CERTIFICADO DE CONFIRMACIÓN (respaldo)</label>
-                <label class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 mb-1">
-                  <input type="file" hidden accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelect($event, 'matrimonioArchivo2')" />
+                <label for="inscripciones-certificado-de-confirmacion-respaldo-2" class="form-label">CERTIFICADO DE CONFIRMACIÓN (respaldo)</label>
+                <label for="inscripciones-certificado-de-confirmacion-respaldo-2" class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 mb-1">
+                  <input id="inscripciones-certificado-de-confirmacion-respaldo-2" type="file" hidden accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelect($event, 'matrimonioArchivo2')" />
                   <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                   {{ matrimonioArchivo2.nombre() || 'Subir certificado de Confirmación' }}
                 </label>
@@ -694,8 +694,8 @@
         <app-form-alert tipo="error" [mensaje]="mensajeError()" />
         <form [formGroup]="certificadoForm" (ngSubmit)="submit()">
           <div class="mb-3">
-            <label class="form-label">SACRAMENTOS</label>
-            <select class="form-select" formControlName="sacramento" (change)="onSacramentoCertificadoChange()">
+            <label for="inscripciones-sacramento" class="form-label">SACRAMENTOS</label>
+            <select id="inscripciones-sacramento" class="form-select" formControlName="sacramento" (change)="onSacramentoCertificadoChange()">
               <option value="">Seleccionar</option>
               @for (s of sacramentosOpciones; track s) {
                 <option [value]="s">{{ s }}</option>
@@ -709,9 +709,9 @@
             }
           </div>
           <div class="mb-3">
-            <label class="form-label">SUBIR CERTIFICADO</label>
-            <label class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 mb-1">
-              <input type="file" hidden accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelect($event, 'certificadoArchivo')" />
+            <label for="inscripciones-subir-certificado" class="form-label">SUBIR CERTIFICADO</label>
+            <label for="inscripciones-subir-certificado" class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 mb-1">
+              <input id="inscripciones-subir-certificado" type="file" hidden accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelect($event, 'certificadoArchivo')" />
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
               {{ certificadoArchivo.nombre() || 'Seleccionar archivo' }}
             </label>

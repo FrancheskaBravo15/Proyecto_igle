@@ -1,3 +1,4 @@
+import { randomInt } from 'node:crypto';
 import jwt from 'jsonwebtoken';
 import bcrypt from 'bcryptjs';
 import {
@@ -73,8 +74,10 @@ export const loginService = async(correo, contrasena) => {
     return { ok: true, usuario, token };
 };
 
+// P-01 (Tarea 16): el código se genera con un generador criptográficamente seguro
+// (CSPRNG). Math.random() es predecible y permitiría adivinar el código (CWE-338).
 const generarCodigoRecuperacion = () => {
-    return String(Math.floor(100000 + Math.random() * 900000));
+    return String(randomInt(100000, 1000000));
 };
 
 export const solicitarRecuperacionService = async(correo) => {

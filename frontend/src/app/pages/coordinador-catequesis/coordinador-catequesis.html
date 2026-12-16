@@ -96,16 +96,16 @@
 
         @if (!editando) {
           <div class="mb-3">
-            <label class="form-label">Nivel</label>
-            <select class="form-select" [ngModel]="nuevo.nivel" (ngModelChange)="onNivelChange($event)" name="nivel">
+            <label for="coordinador-catequesis-nivel" class="form-label">Nivel</label>
+            <select id="coordinador-catequesis-nivel" class="form-select" [ngModel]="nuevo.nivel" (ngModelChange)="onNivelChange($event)" name="nivel">
               <option value="">Seleccionar</option>
               @for (n of niveles; track n.value) { <option [value]="n.value">{{ n.label }}</option> }
             </select>
           </div>
           <div class="mb-3">
-            <label class="form-label">Cédula</label>
+            <label for="coordinador-catequesis-cedula" class="form-label">Cédula</label>
             <div class="input-group">
-              <input type="text" class="form-control" [ngModel]="nuevo.cedula" (ngModelChange)="onCedulaChange($event)" name="cedula" placeholder="0000000000" maxlength="10" inputmode="numeric" />
+              <input id="coordinador-catequesis-cedula" type="text" class="form-control" [ngModel]="nuevo.cedula" (ngModelChange)="onCedulaChange($event)" name="cedula" placeholder="0000000000" maxlength="10" inputmode="numeric" />
               <button type="button" class="btn btn-outline-secondary" [disabled]="buscandoCedula()" (click)="buscarPorCedula()" title="Buscar por cédula">
                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
               </button>
@@ -115,15 +115,15 @@
             }
           </div>
           <div class="mb-3">
-            <label class="form-label">Nombre completo</label>
-            <input type="text" class="form-control" [(ngModel)]="nuevo.nombres" name="nombres" placeholder="Se completa al buscar la cédula, o escríbelo si no está registrada" [attr.readonly]="personaEnSistema() ? '' : null" />
+            <label for="coordinador-catequesis-nombres" class="form-label">Nombre completo</label>
+            <input id="coordinador-catequesis-nombres" type="text" class="form-control" [(ngModel)]="nuevo.nombres" name="nombres" placeholder="Se completa al buscar la cédula, o escríbelo si no está registrada" [attr.readonly]="personaEnSistema() ? '' : null" />
           </div>
           @if (!certificadoValidado()) {
             <div class="mb-3">
-              <label class="form-label">Certificado prerrequisito (foto o PDF)</label>
+              <label for="coordinador-catequesis-certificado-prerrequisito-foto-o" class="form-label">Certificado prerrequisito (foto o PDF)</label>
               <div>
-                <label class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 mb-1">
-                  <input type="file" hidden accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelect($event, 'certificadoNuevoArchivo')" />
+                <label for="coordinador-catequesis-certificado-prerrequisito-foto-o" class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 mb-1">
+                  <input id="coordinador-catequesis-certificado-prerrequisito-foto-o" type="file" hidden accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelect($event, 'certificadoNuevoArchivo')" />
                   <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                   {{ certificadoNuevoArchivo.nombre() || 'Subir certificado' }}
                 </label>
@@ -137,26 +137,26 @@
         } @else {
           <div class="row g-3 mb-3">
             <div class="col-md-6">
-              <label class="form-label">Cédula</label>
-              <input type="text" class="form-control" [ngModel]="nuevo.cedula" name="cedula" disabled />
+              <label for="coordinador-catequesis-cedula-2" class="form-label">Cédula</label>
+              <input id="coordinador-catequesis-cedula-2" type="text" class="form-control" [ngModel]="nuevo.cedula" name="cedula" disabled />
             </div>
             <div class="col-md-6">
-              <label class="form-label">Nivel</label>
-              <select class="form-select" [(ngModel)]="nuevo.nivel" name="nivel" disabled>
+              <label for="coordinador-catequesis-nivel-2" class="form-label">Nivel</label>
+              <select id="coordinador-catequesis-nivel-2" class="form-select" [(ngModel)]="nuevo.nivel" name="nivel" disabled>
                 <option value="">Seleccionar</option>
                 @for (n of niveles; track n.value) { <option [value]="n.value">{{ n.label }}</option> }
               </select>
             </div>
           </div>
           <div class="mb-3">
-            <label class="form-label">Nombre completo</label>
-            <input type="text" class="form-control" [ngModel]="nuevo.nombres" name="nombres" disabled />
+            <label for="coordinador-catequesis-nombres-2" class="form-label">Nombre completo</label>
+            <input id="coordinador-catequesis-nombres-2" type="text" class="form-control" [ngModel]="nuevo.nombres" name="nombres" disabled />
           </div>
         }
         @if (editando) {
           <div class="mb-3">
-            <label class="form-label">Estado</label>
-            <select class="form-select" [(ngModel)]="nuevo.estado" name="estado" [disabled]="estadoBloqueadoPorCertificado() || verificandoCertificado()">
+            <label for="coordinador-catequesis-estado" class="form-label">Estado</label>
+            <select id="coordinador-catequesis-estado" class="form-select" [(ngModel)]="nuevo.estado" name="estado" [disabled]="estadoBloqueadoPorCertificado() || verificandoCertificado()">
               @for (e of estados; track e) { <option [value]="e">{{ e }}</option> }
             </select>
           </div>
@@ -169,19 +169,19 @@
         @if (!editando) {
           <div class="row g-3 mb-3">
             <div class="col-md-6">
-              <label class="form-label">Fecha de inscripción</label>
-              <input type="date" class="form-control" [(ngModel)]="nuevo.fecha_inscripcion" name="fecha_inscripcion" />
+              <label for="coordinador-catequesis-fecha-inscripcion" class="form-label">Fecha de inscripción</label>
+              <input id="coordinador-catequesis-fecha-inscripcion" type="date" class="form-control" [(ngModel)]="nuevo.fecha_inscripcion" name="fecha_inscripcion" />
             </div>
             <div class="col-md-6">
-              <label class="form-label">Monto</label>
-              <input type="number" class="form-control" [(ngModel)]="nuevo.monto" name="monto" min="0" step="0.01" />
+              <label for="coordinador-catequesis-monto" class="form-label">Monto</label>
+              <input id="coordinador-catequesis-monto" type="number" class="form-control" [(ngModel)]="nuevo.monto" name="monto" min="0" step="0.01" />
             </div>
           </div>
           <div class="mb-3">
-            <label class="form-label">Comprobante de pago (foto o PDF)</label>
+            <label for="coordinador-catequesis-comprobante-de-pago-foto" class="form-label">Comprobante de pago (foto o PDF)</label>
             <div>
-              <label class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 mb-1">
-                <input type="file" hidden accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelect($event, 'comprobanteArchivo')" />
+              <label for="coordinador-catequesis-comprobante-de-pago-foto" class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 mb-1">
+                <input id="coordinador-catequesis-comprobante-de-pago-foto" type="file" hidden accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelect($event, 'comprobanteArchivo')" />
                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                 {{ comprobanteArchivo.nombre() || 'Subir comprobante' }}
               </label>

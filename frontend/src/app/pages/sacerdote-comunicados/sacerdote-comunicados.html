@@ -60,23 +60,23 @@
         }
 
         <div class="mb-3">
-          <label class="form-label">Título</label>
-          <input type="text" class="form-control" [(ngModel)]="nuevo.titulo" name="titulo" placeholder="Ej. Aviso importante para catequistas" />
+          <label for="sacerdote-comunicados-titulo" class="form-label">Título</label>
+          <input id="sacerdote-comunicados-titulo" type="text" class="form-control" [(ngModel)]="nuevo.titulo" name="titulo" placeholder="Ej. Aviso importante para catequistas" />
         </div>
         <div class="mb-3">
-          <label class="form-label">Destinatarios</label>
-          <select class="form-select" [(ngModel)]="nuevo.id_capilla" name="destinatario">
+          <label for="sacerdote-comunicados-destinatario" class="form-label">Destinatarios</label>
+          <select id="sacerdote-comunicados-destinatario" class="form-select" [(ngModel)]="nuevo.id_capilla" name="destinatario">
             <option [ngValue]="null">Toda la parroquia</option>
             @for (c of capillas(); track c.id_capilla) { <option [ngValue]="c.id_capilla">{{ c.nombre }}</option> }
           </select>
         </div>
         <div class="mb-3">
-          <label class="form-label">Contenido</label>
-          <textarea class="form-control" [(ngModel)]="nuevo.mensaje" name="mensaje" rows="4" placeholder="Escribe el contenido del comunicado..."></textarea>
+          <label for="sacerdote-comunicados-mensaje" class="form-label">Contenido</label>
+          <textarea id="sacerdote-comunicados-mensaje" class="form-control" [(ngModel)]="nuevo.mensaje" name="mensaje" rows="4" placeholder="Escribe el contenido del comunicado..."></textarea>
         </div>
         <div class="mb-3">
-          <label class="form-label">Estado</label>
-          <select class="form-select" [(ngModel)]="nuevo.estado" name="estado">
+          <label for="sacerdote-comunicados-estado" class="form-label">Estado</label>
+          <select id="sacerdote-comunicados-estado" class="form-select" [(ngModel)]="nuevo.estado" name="estado">
             <option value="Enviado">Enviado</option>
             <option value="Borrador">Borrador</option>
           </select>

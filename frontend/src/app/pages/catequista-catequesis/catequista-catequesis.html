@@ -18,10 +18,12 @@
     <div class="card-body">
       <div class="row g-2 mb-3">
         <div class="col-md-8">
-          <input class="form-control" type="text" [(ngModel)]="busqueda" placeholder="Buscar inscrito..." />
+          <label class="visually-hidden" for="catequista-catequesis-busqueda">Buscar inscrito</label>
+          <input id="catequista-catequesis-busqueda" class="form-control" type="text" [(ngModel)]="busqueda" placeholder="Buscar inscrito..." />
         </div>
         <div class="col-md-4">
-          <select class="form-select" [(ngModel)]="filtroEstado" (ngModelChange)="onFiltroEstadoChange()">
+          <label class="visually-hidden" for="catequista-catequesis-filtro-estado">Filtrar por estado</label>
+          <select id="catequista-catequesis-filtro-estado" class="form-select" [(ngModel)]="filtroEstado" (ngModelChange)="onFiltroEstadoChange()">
             <option value="">Todos los estados</option>
             @for (e of estados; track e) { <option [value]="e">{{ e }}</option> }
           </select>
@@ -93,15 +95,15 @@
 
         <div class="row g-3">
           <div class="col-md-4">
-            <label class="form-label">NIVEL</label>
-            <select class="form-select" [ngModel]="nuevo.nivel" (ngModelChange)="onNivelChange($event)" name="nivel">
+            <label for="catequista-catequesis-nivel" class="form-label">NIVEL</label>
+            <select id="catequista-catequesis-nivel" class="form-select" [ngModel]="nuevo.nivel" (ngModelChange)="onNivelChange($event)" name="nivel">
               @for (n of niveles; track n) { <option [value]="n">{{ nivelLabel(n) }}</option> }
             </select>
           </div>
           <div class="col-md-8">
-            <label class="form-label">CÉDULA</label>
+            <label for="catequista-catequesis-cedula" class="form-label">CÉDULA</label>
             <div class="input-group">
-              <input type="text" class="form-control" [ngModel]="nuevo.cedula" (ngModelChange)="onCedulaChange($event)" name="cedula" placeholder="0000000000" maxlength="10" inputmode="numeric" />
+              <input id="catequista-catequesis-cedula" type="text" class="form-control" [ngModel]="nuevo.cedula" (ngModelChange)="onCedulaChange($event)" name="cedula" placeholder="0000000000" maxlength="10" inputmode="numeric" />
               <button type="button" class="btn btn-outline-secondary" [disabled]="buscandoCedula()" (click)="buscarPorCedula()" title="Buscar por cédula">
                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
               </button>
@@ -111,27 +113,27 @@
             }
           </div>
           <div class="col-md-6">
-            <label class="form-label">NOMBRES</label>
-            <input type="text" class="form-control" [(ngModel)]="nuevo.nombres" [attr.readonly]="personaEnSistema() ? '' : null" name="nombres" placeholder="Nombres de la persona a inscribir" />
+            <label for="catequista-catequesis-nombres" class="form-label">NOMBRES</label>
+            <input id="catequista-catequesis-nombres" type="text" class="form-control" [(ngModel)]="nuevo.nombres" [attr.readonly]="personaEnSistema() ? '' : null" name="nombres" placeholder="Nombres de la persona a inscribir" />
           </div>
           <div class="col-md-6">
-            <label class="form-label">APELLIDOS</label>
-            <input type="text" class="form-control" [(ngModel)]="nuevo.apellidos" [attr.readonly]="personaEnSistema() ? '' : null" name="apellidos" placeholder="Apellidos de la persona a inscribir" />
+            <label for="catequista-catequesis-apellidos" class="form-label">APELLIDOS</label>
+            <input id="catequista-catequesis-apellidos" type="text" class="form-control" [(ngModel)]="nuevo.apellidos" [attr.readonly]="personaEnSistema() ? '' : null" name="apellidos" placeholder="Apellidos de la persona a inscribir" />
           </div>
           <div class="col-md-6">
-            <label class="form-label">FECHA DE INSCRIPCIÓN</label>
-            <input type="date" class="form-control" [(ngModel)]="nuevo.fecha_inscripcion" name="fecha_inscripcion" />
+            <label for="catequista-catequesis-fecha-inscripcion" class="form-label">FECHA DE INSCRIPCIÓN</label>
+            <input id="catequista-catequesis-fecha-inscripcion" type="date" class="form-control" [(ngModel)]="nuevo.fecha_inscripcion" name="fecha_inscripcion" />
           </div>
           <div class="col-md-6">
-            <label class="form-label">VALOR ($)</label>
-            <input type="number" class="form-control" [(ngModel)]="nuevo.monto" name="monto" min="0" step="0.01" />
+            <label for="catequista-catequesis-monto" class="form-label">VALOR ($)</label>
+            <input id="catequista-catequesis-monto" type="number" class="form-control" [(ngModel)]="nuevo.monto" name="monto" min="0" step="0.01" />
           </div>
           @if (!certificadoValidado()) {
             <div class="col-12">
-              <label class="form-label">CERTIFICADO PRERREQUISITO (foto o PDF)</label>
+              <label for="catequista-catequesis-certificado-prerrequisito-foto-o" class="form-label">CERTIFICADO PRERREQUISITO (foto o PDF)</label>
               <div>
-                <label class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 mb-1">
-                  <input type="file" hidden accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelect($event, 'certificadoNuevoArchivo')" />
+                <label for="catequista-catequesis-certificado-prerrequisito-foto-o" class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 mb-1">
+                  <input id="catequista-catequesis-certificado-prerrequisito-foto-o" type="file" hidden accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelect($event, 'certificadoNuevoArchivo')" />
                   <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                   {{ certificadoNuevoArchivo.nombre() || 'Subir certificado' }}
                 </label>
@@ -143,10 +145,10 @@
             </div>
           }
           <div class="col-12">
-            <label class="form-label">COMPROBANTE DE PAGO (foto o PDF)</label>
+            <label for="catequista-catequesis-comprobante-de-pago-foto" class="form-label">COMPROBANTE DE PAGO (foto o PDF)</label>
             <div>
-              <label class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 mb-1">
-                <input type="file" hidden accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelect($event, 'comprobanteArchivo')" />
+              <label for="catequista-catequesis-comprobante-de-pago-foto" class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 mb-1">
+                <input id="catequista-catequesis-comprobante-de-pago-foto" type="file" hidden accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelect($event, 'comprobanteArchivo')" />
                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                 {{ comprobanteArchivo.nombre() || 'Subir comprobante' }}
               </label>
@@ -188,28 +190,28 @@
         <p class="text-uppercase text-muted small fw-bold mb-2">DATOS DEL INSCRITO</p>
         <div class="row g-3">
           <div class="col-md-6">
-            <label class="form-label">CÉDULA <span class="text-muted">🔒</span></label>
-            <input type="text" class="form-control" [value]="editando.cedula" readonly />
+            <label for="catequista-catequesis-cedula-2" class="form-label">CÉDULA <span class="text-muted">🔒</span></label>
+            <input id="catequista-catequesis-cedula-2" type="text" class="form-control" [value]="editando.cedula" readonly />
           </div>
           <div class="col-md-6">
-            <label class="form-label">FECHA DE INSCRIPCIÓN <span class="text-muted">🔒</span></label>
-            <input type="text" class="form-control" [value]="editando.fecha_inscripcion | slice:0:10" readonly />
+            <label for="catequista-catequesis-fecha-de-inscripcion" class="form-label">FECHA DE INSCRIPCIÓN <span class="text-muted">🔒</span></label>
+            <input id="catequista-catequesis-fecha-de-inscripcion" type="text" class="form-control" [value]="editando.fecha_inscripcion | slice:0:10" readonly />
           </div>
           <div class="col-12">
-            <label class="form-label">NOMBRE COMPLETO <span class="text-muted">🔒</span></label>
-            <input type="text" class="form-control" [value]="editando.nombres" readonly />
+            <label for="catequista-catequesis-nombre-completo" class="form-label">NOMBRE COMPLETO <span class="text-muted">🔒</span></label>
+            <input id="catequista-catequesis-nombre-completo" type="text" class="form-control" [value]="editando.nombres" readonly />
           </div>
           <div class="col-md-4">
-            <label class="form-label">NIVEL <span class="text-muted">🔒</span></label>
-            <input type="text" class="form-control" [value]="nivelLabel(editando.nivel)" readonly />
+            <label for="catequista-catequesis-nivel-2" class="form-label">NIVEL <span class="text-muted">🔒</span></label>
+            <input id="catequista-catequesis-nivel-2" type="text" class="form-control" [value]="nivelLabel(editando.nivel)" readonly />
           </div>
           <div class="col-md-4">
-            <label class="form-label">VALOR <span class="text-muted">🔒</span></label>
-            <input type="text" class="form-control" [value]="editando.monto ? ('$' + editando.monto) : '—'" readonly />
+            <label for="catequista-catequesis-valor" class="form-label">VALOR <span class="text-muted">🔒</span></label>
+            <input id="catequista-catequesis-valor" type="text" class="form-control" [value]="editando.monto ? ('$' + editando.monto) : '—'" readonly />
           </div>
           <div class="col-md-4">
-            <label class="form-label">CAPILLA <span class="text-muted">🔒</span></label>
-            <input type="text" class="form-control" [value]="editando.capilla_nombre ?? capilla" readonly />
+            <label for="catequista-catequesis-capilla" class="form-label">CAPILLA <span class="text-muted">🔒</span></label>
+            <input id="catequista-catequesis-capilla" type="text" class="form-control" [value]="editando.capilla_nombre ?? capilla" readonly />
           </div>
         </div>
 
@@ -221,14 +223,14 @@
         }
         <div class="row g-3">
           <div class="col-md-6">
-            <label class="form-label">ESTADO @if (estadoBloqueadoPorCertificado()) { <span class="text-muted">🔒</span> }</label>
-            <select class="form-select" [(ngModel)]="formEditar.estado" name="estado" [disabled]="estadoBloqueadoPorCertificado() || verificandoCertificado()">
+            <label for="catequista-catequesis-estado" class="form-label">ESTADO @if (estadoBloqueadoPorCertificado()) { <span class="text-muted">🔒</span> }</label>
+            <select id="catequista-catequesis-estado" class="form-select" [(ngModel)]="formEditar.estado" name="estado" [disabled]="estadoBloqueadoPorCertificado() || verificandoCertificado()">
               @for (e of estados; track e) { <option [value]="e">{{ e }}</option> }
             </select>
           </div>
           <div class="col-12">
-            <label class="form-label">NOTA (opcional)</label>
-            <input type="text" class="form-control" [(ngModel)]="formEditar.nota" name="nota" placeholder="Nota sobre el cambio de estado" />
+            <label for="catequista-catequesis-nota" class="form-label">NOTA (opcional)</label>
+            <input id="catequista-catequesis-nota" type="text" class="form-control" [(ngModel)]="formEditar.nota" name="nota" placeholder="Nota sobre el cambio de estado" />
           </div>
         </div>
 

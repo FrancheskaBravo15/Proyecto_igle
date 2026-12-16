@@ -85,29 +85,29 @@
         }
 
         <div class="mb-3">
-          <label class="form-label">Capilla</label>
-          <select class="form-select" [(ngModel)]="nueva.id_capilla" name="capilla">
+          <label for="sacerdote-eucaristias-capilla" class="form-label">Capilla</label>
+          <select id="sacerdote-eucaristias-capilla" class="form-select" [(ngModel)]="nueva.id_capilla" name="capilla">
             <option [ngValue]="undefined">Seleccionar capilla</option>
             @for (c of capillas(); track c.id_capilla) { <option [ngValue]="c.id_capilla">{{ c.nombre }}</option> }
           </select>
         </div>
 
         <div class="mb-3">
-          <label class="form-label">Fecha</label>
-          <input type="date" class="form-control" [ngModel]="nueva.fecha" (ngModelChange)="onFechaChange($event)" name="fecha" />
+          <label for="sacerdote-eucaristias-fecha" class="form-label">Fecha</label>
+          <input id="sacerdote-eucaristias-fecha" type="date" class="form-control" [ngModel]="nueva.fecha" (ngModelChange)="onFechaChange($event)" name="fecha" />
         </div>
 
         <div class="row g-3">
           <div class="col-md-6">
-            <label class="form-label">H. Inicio</label>
-            <select class="form-select" [ngModel]="nueva.hora_inicio" (ngModelChange)="onHoraInicioChange($event)" name="hInicio">
+            <label for="sacerdote-eucaristias-hinicio" class="form-label">H. Inicio</label>
+            <select id="sacerdote-eucaristias-hinicio" class="form-select" [ngModel]="nueva.hora_inicio" (ngModelChange)="onHoraInicioChange($event)" name="hInicio">
               <option [ngValue]="undefined">Seleccionar</option>
               @for (h of opcionesHora; track h) { <option [value]="h">{{ h }}</option> }
             </select>
           </div>
           <div class="col-md-6">
-            <label class="form-label">H. Fin</label>
-            <select class="form-select" [(ngModel)]="nueva.hora_fin" name="hFin">
+            <label for="sacerdote-eucaristias-hfin" class="form-label">H. Fin</label>
+            <select id="sacerdote-eucaristias-hfin" class="form-select" [(ngModel)]="nueva.hora_fin" name="hFin">
               <option [ngValue]="undefined">Seleccionar</option>
               @for (h of opcionesHora; track h) { <option [value]="h">{{ h }}</option> }
             </select>
@@ -115,8 +115,8 @@
         </div>
 
         <div class="mb-3 mt-3">
-          <label class="form-label">Estado</label>
-          <select class="form-select" [(ngModel)]="nueva.estado" name="estado">
+          <label for="sacerdote-eucaristias-estado" class="form-label">Estado</label>
+          <select id="sacerdote-eucaristias-estado" class="form-select" [(ngModel)]="nueva.estado" name="estado">
             @for (e of estadosEdicion; track e) { <option [value]="e">{{ e }}</option> }
           </select>
         </div>

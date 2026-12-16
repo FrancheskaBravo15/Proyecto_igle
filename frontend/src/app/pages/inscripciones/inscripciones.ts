@@ -290,7 +290,7 @@ export class InscripcionesComponent {
 
   buscarRepresentanteBautizo() {
     const cedula = this.bautizoForm.controls.cedulaRep.value?.trim() ?? '';
-    this.buscarYAutocompletar(
+    void this.buscarYAutocompletar(
       cedula, this.bautizoBusqueda, this.bautizoRepresentanteEnSistema,
       (nombres, apellidos) => this.bautizoForm.patchValue({ nombreRep: `${nombres} ${apellidos}` }),
       () => this.bautizoForm.patchValue({ nombreRep: '' })

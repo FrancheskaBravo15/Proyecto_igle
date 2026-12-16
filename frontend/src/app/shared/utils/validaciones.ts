@@ -75,8 +75,8 @@ export function montoPositivoValidator(): ValidatorFn {
   return (control: AbstractControl): ValidationErrors | null => {
     const valor = control.value;
     if (valor === null || valor === undefined || valor === '') return null;
-    const num = typeof valor === 'number' ? valor : parseFloat(String(valor).replace(',', '.'));
-    if (isNaN(num) || num <= 0) return { montoInvalido: true };
+    const num = typeof valor === 'number' ? valor : Number.parseFloat(String(valor).replace(',', '.'));
+    if (Number.isNaN(num) || num <= 0) return { montoInvalido: true };
     if (!/^\d+(\.\d{1,2})?$/.test(num.toString())) return { montoInvalido: true };
     return null;
   };
@@ -86,8 +86,8 @@ export function montoMinimoValidator(minimo: number): ValidatorFn {
   return (control: AbstractControl): ValidationErrors | null => {
     const valor = control.value;
     if (valor === null || valor === undefined || valor === '') return null;
-    const num = typeof valor === 'number' ? valor : parseFloat(String(valor).replace(',', '.'));
-    if (isNaN(num)) return null;
+    const num = typeof valor === 'number' ? valor : Number.parseFloat(String(valor).replace(',', '.'));
+    if (Number.isNaN(num)) return null;
     return num >= minimo ? null : { montoMinimo: { minimo } };
   };
 }

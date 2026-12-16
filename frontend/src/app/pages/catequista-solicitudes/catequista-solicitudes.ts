@@ -63,7 +63,7 @@ export class CatequistaSolicitudesComponent implements OnInit {
 
   private refrescar() {
     this.cargar(false);
-    this.cargarTerceros(false);
+    void this.cargarTerceros(false);
   }
 
   constructor() {
@@ -72,7 +72,7 @@ export class CatequistaSolicitudesComponent implements OnInit {
 
   ngOnInit() {
     this.cargar();
-    this.cargarTerceros();
+    void this.cargarTerceros();
   }
 
   private cargar(mostrarError = true) {
@@ -168,7 +168,7 @@ export class CatequistaSolicitudesComponent implements OnInit {
 
       this.procesandoTercero.set(null);
       this.mensajeExito.set('Solicitud aprobada: el inscrito ya está disponible en Mi Catequesis.');
-      this.cargarTerceros();
+      await this.cargarTerceros();
     } catch (error: any) {
       this.procesandoTercero.set(null);
       this.mensajeError.set(error?.error?.mensaje ?? 'No se pudo aprobar la solicitud.');
@@ -196,7 +196,7 @@ export class CatequistaSolicitudesComponent implements OnInit {
       next: () => {
         this.procesandoTercero.set(null);
         this.mensajeExito.set('Solicitud rechazada correctamente.');
-        this.cargarTerceros();
+        void this.cargarTerceros();
       },
       error: (error) => {
         this.procesandoTercero.set(null);

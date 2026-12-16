@@ -12,24 +12,24 @@
         <form [formGroup]="form" (ngSubmit)="registrar()">
           <div class="row g-3">
             <div class="col-md-6">
-              <label class="form-label">Nombres</label>
-              <input type="text" class="form-control" formControlName="nombres" placeholder="Ej. Jocelyn María" />
+              <label for="register-modal-nombres" class="form-label">Nombres</label>
+              <input id="register-modal-nombres" type="text" class="form-control" formControlName="nombres" placeholder="Ej. Jocelyn María" />
               @if (form.controls.nombres.invalid && form.controls.nombres.touched) {
                 <div class="text-danger small mt-1">{{ mensajeDeError(form.controls.nombres.errors) }}</div>
               }
             </div>
 
             <div class="col-md-6">
-              <label class="form-label">Apellidos</label>
-              <input type="text" class="form-control" formControlName="apellidos" placeholder="Ej. Gómez de la Cruz" />
+              <label for="register-modal-apellidos" class="form-label">Apellidos</label>
+              <input id="register-modal-apellidos" type="text" class="form-control" formControlName="apellidos" placeholder="Ej. Gómez de la Cruz" />
               @if (form.controls.apellidos.invalid && form.controls.apellidos.touched) {
                 <div class="text-danger small mt-1">{{ mensajeDeError(form.controls.apellidos.errors) }}</div>
               }
             </div>
 
             <div class="col-md-6">
-              <label class="form-label">Cédula</label>
-              <input type="text" class="form-control" formControlName="cedula" placeholder="Ej. 0751009820" maxlength="10" />
+              <label for="register-modal-cedula" class="form-label">Cédula</label>
+              <input id="register-modal-cedula" type="text" class="form-control" formControlName="cedula" placeholder="Ej. 0751009820" maxlength="10" />
               @if (form.controls.cedula.invalid && form.controls.cedula.touched) {
                 <div class="text-danger small mt-1">{{ mensajeDeError(form.controls.cedula.errors) }}</div>
               } @else if (personaEncontrada()) {
@@ -40,18 +40,18 @@
             </div>
 
             <div class="col-md-6">
-              <label class="form-label">Email</label>
-              <input type="email" class="form-control" formControlName="email" placeholder="correo@ejemplo.com" />
+              <label for="register-modal-email" class="form-label">Email</label>
+              <input id="register-modal-email" type="email" class="form-control" formControlName="email" placeholder="correo@ejemplo.com" />
               @if (form.controls.email.invalid && form.controls.email.touched) {
                 <div class="text-danger small mt-1">{{ mensajeDeError(form.controls.email.errors) }}</div>
               }
             </div>
 
             <div class="col-md-6">
-              <label class="form-label">Teléfono</label>
+              <label for="register-modal-telefono" class="form-label">Teléfono</label>
               <div class="input-group">
                 <span class="input-group-text">🇪🇨 +593</span>
-                <input type="tel" class="form-control" formControlName="telefono" placeholder="0999999999" maxlength="10" />
+                <input id="register-modal-telefono" type="tel" class="form-control" formControlName="telefono" placeholder="0999999999" maxlength="10" />
               </div>
               @if (form.controls.telefono.invalid && form.controls.telefono.touched) {
                 <div class="text-danger small mt-1">{{ mensajeDeError(form.controls.telefono.errors) }}</div>
@@ -59,9 +59,9 @@
             </div>
 
             <div class="col-md-6">
-              <label class="form-label">Contraseña <span class="text-danger">*</span></label>
+              <label for="register-modal-password" class="form-label">Contraseña <span class="text-danger">*</span></label>
               <div class="input-group">
-                <input
+                <input id="register-modal-password"
                   [type]="showPassword ? 'text' : 'password'"
                   class="form-control"
                   formControlName="password"
@@ -88,9 +88,9 @@
             </div>
 
             <div class="col-md-6">
-              <label class="form-label">Confirmar contraseña</label>
+              <label for="register-modal-confirmpassword" class="form-label">Confirmar contraseña</label>
               <div class="input-group">
-                <input
+                <input id="register-modal-confirmpassword"
                   [type]="showConfirmPassword ? 'text' : 'password'"
                   class="form-control"
                   formControlName="confirmPassword"
@@ -118,8 +118,8 @@
           </div>
 
           <div class="mt-3">
-            <label class="form-label">Capilla</label>
-            <select class="form-select" formControlName="idCapilla">
+            <label for="register-modal-idcapilla" class="form-label">Capilla</label>
+            <select id="register-modal-idcapilla" class="form-select" formControlName="idCapilla">
               @for (c of capillas(); track c.id_capilla) {
                 <option [ngValue]="c.id_capilla">{{ c.nombre }}</option>
               }

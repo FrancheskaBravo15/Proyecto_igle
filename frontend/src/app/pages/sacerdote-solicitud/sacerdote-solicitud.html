@@ -94,50 +94,50 @@
             <div class="text-uppercase text-muted small fw-bold mb-2">Datos del solicitante</div>
             <div class="row g-3">
                 <div class="col-md-6">
-                    <label class="form-label">Nombres</label>
-                    <input type="text" class="form-control" [value]="solicitudSeleccionada.solicitante_nombres" readonly />
+                    <label for="sacerdote-solicitud-nombres" class="form-label">Nombres</label>
+                    <input id="sacerdote-solicitud-nombres" type="text" class="form-control" [value]="solicitudSeleccionada.solicitante_nombres" readonly />
                 </div>
                 <div class="col-md-6">
-                    <label class="form-label">Apellidos</label>
-                    <input type="text" class="form-control" [value]="solicitudSeleccionada.solicitante_apellidos" readonly />
+                    <label for="sacerdote-solicitud-apellidos" class="form-label">Apellidos</label>
+                    <input id="sacerdote-solicitud-apellidos" type="text" class="form-control" [value]="solicitudSeleccionada.solicitante_apellidos" readonly />
                 </div>
             </div>
             <div class="mb-3 mt-3">
-                <label class="form-label">Capilla</label>
-                <input type="text" class="form-control" [value]="solicitudSeleccionada.capilla_nombre" readonly />
+                <label for="sacerdote-solicitud-capilla" class="form-label">Capilla</label>
+                <input id="sacerdote-solicitud-capilla" type="text" class="form-control" [value]="solicitudSeleccionada.capilla_nombre" readonly />
             </div>
 
             <div class="text-uppercase text-muted small fw-bold mb-2 mt-3">Datos del bautizando</div>
             <div class="row g-3">
                 <div class="col-md-6">
-                    <label class="form-label">Nombres</label>
-                    <input type="text" class="form-control" [value]="beneficiarioPorRol('Bautizando')?.nombres" readonly />
+                    <label for="sacerdote-solicitud-nombres-2" class="form-label">Nombres</label>
+                    <input id="sacerdote-solicitud-nombres-2" type="text" class="form-control" [value]="beneficiarioPorRol('Bautizando')?.nombres" readonly />
                 </div>
                 <div class="col-md-6">
-                    <label class="form-label">Cédula</label>
-                    <input type="text" class="form-control" [value]="beneficiarioPorRol('Bautizando')?.cedula" readonly />
+                    <label for="sacerdote-solicitud-cedula" class="form-label">Cédula</label>
+                    <input id="sacerdote-solicitud-cedula" type="text" class="form-control" [value]="beneficiarioPorRol('Bautizando')?.cedula" readonly />
                 </div>
             </div>
 
             <div class="text-uppercase text-muted small fw-bold mb-2 mt-3">Asignación</div>
             <div [formGroup]="asignacionForm">
                 <div class="mb-3">
-                    <label class="form-label">Fecha de bautismo</label>
-                    <input type="date" class="form-control" formControlName="fecha" /> @if (asignacionForm.controls.fecha.invalid && asignacionForm.controls.fecha.touched) {
+                    <label for="sacerdote-solicitud-fecha" class="form-label">Fecha de bautismo</label>
+                    <input id="sacerdote-solicitud-fecha" type="date" class="form-control" formControlName="fecha" /> @if (asignacionForm.controls.fecha.invalid && asignacionForm.controls.fecha.touched) {
                     <div class="text-danger small mt-1">{{ mensajeDeError(asignacionForm.controls.fecha.errors) }}</div>
                     }
                 </div>
                 <div class="row g-3">
                     <div class="col-md-6">
-                        <label class="form-label">Hora inicio</label>
-                        <select class="form-select" formControlName="hInicio">
+                        <label for="sacerdote-solicitud-hinicio" class="form-label">Hora inicio</label>
+                        <select id="sacerdote-solicitud-hinicio" class="form-select" formControlName="hInicio">
                 <option [ngValue]="''">Seleccionar</option>
                 @for (h of opcionesHora; track h) { <option [value]="h">{{ h }}</option> }
               </select>
                     </div>
                     <div class="col-md-6">
-                        <label class="form-label">Hora fin</label>
-                        <select class="form-select" formControlName="hFin">
+                        <label for="sacerdote-solicitud-hfin" class="form-label">Hora fin</label>
+                        <select id="sacerdote-solicitud-hfin" class="form-select" formControlName="hFin">
                 <option [ngValue]="''">Seleccionar</option>
                 @for (h of opcionesHora; track h) { <option [value]="h">{{ h }}</option> }
               </select>
@@ -169,60 +169,60 @@
             <div class="text-uppercase text-muted small fw-bold mb-2">Datos del solicitante</div>
             <div class="row g-3">
                 <div class="col-md-6">
-                    <label class="form-label">Nombres</label>
-                    <input type="text" class="form-control" [value]="solicitudSeleccionada.solicitante_nombres" readonly />
+                    <label for="sacerdote-solicitud-nombres-3" class="form-label">Nombres</label>
+                    <input id="sacerdote-solicitud-nombres-3" type="text" class="form-control" [value]="solicitudSeleccionada.solicitante_nombres" readonly />
                 </div>
                 <div class="col-md-6">
-                    <label class="form-label">Apellidos</label>
-                    <input type="text" class="form-control" [value]="solicitudSeleccionada.solicitante_apellidos" readonly />
+                    <label for="sacerdote-solicitud-apellidos-2" class="form-label">Apellidos</label>
+                    <input id="sacerdote-solicitud-apellidos-2" type="text" class="form-control" [value]="solicitudSeleccionada.solicitante_apellidos" readonly />
                 </div>
             </div>
             <div class="mb-3 mt-3">
-                <label class="form-label">Capilla</label>
-                <input type="text" class="form-control" [value]="solicitudSeleccionada.capilla_nombre" readonly />
+                <label for="sacerdote-solicitud-capilla-2" class="form-label">Capilla</label>
+                <input id="sacerdote-solicitud-capilla-2" type="text" class="form-control" [value]="solicitudSeleccionada.capilla_nombre" readonly />
             </div>
 
             <div class="text-uppercase text-muted small fw-bold mb-2 mt-3">Cónyuges</div>
             <div class="row g-3">
                 <div class="col-md-6">
-                    <label class="form-label">Cónyuge 1</label>
-                    <input type="text" class="form-control" [value]="beneficiarioPorRol('Conyuge', 0)?.nombres" readonly />
+                    <label for="sacerdote-solicitud-conyuge-1" class="form-label">Cónyuge 1</label>
+                    <input id="sacerdote-solicitud-conyuge-1" type="text" class="form-control" [value]="beneficiarioPorRol('Conyuge', 0)?.nombres" readonly />
                 </div>
                 <div class="col-md-6">
-                    <label class="form-label">Cédula</label>
-                    <input type="text" class="form-control" [value]="beneficiarioPorRol('Conyuge', 0)?.cedula" readonly />
+                    <label for="sacerdote-solicitud-cedula-2" class="form-label">Cédula</label>
+                    <input id="sacerdote-solicitud-cedula-2" type="text" class="form-control" [value]="beneficiarioPorRol('Conyuge', 0)?.cedula" readonly />
                 </div>
             </div>
             <div class="row g-3 mt-1">
                 <div class="col-md-6">
-                    <label class="form-label">Cónyuge 2</label>
-                    <input type="text" class="form-control" [value]="beneficiarioPorRol('Conyuge', 1)?.nombres" readonly />
+                    <label for="sacerdote-solicitud-conyuge-2" class="form-label">Cónyuge 2</label>
+                    <input id="sacerdote-solicitud-conyuge-2" type="text" class="form-control" [value]="beneficiarioPorRol('Conyuge', 1)?.nombres" readonly />
                 </div>
                 <div class="col-md-6">
-                    <label class="form-label">Cédula</label>
-                    <input type="text" class="form-control" [value]="beneficiarioPorRol('Conyuge', 1)?.cedula" readonly />
+                    <label for="sacerdote-solicitud-cedula-3" class="form-label">Cédula</label>
+                    <input id="sacerdote-solicitud-cedula-3" type="text" class="form-control" [value]="beneficiarioPorRol('Conyuge', 1)?.cedula" readonly />
                 </div>
             </div>
 
             <div class="text-uppercase text-muted small fw-bold mb-2 mt-3">Asignación</div>
             <div [formGroup]="asignacionForm">
                 <div class="mb-3">
-                    <label class="form-label">Fecha del matrimonio</label>
-                    <input type="date" class="form-control" formControlName="fecha" /> @if (asignacionForm.controls.fecha.invalid && asignacionForm.controls.fecha.touched) {
+                    <label for="sacerdote-solicitud-fecha-2" class="form-label">Fecha del matrimonio</label>
+                    <input id="sacerdote-solicitud-fecha-2" type="date" class="form-control" formControlName="fecha" /> @if (asignacionForm.controls.fecha.invalid && asignacionForm.controls.fecha.touched) {
                     <div class="text-danger small mt-1">{{ mensajeDeError(asignacionForm.controls.fecha.errors) }}</div>
                     }
                 </div>
                 <div class="row g-3">
                     <div class="col-md-6">
-                        <label class="form-label">Hora inicio</label>
-                        <select class="form-select" formControlName="hInicio">
+                        <label for="sacerdote-solicitud-hinicio-2" class="form-label">Hora inicio</label>
+                        <select id="sacerdote-solicitud-hinicio-2" class="form-select" formControlName="hInicio">
                 <option [ngValue]="''">Seleccionar</option>
                 @for (h of opcionesHora; track h) { <option [value]="h">{{ h }}</option> }
               </select>
                     </div>
                     <div class="col-md-6">
-                        <label class="form-label">Hora fin</label>
-                        <select class="form-select" formControlName="hFin">
+                        <label for="sacerdote-solicitud-hfin-2" class="form-label">Hora fin</label>
+                        <select id="sacerdote-solicitud-hfin-2" class="form-select" formControlName="hFin">
                 <option [ngValue]="''">Seleccionar</option>
                 @for (h of opcionesHora; track h) { <option [value]="h">{{ h }}</option> }
               </select>

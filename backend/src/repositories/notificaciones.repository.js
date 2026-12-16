@@ -16,7 +16,7 @@ export const contarPendientesRepository = async(idUsuario) => {
         `SELECT COUNT(*) AS pendientes FROM vista_notificaciones WHERE id_usuario = $1 AND leida = false`,
         [idUsuario]
     );
-    return parseInt(resultado.rows[0].pendientes, 10);
+    return Number.parseInt(resultado.rows[0].pendientes, 10);
 };
 
 export const crearNotificacionRepository = async(idUsuario, titulo, mensaje) => {

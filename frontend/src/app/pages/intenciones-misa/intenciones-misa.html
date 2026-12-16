@@ -12,9 +12,9 @@
         <!-- Row 1: Cédula + Nombre Completo -->
         <div class="row g-3">
           <div class="col-md-6">
-            <label class="form-label">CÉDULA</label>
+            <label for="intenciones-misa-cedula" class="form-label">CÉDULA</label>
             <div class="input-group">
-              <input type="text" class="form-control" formControlName="cedula" placeholder="Ej. 0123456789" maxlength="10" readonly />
+              <input id="intenciones-misa-cedula" type="text" class="form-control" formControlName="cedula" placeholder="Ej. 0123456789" maxlength="10" readonly />
               <span class="input-group-text">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <circle cx="11" cy="11" r="8"/>
@@ -27,8 +27,8 @@
             }
           </div>
           <div class="col-md-6">
-            <label class="form-label">NOMBRE COMPLETO</label>
-            <input type="text" class="form-control" formControlName="nombreCompleto" placeholder="Ej. Francheska Milenka Bravo Hurel" readonly />
+            <label for="intenciones-misa-nombrecompleto" class="form-label">NOMBRE COMPLETO</label>
+            <input id="intenciones-misa-nombrecompleto" type="text" class="form-control" formControlName="nombreCompleto" placeholder="Ej. Francheska Milenka Bravo Hurel" readonly />
             @if (form.controls.nombreCompleto.invalid && form.controls.nombreCompleto.touched) {
               <div class="text-danger small mt-1">{{ mensajeDeError(form.controls.nombreCompleto.errors) }}</div>
             }
@@ -37,8 +37,8 @@
 
         <!-- Row 2: Nombre de persona a mencionar -->
         <div class="mb-3 mt-3">
-          <label class="form-label">NOMBRE DE LA PERSONA QUE DESEAN MENCIONAR</label>
-          <input type="text" class="form-control" formControlName="nombreMencionar" placeholder="Nombre completo de la persona" />
+          <label for="intenciones-misa-nombremencionar" class="form-label">NOMBRE DE LA PERSONA QUE DESEAN MENCIONAR</label>
+          <input id="intenciones-misa-nombremencionar" type="text" class="form-control" formControlName="nombreMencionar" placeholder="Nombre completo de la persona" />
           @if (form.controls.nombreMencionar.invalid && form.controls.nombreMencionar.touched) {
             <div class="text-danger small mt-1">{{ mensajeDeError(form.controls.nombreMencionar.errors) }}</div>
           }
@@ -47,16 +47,16 @@
         <!-- Row 3: Tipo de Intención + Fechas -->
         <div class="row g-3">
           <div class="col-md-6">
-            <label class="form-label">TIPO DE INTENCIÓN</label>
-            <select class="form-select" formControlName="tipoIntencion">
+            <label for="intenciones-misa-tipointencion" class="form-label">TIPO DE INTENCIÓN</label>
+            <select id="intenciones-misa-tipointencion" class="form-select" formControlName="tipoIntencion">
               @for (t of tiposIntencion; track t) {
                 <option [value]="t">{{ t }}</option>
               }
             </select>
           </div>
           <div class="col-md-6">
-            <label class="form-label">FECHA DESEADA</label>
-            <input type="date" class="form-control" formControlName="fechaDisponible" />
+            <label for="intenciones-misa-fechadisponible" class="form-label">FECHA DESEADA</label>
+            <input id="intenciones-misa-fechadisponible" type="date" class="form-control" formControlName="fechaDisponible" />
             @if (form.controls.fechaDisponible.invalid && form.controls.fechaDisponible.touched) {
               <div class="text-danger small mt-1">{{ mensajeDeError(form.controls.fechaDisponible.errors) }}</div>
             }
