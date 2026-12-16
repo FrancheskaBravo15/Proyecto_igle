@@ -56,11 +56,13 @@
               <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
             </svg>
           </span>
-          <input type="text" class="form-control" [(ngModel)]="busqueda" placeholder="Buscar por nombre o cédula..." />
+          <label class="visually-hidden" for="sacerdote-catequesis-busqueda">Buscar por nombre o cédula</label>
+          <input id="sacerdote-catequesis-busqueda" type="text" class="form-control" [(ngModel)]="busqueda" placeholder="Buscar por nombre o cédula..." />
         </div>
       </div>
       <div class="col-md-4">
-        <select [(ngModel)]="filtroCapilla" class="form-select">
+        <label class="visually-hidden" for="sacerdote-catequesis-filtro-capilla">Filtrar por capilla</label>
+        <select id="sacerdote-catequesis-filtro-capilla" [(ngModel)]="filtroCapilla" class="form-select">
           <option [ngValue]="''">Todas las capillas</option>
           @for (c of capillas(); track c.id_capilla) { <option [ngValue]="c.id_capilla">{{ c.nombre }}</option> }
         </select>
@@ -226,11 +228,13 @@
                   <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
                 </svg>
               </span>
-              <input type="text" class="form-control" [(ngModel)]="busquedaEmitidos" placeholder="Buscar por nombre o cédula..." />
+              <label class="visually-hidden" for="sacerdote-catequesis-busqueda-emitidos">Buscar por nombre o cédula</label>
+              <input id="sacerdote-catequesis-busqueda-emitidos" type="text" class="form-control" [(ngModel)]="busquedaEmitidos" placeholder="Buscar por nombre o cédula..." />
             </div>
           </div>
           <div class="col-md-4">
-            <select [(ngModel)]="filtroCapillaEmitidos" class="form-select">
+            <label class="visually-hidden" for="sacerdote-catequesis-filtro-capilla-emitidos">Filtrar por capilla</label>
+            <select id="sacerdote-catequesis-filtro-capilla-emitidos" [(ngModel)]="filtroCapillaEmitidos" class="form-select">
               <option [ngValue]="''">Todas las capillas</option>
               @for (c of capillas(); track c.id_capilla) { <option [ngValue]="c.id_capilla">{{ c.nombre }}</option> }
             </select>
@@ -287,16 +291,16 @@
         }
 
         <div class="mb-3">
-          <label class="form-label">Nivel</label>
-          <select class="form-select" [ngModel]="nueva.nivel" (ngModelChange)="onNivelChange($event)" name="nivel">
+          <label for="sacerdote-catequesis-nivel" class="form-label">Nivel</label>
+          <select id="sacerdote-catequesis-nivel" class="form-select" [ngModel]="nueva.nivel" (ngModelChange)="onNivelChange($event)" name="nivel">
             @for (n of niveles; track n) { <option [value]="n">{{ n }}</option> }
           </select>
         </div>
 
         <div class="mb-3">
-          <label class="form-label">Cédula</label>
+          <label for="sacerdote-catequesis-cedula" class="form-label">Cédula</label>
           <div class="input-group">
-            <input type="text" class="form-control" [ngModel]="nueva.cedula" (ngModelChange)="onCedulaChange($event)" name="cedula" placeholder="0000000000" maxlength="10" inputmode="numeric" />
+            <input id="sacerdote-catequesis-cedula" type="text" class="form-control" [ngModel]="nueva.cedula" (ngModelChange)="onCedulaChange($event)" name="cedula" placeholder="0000000000" maxlength="10" inputmode="numeric" />
             <button type="button" class="btn btn-outline-secondary" [disabled]="buscandoCedula()" (click)="buscarPorCedula()" title="Buscar por cédula">
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             </button>
@@ -308,18 +312,18 @@
 
         <div class="row g-3">
           <div class="col-md-6">
-            <label class="form-label">Nombres</label>
-            <input type="text" class="form-control" [(ngModel)]="nueva.nombres" [attr.readonly]="personaEnSistema() ? '' : null" name="nombres" placeholder="Nombres de la persona a inscribir" />
+            <label for="sacerdote-catequesis-nombres" class="form-label">Nombres</label>
+            <input id="sacerdote-catequesis-nombres" type="text" class="form-control" [(ngModel)]="nueva.nombres" [attr.readonly]="personaEnSistema() ? '' : null" name="nombres" placeholder="Nombres de la persona a inscribir" />
           </div>
           <div class="col-md-6">
-            <label class="form-label">Apellidos</label>
-            <input type="text" class="form-control" [(ngModel)]="nuevaApellidos" [attr.readonly]="personaEnSistema() ? '' : null" name="apellidos" placeholder="Apellidos de la persona a inscribir" />
+            <label for="sacerdote-catequesis-apellidos" class="form-label">Apellidos</label>
+            <input id="sacerdote-catequesis-apellidos" type="text" class="form-control" [(ngModel)]="nuevaApellidos" [attr.readonly]="personaEnSistema() ? '' : null" name="apellidos" placeholder="Apellidos de la persona a inscribir" />
           </div>
         </div>
 
         <div class="mb-3 mt-3">
-          <label class="form-label">Capilla</label>
-          <select class="form-select" [(ngModel)]="nueva.id_capilla" name="capilla">
+          <label for="sacerdote-catequesis-capilla" class="form-label">Capilla</label>
+          <select id="sacerdote-catequesis-capilla" class="form-select" [(ngModel)]="nueva.id_capilla" name="capilla">
             <option [ngValue]="undefined">Seleccionar capilla</option>
             @for (c of capillas(); track c.id_capilla) { <option [ngValue]="c.id_capilla">{{ c.nombre }}</option> }
           </select>
@@ -327,21 +331,21 @@
 
         <div class="row g-3">
           <div class="col-md-6">
-            <label class="form-label">Fecha de inscripción</label>
-            <input type="date" class="form-control" [(ngModel)]="nueva.fecha_inscripcion" name="fecha_inscripcion" />
+            <label for="sacerdote-catequesis-fecha-inscripcion" class="form-label">Fecha de inscripción</label>
+            <input id="sacerdote-catequesis-fecha-inscripcion" type="date" class="form-control" [(ngModel)]="nueva.fecha_inscripcion" name="fecha_inscripcion" />
           </div>
           <div class="col-md-6">
-            <label class="form-label">Monto</label>
-            <input type="number" class="form-control" [(ngModel)]="nueva.monto" name="monto" min="0" step="0.01" />
+            <label for="sacerdote-catequesis-monto" class="form-label">Monto</label>
+            <input id="sacerdote-catequesis-monto" type="number" class="form-control" [(ngModel)]="nueva.monto" name="monto" min="0" step="0.01" />
           </div>
         </div>
 
         @if (!certificadoValidado()) {
           <div class="mb-3 mt-3">
-            <label class="form-label">Certificado prerrequisito (foto o PDF)</label>
+            <label for="sacerdote-catequesis-certificado-prerrequisito-foto-o" class="form-label">Certificado prerrequisito (foto o PDF)</label>
             <div>
-              <label class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 mb-1">
-                <input type="file" hidden accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelect($event, 'certificadoNuevoArchivo')" />
+              <label for="sacerdote-catequesis-certificado-prerrequisito-foto-o" class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 mb-1">
+                <input id="sacerdote-catequesis-certificado-prerrequisito-foto-o" type="file" hidden accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelect($event, 'certificadoNuevoArchivo')" />
                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                 {{ certificadoNuevoArchivo.nombre() || 'Subir certificado' }}
               </label>
@@ -353,10 +357,10 @@
         }
 
         <div class="mb-3 mt-3">
-          <label class="form-label">Comprobante de pago (foto o PDF)</label>
+          <label for="sacerdote-catequesis-comprobante-de-pago-foto" class="form-label">Comprobante de pago (foto o PDF)</label>
           <div>
-            <label class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 mb-1">
-              <input type="file" hidden accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelect($event, 'comprobanteArchivo')" />
+            <label for="sacerdote-catequesis-comprobante-de-pago-foto" class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 mb-1">
+              <input id="sacerdote-catequesis-comprobante-de-pago-foto" type="file" hidden accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelect($event, 'comprobanteArchivo')" />
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
               {{ comprobanteArchivo.nombre() || 'Subir comprobante' }}
             </label>
@@ -387,23 +391,23 @@
         }
 
         <div class="mb-3">
-          <label class="form-label">Catequista asignado</label>
-          <select class="form-select" [(ngModel)]="edicion.id_catequista" name="id_catequista">
+          <label for="sacerdote-catequesis-id-catequista" class="form-label">Catequista asignado</label>
+          <select id="sacerdote-catequesis-id-catequista" class="form-select" [(ngModel)]="edicion.id_catequista" name="id_catequista">
             <option [ngValue]="''">Sin asignar</option>
             @for (c of catequistas(); track c.id_usuario) { <option [ngValue]="c.id_usuario">{{ c.nombres }} {{ c.apellidos }}</option> }
           </select>
         </div>
 
         <div class="mb-3">
-          <label class="form-label">Estado</label>
-          <select class="form-select" [(ngModel)]="edicion.estado" name="estado">
+          <label for="sacerdote-catequesis-estado" class="form-label">Estado</label>
+          <select id="sacerdote-catequesis-estado" class="form-select" [(ngModel)]="edicion.estado" name="estado">
             @for (e of estados; track e) { <option [value]="e">{{ e }}</option> }
           </select>
         </div>
 
         <div class="mb-3">
-          <label class="form-label">Nota</label>
-          <input type="text" class="form-control" [(ngModel)]="edicion.nota" name="nota" placeholder="Nota opcional" />
+          <label for="sacerdote-catequesis-nota" class="form-label">Nota</label>
+          <input id="sacerdote-catequesis-nota" type="text" class="form-control" [(ngModel)]="edicion.nota" name="nota" placeholder="Nota opcional" />
         </div>
 
         <div class="d-flex justify-content-end gap-2 mt-4">

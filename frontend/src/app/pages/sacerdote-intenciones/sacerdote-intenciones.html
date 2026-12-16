@@ -115,8 +115,8 @@
         </p>
 
         <div class="mb-3">
-          <label class="form-label">Misa (Eucaristía)</label>
-          <select class="form-select" [(ngModel)]="idEucaristiaElegida" name="idEucaristia">
+          <label for="sacerdote-intenciones-ideucaristia" class="form-label">Misa (Eucaristía)</label>
+          <select id="sacerdote-intenciones-ideucaristia" class="form-select" [(ngModel)]="idEucaristiaElegida" name="idEucaristia">
             <option [ngValue]="''">Seleccionar misa</option>
             @for (m of misasDisponibles; track m.id_eucaristia) {
               <option [ngValue]="m.id_eucaristia">{{ m.capilla_nombre }} · {{ m.fecha.slice(0,10) }} {{ m.hora_inicio.slice(0,5) }}</option>

@@ -81,13 +81,13 @@
         }
 
         <div class="mb-3">
-          <label class="form-label">Nombre</label>
-          <input type="text" class="form-control" [(ngModel)]="nombreEditado" name="nombre" />
+          <label for="tesorero-fondos-nombre" class="form-label">Nombre</label>
+          <input id="tesorero-fondos-nombre" type="text" class="form-control" [(ngModel)]="nombreEditado" name="nombre" />
         </div>
 
         <div class="mb-3">
-          <label class="form-label">Descripción</label>
-          <input type="text" class="form-control" [(ngModel)]="descripcionEditada" name="descripcion" placeholder="Descripción (opcional)" />
+          <label for="tesorero-fondos-descripcion" class="form-label">Descripción</label>
+          <input id="tesorero-fondos-descripcion" type="text" class="form-control" [(ngModel)]="descripcionEditada" name="descripcion" placeholder="Descripción (opcional)" />
         </div>
 
         <div class="d-flex justify-content-end gap-2 mt-4">
@@ -111,50 +111,50 @@
         }
 
         <div class="mb-3">
-          <label class="form-label">Tipo</label>
-          <select class="form-select" [(ngModel)]="nuevoMov.tipo" name="movTipo" (ngModelChange)="onTipoMovChange()">
+          <label for="tesorero-fondos-movtipo" class="form-label">Tipo</label>
+          <select id="tesorero-fondos-movtipo" class="form-select" [(ngModel)]="nuevoMov.tipo" name="movTipo" (ngModelChange)="onTipoMovChange()">
             @for (t of tiposMov; track t) { <option [value]="t">{{ t }}</option> }
           </select>
         </div>
 
         <div class="mb-3">
-          <label class="form-label">Fondo destino</label>
-          <select class="form-select" [(ngModel)]="nuevoMov.id_fondo" name="movFondo">
+          <label for="tesorero-fondos-movfondo" class="form-label">Fondo destino</label>
+          <select id="tesorero-fondos-movfondo" class="form-select" [(ngModel)]="nuevoMov.id_fondo" name="movFondo">
             @for (f of fondosEditables; track f.id_fondo) { <option [ngValue]="f.id_fondo">{{ f.nombre }}</option> }
           </select>
         </div>
 
         <div class="mb-3">
-          <label class="form-label">Categoría</label>
-          <select class="form-select" [(ngModel)]="nuevoMov.categoria" name="movCategoria">
+          <label for="tesorero-fondos-movcategoria" class="form-label">Categoría</label>
+          <select id="tesorero-fondos-movcategoria" class="form-select" [(ngModel)]="nuevoMov.categoria" name="movCategoria">
             <option value="">Sin categoría</option>
             @for (c of categoriasMov; track c) { <option [value]="c">{{ c }}</option> }
           </select>
         </div>
 
         <div class="mb-3">
-          <label class="form-label">Descripción</label>
-          <input type="text" class="form-control" [(ngModel)]="nuevoMov.descripcion" name="movDescripcion" />
+          <label for="tesorero-fondos-movdescripcion" class="form-label">Descripción</label>
+          <input id="tesorero-fondos-movdescripcion" type="text" class="form-control" [(ngModel)]="nuevoMov.descripcion" name="movDescripcion" />
         </div>
 
         <div class="row g-3">
           <div class="col-md-6">
             <div class="mb-3">
-              <label class="form-label">Monto</label>
-              <input type="number" min="0.01" step="0.01" class="form-control" [(ngModel)]="nuevoMov.monto" name="movMonto" />
+              <label for="tesorero-fondos-movmonto" class="form-label">Monto</label>
+              <input id="tesorero-fondos-movmonto" type="number" min="0.01" step="0.01" class="form-control" [(ngModel)]="nuevoMov.monto" name="movMonto" />
             </div>
           </div>
           <div class="col-md-6">
             <div class="mb-3">
-              <label class="form-label">Fecha</label>
-              <input type="date" class="form-control" [(ngModel)]="nuevoMov.fecha" name="movFecha" />
+              <label for="tesorero-fondos-movfecha" class="form-label">Fecha</label>
+              <input id="tesorero-fondos-movfecha" type="date" class="form-control" [(ngModel)]="nuevoMov.fecha" name="movFecha" />
             </div>
           </div>
         </div>
 
         <div class="mb-3">
-          <label class="form-label">Justificación</label>
-          <select class="form-select" [(ngModel)]="nuevoMov.justificacion" name="movJustificacion">
+          <label for="tesorero-fondos-movjustificacion" class="form-label">Justificación</label>
+          <select id="tesorero-fondos-movjustificacion" class="form-select" [(ngModel)]="nuevoMov.justificacion" name="movJustificacion">
             <option value="">Sin justificación</option>
             @for (j of justificacionesMov; track j) { <option [value]="j">{{ j }}</option> }
           </select>

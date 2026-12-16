@@ -107,30 +107,30 @@
         }
 
         <div class="mb-3">
-          <label class="form-label">Título</label>
-          <input type="text" class="form-control" [(ngModel)]="nueva.titulo" name="titulo" placeholder="Ej. Reunión de capilla — Julio 2025" />
+          <label for="coordinador-actas-titulo" class="form-label">Título</label>
+          <input id="coordinador-actas-titulo" type="text" class="form-control" [(ngModel)]="nueva.titulo" name="titulo" placeholder="Ej. Reunión de capilla — Julio 2025" />
         </div>
         <div class="row g-3 mb-3">
           <div class="col-md-6">
-            <label class="form-label">Fecha</label>
-            <input type="date" class="form-control" [(ngModel)]="nueva.fecha" name="fecha" />
+            <label for="coordinador-actas-fecha" class="form-label">Fecha</label>
+            <input id="coordinador-actas-fecha" type="date" class="form-control" [(ngModel)]="nueva.fecha" name="fecha" />
           </div>
           <div class="col-md-6">
-            <label class="form-label">N° asistentes</label>
-            <input type="number" class="form-control" [(ngModel)]="nueva.asistentes" name="asistentes" min="0" />
+            <label for="coordinador-actas-asistentes" class="form-label">N° asistentes</label>
+            <input id="coordinador-actas-asistentes" type="number" class="form-control" [(ngModel)]="nueva.asistentes" name="asistentes" min="0" />
           </div>
         </div>
         <div class="mb-3">
-          <label class="form-label">Lugar</label>
-          <input type="text" class="form-control" [(ngModel)]="nueva.lugar" name="lugar" />
+          <label for="coordinador-actas-lugar" class="form-label">Lugar</label>
+          <input id="coordinador-actas-lugar" type="text" class="form-control" [(ngModel)]="nueva.lugar" name="lugar" />
         </div>
         <div class="mb-3">
-          <label class="form-label">Próxima reunión</label>
-          <input type="date" class="form-control" [(ngModel)]="nueva.proxima_reunion" name="proximaReunion" />
+          <label for="coordinador-actas-proximareunion" class="form-label">Próxima reunión</label>
+          <input id="coordinador-actas-proximareunion" type="date" class="form-control" [(ngModel)]="nueva.proxima_reunion" name="proximaReunion" />
         </div>
         <div class="mb-3">
-          <label class="form-label">Descripción / Resumen</label>
-          <textarea class="form-control" [(ngModel)]="nueva.descripcion" name="descripcion" rows="3" placeholder="Resumen de los temas tratados..."></textarea>
+          <label for="coordinador-actas-descripcion" class="form-label">Descripción / Resumen</label>
+          <textarea id="coordinador-actas-descripcion" class="form-control" [(ngModel)]="nueva.descripcion" name="descripcion" rows="3" placeholder="Resumen de los temas tratados..."></textarea>
         </div>
         <div class="d-flex justify-content-end gap-2">
           <button type="button" class="btn btn-outline-secondary" (click)="showModal = false">Cancelar</button>

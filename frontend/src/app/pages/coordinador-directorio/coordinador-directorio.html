@@ -22,7 +22,8 @@
     <div class="card shadow-sm border-0">
       <div class="card-body">
         <div class="mb-3">
-          <input class="form-control" type="text" [(ngModel)]="busqueda" placeholder="Buscar por nombre, cédula o rol..." />
+          <label class="visually-hidden" for="coordinador-directorio-busqueda">Buscar por nombre, cédula o rol</label>
+          <input id="coordinador-directorio-busqueda" class="form-control" type="text" [(ngModel)]="busqueda" placeholder="Buscar por nombre, cédula o rol..." />
         </div>
 
         <div class="table-responsive">
@@ -82,12 +83,12 @@
         }
 
         <div class="mb-3">
-          <label class="form-label">Título</label>
-          <input type="text" class="form-control" [(ngModel)]="formNotificar.titulo" name="titulo" placeholder="Ej. Reunión de catequistas" />
+          <label for="coordinador-directorio-titulo" class="form-label">Título</label>
+          <input id="coordinador-directorio-titulo" type="text" class="form-control" [(ngModel)]="formNotificar.titulo" name="titulo" placeholder="Ej. Reunión de catequistas" />
         </div>
         <div class="mb-3">
-          <label class="form-label">Mensaje</label>
-          <textarea class="form-control" rows="4" [(ngModel)]="formNotificar.mensaje" name="mensaje" placeholder="Escribe el mensaje..."></textarea>
+          <label for="coordinador-directorio-mensaje" class="form-label">Mensaje</label>
+          <textarea id="coordinador-directorio-mensaje" class="form-control" rows="4" [(ngModel)]="formNotificar.mensaje" name="mensaje" placeholder="Escribe el mensaje..."></textarea>
         </div>
 
         <div class="d-flex justify-content-end gap-2 mt-4">

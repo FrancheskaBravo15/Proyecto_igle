@@ -23,15 +23,15 @@
       <form [formGroup]="form" (ngSubmit)="guardar()">
         <div class="row g-2">
           <div class="col-md-6">
-            <label class="form-label mb-1">Nombre</label>
-            <input type="text" class="form-control" formControlName="nombres" />
+            <label for="mi-perfil-nombres" class="form-label mb-1">Nombre</label>
+            <input id="mi-perfil-nombres" type="text" class="form-control" formControlName="nombres" />
             @if (form.controls.nombres.invalid && form.controls.nombres.touched) {
               <div class="text-danger small mt-1">{{ mensajeDeError(form.controls.nombres.errors) }}</div>
             }
           </div>
           <div class="col-md-6">
-            <label class="form-label mb-1">Apellido</label>
-            <input type="text" class="form-control" formControlName="apellidos" />
+            <label for="mi-perfil-apellidos" class="form-label mb-1">Apellido</label>
+            <input id="mi-perfil-apellidos" type="text" class="form-control" formControlName="apellidos" />
             @if (form.controls.apellidos.invalid && form.controls.apellidos.touched) {
               <div class="text-danger small mt-1">{{ mensajeDeError(form.controls.apellidos.errors) }}</div>
             }
@@ -40,17 +40,17 @@
 
         <div class="row g-2 mt-0">
           <div class="col-md-6">
-            <label class="form-label d-flex align-items-center gap-1 mb-1">
+            <label for="mi-perfil-cedula" class="form-label d-flex align-items-center gap-1 mb-1">
               Cédula
               <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" class="text-muted">
                 <path d="M18 8h-1V6a5 5 0 0 0-10 0v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zM12 17a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm3.1-9H8.9V6a3.1 3.1 0 0 1 6.2 0v2z"/>
               </svg>
             </label>
-            <input type="text" class="form-control" [value]="cedula" readonly />
+            <input id="mi-perfil-cedula" type="text" class="form-control" [value]="cedula" readonly />
           </div>
           <div class="col-md-6">
-            <label class="form-label mb-1">E-mail</label>
-            <input type="email" class="form-control" formControlName="email" />
+            <label for="mi-perfil-email" class="form-label mb-1">E-mail</label>
+            <input id="mi-perfil-email" type="email" class="form-control" formControlName="email" />
             @if (form.controls.email.invalid && form.controls.email.touched) {
               <div class="text-danger small mt-1">{{ mensajeDeError(form.controls.email.errors) }}</div>
             }
@@ -59,23 +59,23 @@
 
         <div class="row g-2 mt-0">
           <div class="col-md-6">
-            <label class="form-label mb-1">Teléfono</label>
+            <label for="mi-perfil-telefono" class="form-label mb-1">Teléfono</label>
             <div class="input-group">
               <span class="input-group-text">🇪🇨 +593</span>
-              <input type="text" class="form-control" formControlName="telefono" maxlength="10" />
+              <input id="mi-perfil-telefono" type="text" class="form-control" formControlName="telefono" maxlength="10" />
             </div>
             @if (form.controls.telefono.invalid && form.controls.telefono.touched) {
               <div class="text-danger small mt-1">{{ mensajeDeError(form.controls.telefono.errors) }}</div>
             }
           </div>
           <div class="col-md-6">
-            <label class="form-label d-flex align-items-center gap-1 mb-1">
+            <label for="mi-perfil-campo" class="form-label d-flex align-items-center gap-1 mb-1">
               {{ capillaLabel }}
               <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" class="text-muted">
                 <path d="M18 8h-1V6a5 5 0 0 0-10 0v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zM12 17a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm3.1-9H8.9V6a3.1 3.1 0 0 1 6.2 0v2z"/>
               </svg>
             </label>
-            <input type="text" class="form-control" [value]="capilla" readonly />
+            <input id="mi-perfil-campo" type="text" class="form-control" [value]="capilla" readonly />
           </div>
         </div>
 
@@ -83,9 +83,9 @@
           @if (mostrarCambioPassword) {
             <div class="mt-1 mb-3">
               <div class="mb-2">
-                <label class="form-label mb-1">Contraseña actual</label>
+                <label for="mi-perfil-contrasenaactual" class="form-label mb-1">Contraseña actual</label>
                 <div class="input-group">
-                  <input [type]="showActual ? 'text' : 'password'" class="form-control" formControlName="contrasenaActual" placeholder="Ingrese su contraseña" />
+                  <input id="mi-perfil-contrasenaactual" [type]="showActual ? 'text' : 'password'" class="form-control" formControlName="contrasenaActual" placeholder="Ingrese su contraseña" />
                   <button type="button" class="btn btn-outline-secondary" (click)="showActual = !showActual">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                       <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
@@ -99,9 +99,9 @@
               </div>
               <div class="row g-2">
                 <div class="col-md-6">
-                  <label class="form-label mb-1">Nueva contraseña</label>
+                  <label for="mi-perfil-nuevacontrasena" class="form-label mb-1">Nueva contraseña</label>
                   <div class="input-group">
-                    <input [type]="showNueva ? 'text' : 'password'" class="form-control" formControlName="nuevaContrasena" placeholder="Ingresar contraseña nueva" />
+                    <input id="mi-perfil-nuevacontrasena" [type]="showNueva ? 'text' : 'password'" class="form-control" formControlName="nuevaContrasena" placeholder="Ingresar contraseña nueva" />
                     <button type="button" class="btn btn-outline-secondary" (click)="showNueva = !showNueva">
                       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
@@ -114,9 +114,9 @@
                   }
                 </div>
                 <div class="col-md-6">
-                  <label class="form-label mb-1">Confirmación de contraseña</label>
+                  <label for="mi-perfil-confirmcontrasena" class="form-label mb-1">Confirmación de contraseña</label>
                   <div class="input-group">
-                    <input [type]="showConfirm ? 'text' : 'password'" class="form-control" formControlName="confirmContrasena" placeholder="Confirmación de contraseña" />
+                    <input id="mi-perfil-confirmcontrasena" [type]="showConfirm ? 'text' : 'password'" class="form-control" formControlName="confirmContrasena" placeholder="Confirmación de contraseña" />
                     <button type="button" class="btn btn-outline-secondary" (click)="showConfirm = !showConfirm">
                       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>

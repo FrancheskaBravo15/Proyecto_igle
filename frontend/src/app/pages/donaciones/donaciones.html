@@ -78,8 +78,8 @@
         <form [formGroup]="form" (ngSubmit)="submit()">
           @if (activeModal.conCapilla) {
             <div class="mb-3 mt-3">
-              <label class="form-label">TIPO DE CAPILLA</label>
-              <select class="form-select" formControlName="idCapilla">
+              <label for="donaciones-idcapilla" class="form-label">TIPO DE CAPILLA</label>
+              <select id="donaciones-idcapilla" class="form-select" formControlName="idCapilla">
                 @for (c of capillas(); track c.id_capilla) {
                   <option [ngValue]="c.id_capilla">{{ c.nombre }}</option>
                 }
@@ -88,17 +88,17 @@
           }
 
           <div class="mb-3 mt-3">
-            <label class="form-label">MONTO</label>
-            <input type="text" class="form-control" formControlName="monto" placeholder="Ej. 0.00" />
+            <label for="donaciones-monto" class="form-label">MONTO</label>
+            <input id="donaciones-monto" type="text" class="form-control" formControlName="monto" placeholder="Ej. 0.00" />
             @if (form.controls.monto.invalid && form.controls.monto.touched) {
               <div class="text-danger small mt-1">{{ mensajeDeError(form.controls.monto.errors) }}</div>
             }
           </div>
 
           <div class="mb-3">
-            <label class="form-label">FOTO DEL COMPROBANTE</label>
-            <label class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 mb-1">
-              <input type="file" hidden accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelect($event)" />
+            <label for="donaciones-foto-del-comprobante" class="form-label">FOTO DEL COMPROBANTE</label>
+            <label for="donaciones-foto-del-comprobante" class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 mb-1">
+              <input id="donaciones-foto-del-comprobante" type="file" hidden accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelect($event)" />
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
               {{ comprobanteArchivo.nombre() || 'Seleccionar archivo' }}
             </label>

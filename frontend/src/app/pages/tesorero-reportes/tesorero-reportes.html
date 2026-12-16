@@ -9,23 +9,23 @@
 
       <div class="row g-3">
         <div class="col-md-3">
-          <label class="form-label">FECHA INICIO</label>
-          <input type="date" class="form-control" [(ngModel)]="filtro.fechaInicio" name="fechaInicio" />
+          <label for="tesorero-reportes-fechainicio" class="form-label">FECHA INICIO</label>
+          <input id="tesorero-reportes-fechainicio" type="date" class="form-control" [(ngModel)]="filtro.fechaInicio" name="fechaInicio" />
         </div>
         <div class="col-md-3">
-          <label class="form-label">FECHA FIN</label>
-          <input type="date" class="form-control" [(ngModel)]="filtro.fechaFin" name="fechaFin" />
+          <label for="tesorero-reportes-fechafin" class="form-label">FECHA FIN</label>
+          <input id="tesorero-reportes-fechafin" type="date" class="form-control" [(ngModel)]="filtro.fechaFin" name="fechaFin" />
         </div>
         <div class="col-md-3">
-          <label class="form-label">FONDO</label>
-          <select class="form-select" [(ngModel)]="filtro.fondo" name="fondo">
+          <label for="tesorero-reportes-fondo" class="form-label">FONDO</label>
+          <select id="tesorero-reportes-fondo" class="form-select" [(ngModel)]="filtro.fondo" name="fondo">
             <option value="Todos los fondos">Todos los fondos</option>
             @for (f of fondosOpciones(); track f.id_fondo) { <option [value]="f.nombre">{{ f.nombre }}</option> }
           </select>
         </div>
         <div class="col-md-3">
-          <label class="form-label">TIPO</label>
-          <select class="form-select" [(ngModel)]="filtro.tipo" name="tipo">
+          <label for="tesorero-reportes-tipo" class="form-label">TIPO</label>
+          <select id="tesorero-reportes-tipo" class="form-select" [(ngModel)]="filtro.tipo" name="tipo">
             @for (t of tipos; track t) { <option [value]="t">{{ t }}</option> }
           </select>
         </div>
