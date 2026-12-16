@@ -165,7 +165,7 @@ export class SacerdoteCatequesisComponent implements OnInit {
     this.inscritosService.listar().subscribe({
       next: (data) => {
         this.inscripciones.set(data);
-        this.clasificarFinalizados();
+        void this.clasificarFinalizados();
       },
       error: () => { if (mostrarError) this.mensajeError.set('No se pudieron cargar las inscripciones de catequesis.'); }
     });
