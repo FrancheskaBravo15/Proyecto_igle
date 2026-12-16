@@ -96,7 +96,14 @@ export const registrarDonacion = async(req, res) => {
     }
 };
 
-export const aprobarDonacion = async(req, res) => {
+/**
+ * P-07 (Tarea 16): lógica común para aprobar o rechazar una donación.
+ * Antes estaba duplicada en aprobarDonacion y rechazarDonacion.
+ * Valida existencia, permisos y estado Pendiente (DEF-01: evita resolver dos
+ * veces la misma donación y registrar ingresos duplicados), aplica la acción y
+ * notifica al donante.
+ */
+const resolverDonacion = async(req, res, accion) => {
     try {
         const id = Number(req.params.id);
 
@@ -114,77 +121,47 @@ export const aprobarDonacion = async(req, res) => {
             });
         }
 
-        // DEF-01: solo una donación Pendiente puede aprobarse (evita ingresos duplicados).
         if (donacionActual.estado !== 'Pendiente') {
             return res.status(409).json({
                 mensaje: `La donación ya fue resuelta (estado: ${donacionActual.estado})`
             });
         }
 
-        const donacion = await aprobarDonacionService(id, req.usuario.id_usuario);
+        const donacion = await accion.servicio(id, req.usuario.id_usuario);
 
         await crearNotificacionService(
             donacion.id_usuario,
-            'Donación aprobada',
-            `Tu donación de $${Number(donacion.monto).toFixed(2)} fue aprobada. ¡Gracias por tu aporte!`
+            accion.tituloNotificacion,
+            accion.mensajeNotificacion(Number(donacion.monto).toFixed(2))
         );
 
         res.json({
-            mensaje: 'Donación aprobada correctamente',
+            mensaje: accion.mensajeExito,
             donacion
         });
     } catch (error) {
         res.status(500).json({
-            mensaje: 'Error al aprobar donación',
+            mensaje: accion.mensajeError,
             error: error.message
         });
     }
 };
 
-export const rechazarDonacion = async(req, res) => {
-    try {
-        const id = Number(req.params.id);
+export const aprobarDonacion = (req, res) => resolverDonacion(req, res, {
+    servicio: aprobarDonacionService,
+    tituloNotificacion: 'Donación aprobada',
+    mensajeNotificacion: (monto) => `Tu donación de $${monto} fue aprobada. ¡Gracias por tu aporte!`,
+    mensajeExito: 'Donación aprobada correctamente',
+    mensajeError: 'Error al aprobar donación'
+});
 
-        const donacionActual = await obtenerDonacionPorIdService(id);
-
-        if (!donacionActual) {
-            return res.status(404).json({
-                mensaje: 'Donación no encontrada'
-            });
-        }
-
-        if (!puedeGestionarDonacion(req.usuario, donacionActual)) {
-            return res.status(403).json({
-                mensaje: 'No tiene permisos para gestionar esta donación'
-            });
-        }
-
-        // DEF-01: solo una donación Pendiente puede rechazarse.
-        if (donacionActual.estado !== 'Pendiente') {
-            return res.status(409).json({
-                mensaje: `La donación ya fue resuelta (estado: ${donacionActual.estado})`
-            });
-        }
-
-        const donacion = await rechazarDonacionService(id, req.usuario.id_usuario);
-
-        await crearNotificacionService(
-            donacion.id_usuario,
-            'Donación rechazada',
-            `Tu donación de $${Number(donacion.monto).toFixed(2)} fue rechazada. Si crees que es un error, acércate a la parroquia.`
-        );
-
-        res.json({
-            mensaje: 'Donación rechazada correctamente',
-            donacion
-        });
-    } catch (error) {
-        res.status(500).json({
-            mensaje: 'Error al rechazar donación',
-            error: error.message
-        });
-    }
-};
+export const rechazarDonacion = (req, res) => resolverDonacion(req, res, {
+    servicio: rechazarDonacionService,
+    tituloNotificacion: 'Donación rechazada',
+    mensajeNotificacion: (monto) => `Tu donación de $${monto} fue rechazada. Si crees que es un error, acércate a la parroquia.`,
+    mensajeExito: 'Donación rechazada correctamente',
+    mensajeError: 'Error al rechazar donación'
+});
 
 export const borrarDonacion = async(req, res) => {
     try {
