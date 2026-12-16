@@ -14,8 +14,8 @@ export const obtenerEstadisticasPublicasRepository = async() => {
 
     const fila = resultado.rows[0];
     return {
-        capillas: parseInt(fila.capillas, 10),
-        catequizandos: parseInt(fila.catequizandos, 10),
-        catequistas: parseInt(fila.catequistas, 10)
+        capillas: Number.parseInt(fila.capillas, 10),
+        catequizandos: Number.parseInt(fila.catequizandos, 10),
+        catequistas: Number.parseInt(fila.catequistas, 10)
     };
 };
